@@ -10,13 +10,14 @@ COMP2CAT["hebergement-web"]="Hébergement & web"; COMP2CAT["creer-boutique-en-li
 for b in ["banque-en-ligne","cartes-famille"]: COMP2CAT[b]="Banque"
 COMP2CAT["comptes-pro"]="Compte pro & indépendants"; COMP2CAT["facturation"]="Compte pro & indépendants"; COMP2CAT["logiciels-comptabilite"]="Compte pro & indépendants"
 COMP2CAT["trading-bourse"]="Bourse"; COMP2CAT["courtier-etf"]="Bourse"
+for b in ["terminaux-paiement","terminal-paiement","terminal-paiement-sans-abonnement","terminal-paiement-restaurant","terminal-paiement-auto-entrepreneur","frais-tpe-comparatif","meilleur-tpe-mobile","tpe-sans-engagement","tpe-4g"]: COMP2CAT[b]="Paiement & TPE"
 for b in ["assurance-vie","epargne-pilotee","per-retraite","crowdlending-p2p"]: COMP2CAT[b]="Épargne & investissement"
 for b in ["assurance-animaux","mutuelle-sante","assurance-auto","assurance-habitation","assurance-emprunteur"]: COMP2CAT[b]="Assurance"
 for b in ["credit-conso","rachat-credit","courtage-immobilier"]: COMP2CAT[b]="Crédit"
 for b in ["vpn","bloqueur-de-pub"]: COMP2CAT[b]="Tech, VPN & sécurité"
 for b in ["fournisseur-energie","kit-solaire-autoconsommation"]: COMP2CAT[b]="Énergie"
 for b in ["transfert-argent","change-multidevises"]: COMP2CAT[b]="Transfert d'argent"
-ORDER=["Crypto","Bourse","Banque","Compte pro & indépendants","Épargne & investissement","Assurance","Crédit","Hébergement & web","Énergie","Transfert d'argent","Tech, VPN & sécurité","Autres guides"]
+ORDER=["Crypto","Bourse","Banque","Compte pro & indépendants","Paiement & TPE","Épargne & investissement","Assurance","Crédit","Hébergement & web","Énergie","Transfert d'argent","Tech, VPN & sécurité","Autres guides"]
 
 def title_of(f):
     t=open(f,encoding="utf-8").read()
