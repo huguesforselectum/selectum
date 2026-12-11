@@ -492,6 +492,366 @@ add("bourse",slug="ordre-de-bourse-les-differents-types",aff=["trade-republic","
       ("Ordre au marché ou à cours limité ?","Au marché pour la rapidité ; à cours limité pour contrôler le prix d'exécution."),
       ("À quoi sert un ordre stop ?","À déclencher une vente (ou un achat) à un cours défini, pour encadrer une perte ou protéger un gain.")])
 
+# ===== BATCH 2 (2027) =====
+# --- Hébergement ---
+add("hebergement",slug="hebergement-pour-site-e-commerce",aff=["hostinger","o2switch"],
+ title="Quel hébergement pour un site e-commerce en 2027 ?",
+ desc="Hébergement e-commerce en 2027 : ressources, vitesse, sécurité des paiements, pics de trafic. Le guide pour héberger une boutique en ligne.",
+ h1="Quel hébergement pour un site e-commerce ?",
+ lead="Une boutique en ligne a des exigences propres : vitesse, disponibilité et sécurité des transactions ne sont pas négociables.",
+ body=H2("besoins","Les besoins spécifiques d'une boutique")
+  +UL(["<strong>Vitesse</strong> : une page lente fait chuter les conversions.",
+       "<strong>Disponibilité</strong> pour absorber les pics (soldes, promotions).",
+       "<strong>SSL</strong> et sécurité des paiements.",
+       "<strong>Sauvegardes</strong> régulières du catalogue et des commandes."])
+  +cta(VERTICALS["hebergement"],["hostinger","o2switch"])
+  +H2("type","Mutualisé, VPS ou cloud ?")
+  +P("Un petit catalogue peut démarrer sur un mutualisé performant ; dès que le trafic grimpe, un VPS ou une offre cloud évolutive sécurise les ventes."),
+ faq=[("Quel hébergement pour une boutique en ligne ?","Une offre rapide avec SSL et sauvegardes ; VPS ou cloud dès que le trafic et le catalogue grandissent."),
+      ("Le mutualisé suffit-il pour vendre en ligne ?","Pour un petit catalogue oui, à condition d'une bonne vitesse ; au-delà, mieux vaut des ressources dédiées."),
+      ("Pourquoi la vitesse compte en e-commerce ?","Chaque seconde de chargement supplémentaire réduit le taux de conversion.")])
+
+add("hebergement",slug="hebergement-cloud-vs-serveur-dedie",aff=["ovhcloud","infomaniak"],
+ title="Hébergement cloud ou serveur dédié : que choisir en 2027 ?",
+ desc="Cloud vs serveur dédié en 2027 : différences, évolutivité, coût, pour qui. Le guide pour choisir entre hébergement cloud et dédié.",
+ h1="Hébergement cloud ou serveur dédié ?",
+ lead="Les deux offrent des ressources de haut niveau, mais leur logique diffère : élasticité d'un côté, puissance brute dédiée de l'autre.",
+ body=H2("cloud","Le cloud")
+  +UL(["Ressources <strong>évolutives</strong> à la demande.","Facturation souvent à l'usage.","Idéal pour un trafic variable."])
+  +H2("dedie","Le serveur dédié")
+  +UL(["Une machine <strong>entièrement dédiée</strong>.","Performances maximales et stables.","Gestion plus technique."])
+  +cta(VERTICALS["hebergement"],["ovhcloud","infomaniak"]),
+ faq=[("Cloud ou dédié ?","Cloud pour l'élasticité et un trafic variable ; dédié pour une charge lourde et stable."),
+      ("Le cloud est-il moins cher ?","Il peut l'être à faible charge grâce à la facturation à l'usage, mais le coût grimpe avec l'utilisation."),
+      ("Faut-il des compétences techniques ?","Le dédié en demande davantage ; certaines offres cloud sont managées.")])
+
+add("hebergement",slug="sauvegarde-site-web-bonnes-pratiques",aff=["infomaniak","o2switch"],
+ title="Sauvegarde de site web : les bonnes pratiques en 2027",
+ desc="Sauvegarde de site web en 2027 : fréquence, automatisation, restauration, 3-2-1. Le guide pour ne jamais perdre son site.",
+ h1="Sauvegarde de site web : les bonnes pratiques",
+ lead="Une sauvegarde n'a de valeur que si elle est récente et restaurable. Voici comment s'organiser sereinement.",
+ body=H2("regles","Les règles de base")
+  +UL(["<strong>Automatiser</strong> les sauvegardes plutôt que de compter sur sa mémoire.",
+       "Conserver <strong>plusieurs versions</strong> dans le temps.",
+       "Tester régulièrement la <strong>restauration</strong>.",
+       "Suivre le principe <strong>3-2-1</strong> : trois copies, deux supports, une hors site."])
+  +cta(VERTICALS["hebergement"],["infomaniak","o2switch"]),
+ faq=[("À quelle fréquence sauvegarder un site ?","Quotidiennement pour un site actif ; a minima avant chaque mise à jour importante."),
+      ("La sauvegarde de l'hébergeur suffit-elle ?","C'est un bon socle, mais une copie externe indépendante ajoute une sécurité."),
+      ("Qu'est-ce que la règle 3-2-1 ?","Trois copies des données, sur deux types de supports, dont une conservée hors site.")])
+
+add("hebergement",slug="temps-de-chargement-comment-ameliorer",aff=["hostinger","ovhcloud"],
+ title="Temps de chargement : comment l'améliorer en 2027 ?",
+ desc="Vitesse d'un site web en 2027 : hébergement, cache, images, CDN. Le guide pour accélérer le chargement de vos pages.",
+ h1="Temps de chargement : comment l'améliorer ?",
+ lead="La vitesse influence l'expérience, le référencement et les conversions. Plusieurs leviers se cumulent.",
+ body=H2("leviers","Les leviers principaux")
+  +UL(["Un <strong>hébergement performant</strong> (SSD, ressources suffisantes).",
+       "Le <strong>cache</strong> serveur et navigateur.",
+       "Des <strong>images optimisées</strong> et au bon format.",
+       "Un <strong>CDN</strong> pour rapprocher les contenus des visiteurs."])
+  +cta(VERTICALS["hebergement"],["hostinger","ovhcloud"]),
+ faq=[("Comment accélérer un site web ?","Un bon hébergement, du cache, des images optimisées et éventuellement un CDN."),
+      ("L'hébergement influence-t-il la vitesse ?","Oui, c'est le socle : des ressources insuffisantes brident tout le reste."),
+      ("Qu'est-ce qu'un CDN ?","Un réseau de serveurs qui sert les contenus depuis un point proche du visiteur, réduisant la latence.")])
+
+add("hebergement",slug="hebergement-email-professionnel",aff=["infomaniak","ionos"],
+ title="Hébergement d'e-mail professionnel : comment choisir en 2027 ?",
+ desc="E-mail professionnel en 2027 : adresse au nom de domaine, fiabilité, antispam, stockage. Le guide pour choisir une messagerie pro.",
+ h1="Hébergement d'e-mail professionnel : comment choisir ?",
+ lead="Une adresse à votre nom de domaine renforce la crédibilité. Encore faut-il une messagerie fiable et bien protégée.",
+ body=H2("criteres","Les critères")
+  +UL(["Adresse au <strong>nom de domaine</strong> (vous@votreentreprise.fr).",
+       "<strong>Fiabilité</strong> et bon taux de délivrabilité.",
+       "<strong>Antispam</strong> et sécurité.",
+       "<strong>Stockage</strong> et outils collaboratifs."])
+  +cta(VERTICALS["hebergement"],["infomaniak","ionos"]),
+ faq=[("Pourquoi une adresse au nom de domaine ?","Elle inspire plus de confiance qu'une adresse générique et valorise la marque."),
+      ("La messagerie est-elle incluse avec l'hébergement ?","Souvent oui pour quelques adresses ; les offres dédiées apportent plus de stockage et d'outils."),
+      ("Comment limiter le spam ?","Choisir une messagerie avec un bon antispam et configurer correctement les enregistrements du domaine.")])
+
+add("hebergement",slug="nom-de-domaine-comment-le-proteger",aff=["ionos","ovhcloud"],
+ title="Nom de domaine : comment le protéger en 2027 ?",
+ desc="Protéger son nom de domaine en 2027 : renouvellement, verrouillage, confidentialité, extensions. Le guide pour sécuriser son domaine.",
+ h1="Nom de domaine : comment le protéger ?",
+ lead="Perdre son nom de domaine, c'est perdre son identité en ligne. Quelques réflexes évitent les mauvaises surprises.",
+ body=H2("reflexes","Les bons réflexes")
+  +UL(["Activer le <strong>renouvellement automatique</strong>.",
+       "Verrouiller le domaine contre les <strong>transferts non autorisés</strong>.",
+       "Protéger ses <strong>coordonnées</strong> (confidentialité WHOIS).",
+       "Réserver les <strong>extensions clés</strong> de sa marque."])
+  +cta(VERTICALS["hebergement"],["ionos","ovhcloud"]),
+ faq=[("Comment éviter de perdre son domaine ?","Activer le renouvellement automatique et surveiller les dates d'expiration."),
+      ("Faut-il réserver plusieurs extensions ?","Pour une marque, réserver les extensions principales limite le cybersquatting."),
+      ("Qu'est-ce que le verrouillage de domaine ?","Une option qui empêche tout transfert du domaine sans autorisation explicite.")])
+
+# --- VPN ---
+add("vpn",slug="vpn-pour-teletravail-comment-choisir",aff=["nordvpn","protonvpn"],
+ title="VPN pour le télétravail : comment choisir en 2027 ?",
+ desc="VPN et télétravail en 2027 : sécurité des connexions, Wi-Fi public, accès distant. Le guide pour travailler à distance en sécurité.",
+ h1="VPN pour le télétravail : comment choisir ?",
+ lead="Travailler hors du bureau expose à des réseaux moins sûrs. Un VPN chiffre la connexion et protège les données professionnelles.",
+ body=H2("pourquoi","Pourquoi un VPN en télétravail")
+  +UL(["Chiffrer la connexion sur un <strong>Wi-Fi public</strong>.",
+       "Protéger les <strong>données sensibles</strong> de l'entreprise.",
+       "Sécuriser l'accès aux <strong>outils internes</strong>."])
+  +cta(VERTICALS["vpn"],["nordvpn","protonvpn"]),
+ faq=[("Pourquoi un VPN en télétravail ?","Pour chiffrer la connexion, surtout sur un réseau public, et protéger les données de l'entreprise."),
+      ("Un VPN grand public suffit-il ?","Pour un indépendant, souvent oui ; une entreprise peut préférer une solution dédiée."),
+      ("Le VPN ralentit-il la connexion ?","Un bon fournisseur limite l'impact ; choisir un serveur proche aide.")])
+
+add("vpn",slug="vpn-sur-wifi-public-est-ce-utile",aff=["surfshark","nordvpn"],
+ title="VPN sur Wi-Fi public : est-ce vraiment utile en 2027 ?",
+ desc="VPN et Wi-Fi public en 2027 : risques, chiffrement, bonnes pratiques. Le guide pour se connecter en sécurité en déplacement.",
+ h1="VPN sur Wi-Fi public : est-ce utile ?",
+ lead="Gares, aéroports, cafés : les réseaux ouverts sont pratiques mais rarement sûrs. Le VPN apporte une couche de protection.",
+ body=H2("risques","Les risques du Wi-Fi public")
+  +UL(["Interception possible des données non chiffrées.","Faux points d'accès imitant un réseau légitime.","Suivi de l'activité sur le réseau."])
+  +H2("apport","Ce qu'apporte le VPN")
+  +P("Le VPN <strong>chiffre</strong> votre trafic : même sur un réseau ouvert, vos échanges restent illisibles pour un tiers.")
+  +cta(VERTICALS["vpn"],["surfshark","nordvpn"]),
+ faq=[("Le Wi-Fi public est-il dangereux ?","Il peut l'être : les données non chiffrées peuvent être interceptées."),
+      ("Le VPN protège-t-il totalement ?","Il chiffre le trafic, ce qui réduit fortement le risque, sans dispenser des bons réflexes."),
+      ("Faut-il un VPN même pour consulter ses mails ?","Sur un réseau public, oui, c'est une précaution simple et efficace.")])
+
+add("vpn",slug="vpn-combien-d-appareils-couvrir",aff=["surfshark","cyberghost"],
+ title="VPN : combien d'appareils peut-on couvrir en 2027 ?",
+ desc="Connexions simultanées d'un VPN en 2027 : nombre d'appareils, partage familial, routeur. Le guide pour couvrir tous vos écrans.",
+ h1="VPN : combien d'appareils peut-on couvrir ?",
+ lead="Smartphone, ordinateur, tablette, TV : le nombre de connexions simultanées autorisées varie selon les fournisseurs.",
+ body=H2("simultane","Les connexions simultanées")
+  +P("La plupart des VPN autorisent plusieurs connexions en même temps ; certains sont <strong>illimités</strong>, ce qui est utile pour une famille ou plusieurs écrans.")
+  +H2("routeur","L'option routeur")
+  +P("Installer le VPN sur le <strong>routeur</strong> protège tous les appareils du foyer et ne compte souvent que pour une connexion.")
+  +cta(VERTICALS["vpn"],["surfshark","cyberghost"]),
+ faq=[("Combien d'appareils avec un VPN ?","Cela dépend du fournisseur ; certains autorisent un nombre illimité de connexions simultanées."),
+      ("Peut-on partager un VPN en famille ?","Oui, dans la limite des connexions autorisées, ou via le routeur."),
+      ("Le VPN sur routeur, comment ça marche ?","Il protège tout le réseau domestique et ne compte généralement que pour une connexion.")])
+
+add("vpn",slug="vpn-et-jeux-video-faut-il-en-utiliser",aff=["nordvpn","surfshark"],
+ title="VPN et jeux vidéo : faut-il en utiliser un en 2027 ?",
+ desc="VPN et gaming en 2027 : latence, protection anti-DDoS, accès régional. Le guide pour savoir si un VPN est utile en jeu.",
+ h1="VPN et jeux vidéo : faut-il en utiliser un ?",
+ lead="En jeu, la priorité est la stabilité. Un VPN peut aider dans certains cas précis, à condition de bien le configurer.",
+ body=H2("utile","Quand c'est utile")
+  +UL(["Se protéger de certaines attaques <strong>DDoS</strong> en multijoueur.",
+       "Accéder à des serveurs ou contenus d'une <strong>autre région</strong>.",
+       "Sécuriser la connexion sur un réseau partagé."])
+  +H2("latence","La question de la latence")
+  +P("Un serveur <strong>proche</strong> limite l'impact sur le ping ; un serveur lointain peut au contraire dégrader l'expérience.")
+  +cta(VERTICALS["vpn"],["nordvpn","surfshark"]),
+ faq=[("Un VPN est-il utile pour jouer ?","Dans certains cas (anti-DDoS, accès régional) ; pour la pure performance, un serveur proche est essentiel."),
+      ("Le VPN augmente-t-il le ping ?","Il peut l'augmenter ; choisir un serveur proche limite l'effet."),
+      ("Peut-on jouer sur des serveurs étrangers avec un VPN ?","Oui, le VPN permet d'apparaître dans une autre région.")])
+
+add("vpn",slug="vpn-sur-smart-tv-comment-installer",aff=["surfshark","nordvpn"],
+ title="VPN sur Smart TV : comment l'installer en 2027 ?",
+ desc="VPN sur Smart TV en 2027 : application dédiée, routeur, partage de connexion. Le guide pour protéger et débloquer votre téléviseur.",
+ h1="VPN sur Smart TV : comment l'installer ?",
+ lead="Toutes les TV ne gèrent pas une application VPN native. Plusieurs méthodes existent selon votre matériel.",
+ body=H2("methodes","Les méthodes possibles")
+  +UL(["Installer l'<strong>application VPN</strong> si la TV la prend en charge.",
+       "Passer par le <strong>routeur</strong> pour couvrir toute la maison.",
+       "Utiliser un boîtier compatible (box de streaming)."])
+  +cta(VERTICALS["vpn"],["surfshark","nordvpn"]),
+ faq=[("Peut-on mettre un VPN sur une Smart TV ?","Oui, via une application compatible, le routeur ou un boîtier de streaming."),
+      ("Quelle méthode est la plus simple ?","L'application native quand elle existe ; sinon, le VPN sur routeur."),
+      ("Le VPN sur routeur couvre-t-il la TV ?","Oui, tous les appareils connectés au routeur en bénéficient.")])
+
+add("vpn",slug="vpn-que-signifie-no-log",aff=["protonvpn","nordvpn"],
+ title="VPN « no-log » : que signifie cette promesse en 2027 ?",
+ desc="Politique no-log d'un VPN en 2027 : définition, audits indépendants, juridiction. Le guide pour comprendre la confidentialité d'un VPN.",
+ h1="VPN « no-log » : que signifie cette promesse ?",
+ lead="La mention « no-log » est partout, mais toutes ne se valent pas. Quelques critères permettent de l'évaluer.",
+ body=H2("def","Ce que veut dire no-log")
+  +P("Un VPN <strong>no-log</strong> s'engage à ne pas conserver l'historique de votre activité. La valeur de cette promesse dépend de sa vérifiabilité.")
+  +H2("evaluer","Comment l'évaluer")
+  +UL(["Des <strong>audits indépendants</strong> publiés.",
+       "Une <strong>juridiction</strong> favorable à la vie privée.",
+       "Une politique de confidentialité claire."])
+  +cta(VERTICALS["vpn"],["protonvpn","nordvpn"]),
+ faq=[("Que signifie no-log ?","Que le fournisseur s'engage à ne pas conserver de journaux de votre activité en ligne."),
+      ("Peut-on vérifier une promesse no-log ?","Les audits indépendants et la juridiction du fournisseur sont de bons indicateurs."),
+      ("La juridiction compte-t-elle ?","Oui, certains pays imposent moins d'obligations de conservation des données.")])
+
+# --- Banque pro ---
+add("banque-pro",slug="compte-pro-pour-sasu-que-choisir",aff=["qonto","shine"],
+ title="Compte pro pour SASU : que choisir en 2027 ?",
+ desc="Compte pro SASU en 2027 : obligation, dépôt de capital, services attendus. Le guide pour choisir le compte d'une SASU.",
+ h1="Compte pro pour SASU : que choisir ?",
+ lead="La SASU, comme toute société, doit séparer ses finances. Le choix du compte conditionne le quotidien de gestion.",
+ body=H2("obligation","Une obligation pour les sociétés")
+  +P("Une <strong>SASU</strong> doit disposer d'un compte dédié, notamment pour le <strong>dépôt du capital</strong> à la création.")
+  +H2("criteres","Les critères utiles")
+  +UL(["Dépôt de capital et <strong>attestation</strong>.","Cartes et moyens de paiement.","Outils de <strong>gestion</strong> et export comptable."])
+  +cta(VERTICALS["banque-pro"],["qonto","shine"]),
+ faq=[("Une SASU doit-elle avoir un compte pro ?","Oui, une société doit disposer d'un compte dédié distinct du compte personnel."),
+      ("Le dépôt de capital se fait-il en ligne ?","Plusieurs acteurs proposent le dépôt de capital et l'attestation à distance."),
+      ("Néobanque ou banque pour une SASU ?","Les deux sont possibles ; le choix dépend des besoins en services et en accompagnement.")])
+
+add("banque-pro",slug="depot-de-capital-comment-ca-marche",aff=["qonto","finom"],
+ title="Dépôt de capital : comment ça marche en 2027 ?",
+ desc="Dépôt de capital en 2027 : étapes, attestation, délais, en ligne. Le guide pour déposer le capital de sa société.",
+ h1="Dépôt de capital : comment ça marche ?",
+ lead="C'est une étape obligatoire de la création d'une société. Elle peut aujourd'hui se faire en grande partie à distance.",
+ body=H2("etapes","Les étapes clés")
+  +OL(["Rassembler les <strong>statuts</strong> et justificatifs.",
+       "Verser le <strong>capital</strong> sur un compte dédié.",
+       "Obtenir l'<strong>attestation de dépôt</strong>.",
+       "Finaliser l'<strong>immatriculation</strong>."])
+  +cta(VERTICALS["banque-pro"],["qonto","finom"]),
+ faq=[("Qu'est-ce que le dépôt de capital ?","Le versement du capital social sur un compte dédié lors de la création d'une société."),
+      ("Peut-on le faire en ligne ?","Oui, plusieurs acteurs proposent un dépôt entièrement dématérialisé."),
+      ("À quoi sert l'attestation de dépôt ?","Elle est exigée pour immatriculer la société.")])
+
+add("banque-pro",slug="encaisser-paiements-cartes-entreprise",aff=["shine","qonto"],
+ title="Encaisser les paiements par carte en entreprise : comment faire en 2027 ?",
+ desc="Encaissement par carte en 2027 : TPE, lien de paiement, intégration. Le guide pour accepter la carte quand on est pro.",
+ h1="Encaisser les paiements par carte : comment faire ?",
+ lead="Accepter la carte est devenu incontournable. Plusieurs solutions existent selon que vous vendez en boutique, en ligne ou en déplacement.",
+ body=H2("solutions","Les solutions d'encaissement")
+  +UL(["Le <strong>terminal de paiement</strong> en boutique ou mobile.",
+       "Le <strong>lien de paiement</strong> envoyé au client.",
+       "L'intégration sur un <strong>site e-commerce</strong>."])
+  +cta(VERTICALS["banque-pro"],["shine","qonto"])
+  +P("Voir aussi le <a href=\"/comparatifs/terminaux-paiement.html\">comparatif des terminaux de paiement</a>."),
+ faq=[("Comment accepter la carte bancaire quand on est pro ?","Via un terminal de paiement, un lien de paiement ou une intégration e-commerce."),
+      ("Faut-il un compte pro pour encaisser par carte ?","C'est généralement nécessaire pour recevoir les fonds de l'activité."),
+      ("Quelle solution pour un commerçant mobile ?","Un terminal mobile ou une solution sur smartphone adaptée aux déplacements.")])
+
+add("banque-pro",slug="compte-pro-pour-association-que-choisir",aff=["qonto","shine"],
+ title="Compte pour association : que choisir en 2027 ?",
+ desc="Compte pour association en 2027 : utilité, gestion collective, frais. Le guide pour choisir le compte d'une association.",
+ h1="Compte pour association : que choisir ?",
+ lead="Une association gère des fonds collectifs : un compte dédié facilite la transparence et la gestion à plusieurs.",
+ body=H2("pourquoi","Pourquoi un compte dédié")
+  +UL(["Séparer les <strong>fonds de l'association</strong> des comptes personnels.",
+       "Faciliter la <strong>gestion à plusieurs</strong>.",
+       "Suivre clairement les <strong>recettes et dépenses</strong>."])
+  +cta(VERTICALS["banque-pro"],["qonto","shine"]),
+ faq=[("Une association doit-elle avoir un compte dédié ?","Ce n'est pas toujours obligatoire, mais fortement recommandé pour la transparence."),
+      ("Peut-on gérer le compte à plusieurs ?","Oui, certaines offres permettent des accès et des rôles multiples."),
+      ("Les frais sont-ils élevés ?","Ils varient selon l'offre ; comparer les grilles reste la meilleure approche.")])
+
+add("banque-pro",slug="integration-comptable-compte-pro",aff=["qonto","finom"],
+ title="Intégration comptable d'un compte pro : pourquoi c'est utile en 2027 ?",
+ desc="Intégration comptable en 2027 : export, synchronisation, gain de temps. Le guide pour relier compte pro et comptabilité.",
+ h1="Intégration comptable d'un compte pro : pourquoi c'est utile ?",
+ lead="Relier son compte à ses outils comptables fait gagner un temps précieux et limite les erreurs de saisie.",
+ body=H2("avantages","Les avantages")
+  +UL(["<strong>Export</strong> automatique des opérations.",
+       "<strong>Synchronisation</strong> avec un logiciel ou un expert-comptable.",
+       "Moins de <strong>saisie manuelle</strong> et d'erreurs."])
+  +cta(VERTICALS["banque-pro"],["qonto","finom"]),
+ faq=[("Pourquoi relier son compte à sa compta ?","Pour automatiser les écritures, gagner du temps et réduire les erreurs."),
+      ("Tous les comptes pro le permettent-ils ?","La qualité des intégrations varie ; c'est un critère à vérifier."),
+      ("Cela remplace-t-il un comptable ?","Non, cela facilite son travail et vos échanges avec lui.")])
+
+add("banque-pro",slug="carte-entreprise-debit-ou-depenses-equipe",aff=["qonto","shine"],
+ title="Cartes d'entreprise et gestion des dépenses d'équipe en 2027",
+ desc="Cartes entreprise en 2027 : cartes multiples, plafonds, suivi des notes de frais. Le guide pour gérer les dépenses d'équipe.",
+ h1="Cartes d'entreprise et dépenses d'équipe",
+ lead="Dès qu'une équipe grandit, suivre les dépenses devient un enjeu. Les cartes dédiées et les plafonds simplifient tout.",
+ body=H2("outils","Les outils utiles")
+  +UL(["Des <strong>cartes multiples</strong> pour les collaborateurs.",
+       "Des <strong>plafonds</strong> et autorisations paramétrables.",
+       "Un suivi des <strong>notes de frais</strong> centralisé."])
+  +cta(VERTICALS["banque-pro"],["qonto","shine"]),
+ faq=[("Peut-on créer plusieurs cartes pour l'équipe ?","Oui, plusieurs offres pro permettent des cartes avec plafonds individuels."),
+      ("Comment suivre les dépenses d'équipe ?","Via des cartes dédiées et des outils de gestion des notes de frais intégrés."),
+      ("Peut-on limiter une carte ?","Oui, par des plafonds et des règles d'utilisation paramétrables.")])
+
+# --- Bourse ---
+add("bourse",slug="assurance-vie-ou-pea-que-choisir",aff=["trade-republic","xtb"],
+ title="Assurance-vie ou PEA : que choisir en 2027 ?",
+ desc="Assurance-vie vs PEA en 2027 : fiscalité, supports, horizon. Le guide pour choisir l'enveloppe adaptée à votre projet.",
+ h1="Assurance-vie ou PEA : que choisir ?",
+ lead="Deux enveloppes populaires, deux logiques différentes. Le choix dépend de votre horizon et de vos objectifs.",
+ risk=True,
+ body=H2("pea","Le PEA")
+  +UL(["Dédié aux <strong>actions européennes</strong> et ETF éligibles.","Avantage fiscal après une durée de détention.","Plafond de versement."])
+  +H2("av","L'assurance-vie")
+  +UL(["Large choix de <strong>supports</strong> (fonds en euros, unités de compte).","Souplesse de transmission.","Fiscalité propre."])
+  +cta(VERTICALS["bourse"],["trade-republic","xtb"]),
+ faq=[("PEA ou assurance-vie ?","Le PEA cible les actions européennes ; l'assurance-vie offre plus de diversité de supports. Beaucoup les combinent."),
+      ("Peut-on avoir les deux ?","Oui, ce sont des enveloppes complémentaires."),
+      ("Laquelle pour le long terme ?","Les deux visent le long terme ; le choix dépend des supports recherchés et de l'horizon.")])
+
+add("bourse",slug="investissement-programme-dca-comment-ca-marche",aff=["trade-republic","trading-212"],
+ title="Investissement programmé (DCA) : comment ça marche en 2027 ?",
+ desc="DCA en 2027 : principe, versements réguliers, avantages, limites. Le guide pour comprendre l'investissement programmé.",
+ h1="Investissement programmé (DCA) : comment ça marche ?",
+ lead="Investir régulièrement une somme fixe lisse les points d'entrée et discipline l'épargne. C'est le principe du DCA.",
+ risk=True,
+ body=H2("principe","Le principe")
+  +P("Le <strong>DCA</strong> (dollar cost averaging) consiste à investir un montant fixe à intervalle régulier, quel que soit le cours du moment.")
+  +H2("interet","L'intérêt")
+  +UL(["Lisse le <strong>prix d'achat moyen</strong>.","Évite de vouloir <strong>timer le marché</strong>.","Instaure une <strong>discipline</strong> d'épargne."])
+  +cta(VERTICALS["bourse"],["trade-republic","trading-212"]),
+ faq=[("Qu'est-ce que le DCA ?","Investir un montant fixe à intervalle régulier pour lisser le prix d'achat moyen."),
+      ("Le DCA garantit-il un gain ?","Non, il réduit l'impact du timing mais ne supprime pas le risque de marché."),
+      ("Pour qui le DCA est-il adapté ?","Pour qui veut investir progressivement sans chercher à anticiper les cours.")])
+
+add("bourse",slug="dividendes-comment-ca-fonctionne",aff=["trade-republic","etoro"],
+ title="Dividendes : comment ça fonctionne en 2027 ?",
+ desc="Dividendes en 2027 : définition, versement, réinvestissement, fiscalité. Le guide pour comprendre les dividendes d'actions.",
+ h1="Dividendes : comment ça fonctionne ?",
+ lead="Certaines entreprises reversent une partie de leurs bénéfices à leurs actionnaires : c'est le dividende.",
+ risk=True,
+ body=H2("def","Ce qu'est un dividende")
+  +P("Un <strong>dividende</strong> est une part des bénéfices distribuée aux actionnaires, décidée par l'entreprise. Il n'est jamais garanti.")
+  +H2("reinvest","Le réinvestissement")
+  +P("Réinvestir ses dividendes permet de profiter des <strong>intérêts composés</strong> sur le long terme.")
+  +cta(VERTICALS["bourse"],["trade-republic","etoro"]),
+ faq=[("Qu'est-ce qu'un dividende ?","Une part des bénéfices qu'une entreprise reverse à ses actionnaires."),
+      ("Les dividendes sont-ils garantis ?","Non, leur versement et leur montant dépendent des décisions de l'entreprise."),
+      ("Faut-il réinvestir ses dividendes ?","Le réinvestissement favorise les intérêts composés, utile sur le long terme.")])
+
+add("bourse",slug="actions-ou-etf-pour-debuter",aff=["trade-republic","trading-212"],
+ title="Actions en direct ou ETF pour débuter en 2027 ?",
+ desc="Actions vs ETF en 2027 : diversification, effort, risque. Le guide pour choisir comment débuter en bourse.",
+ h1="Actions en direct ou ETF pour débuter ?",
+ lead="Choisir des actions une à une ou passer par un ETF diversifié : deux approches aux exigences différentes.",
+ risk=True,
+ body=H2("actions","Les actions en direct")
+  +UL(["Vous choisissez chaque <strong>entreprise</strong>.","Demande du <strong>temps</strong> et du suivi.","Risque concentré si peu de lignes."])
+  +H2("etf","Les ETF")
+  +UL(["Une <strong>diversification immédiate</strong>.","Moins de suivi au quotidien.","Souvent privilégiés pour débuter."])
+  +cta(VERTICALS["bourse"],["trade-republic","trading-212"]),
+ faq=[("Actions ou ETF pour débuter ?","Les ETF offrent une diversification immédiate, souvent plus simple quand on débute."),
+      ("Les actions en direct sont-elles risquées ?","Le risque est plus concentré si le portefeuille comporte peu de lignes."),
+      ("Peut-on combiner les deux ?","Oui, beaucoup d'investisseurs mêlent ETF de fond de portefeuille et quelques actions.")])
+
+add("bourse",slug="horizon-de-placement-pourquoi-c-est-cle",aff=["trade-republic","etoro"],
+ title="Horizon de placement : pourquoi c'est clé en 2027 ?",
+ desc="Horizon de placement en 2027 : court, moyen, long terme, lien avec le risque. Le guide pour aligner placements et objectifs.",
+ h1="Horizon de placement : pourquoi c'est clé ?",
+ lead="Avant de choisir un support, la vraie question est : pour quand avez-vous besoin de cet argent ?",
+ risk=True,
+ body=H2("horizon","Court, moyen, long terme")
+  +P("Plus l'<strong>horizon</strong> est lointain, plus on peut envisager des placements volatils ; un besoin proche appelle de la prudence.")
+  +H2("regle","La règle de bon sens")
+  +P("On n'investit pas en actions une somme dont on aura besoin dans quelques mois.")
+  +cta(VERTICALS["bourse"],["trade-republic","etoro"]),
+ faq=[("Qu'est-ce que l'horizon de placement ?","La durée pendant laquelle vous n'avez pas besoin de l'argent investi."),
+      ("L'horizon influence-t-il le risque ?","Oui, un horizon long permet d'absorber davantage la volatilité."),
+      ("Faut-il investir une épargne de précaution ?","Non, elle doit rester disponible et sécurisée.")])
+
+add("bourse",slug="diversification-pourquoi-c-est-essentiel",aff=["trade-republic","xtb"],
+ title="Diversification : pourquoi c'est essentiel en 2027 ?",
+ desc="Diversification en 2027 : répartir le risque, classes d'actifs, zones géographiques. Le guide pour construire un portefeuille équilibré.",
+ h1="Diversification : pourquoi c'est essentiel ?",
+ lead="« Ne pas mettre tous ses œufs dans le même panier » reste la règle la plus solide de l'investissement.",
+ risk=True,
+ body=H2("principe","Le principe")
+  +P("Répartir ses placements entre plusieurs <strong>actifs, secteurs et zones</strong> réduit l'impact d'un mauvais pari isolé.")
+  +H2("comment","Comment diversifier")
+  +UL(["Plusieurs <strong>classes d'actifs</strong>.","Plusieurs <strong>zones géographiques</strong>.","Éviter la surexposition à une seule ligne."])
+  +cta(VERTICALS["bourse"],["trade-republic","xtb"]),
+ faq=[("Pourquoi diversifier ?","Pour réduire l'impact d'un actif en difficulté sur l'ensemble du portefeuille."),
+      ("Comment diversifier simplement ?","Un ETF large expose à de nombreuses entreprises en une seule ligne."),
+      ("La diversification supprime-t-elle le risque ?","Non, elle le répartit ; le risque de marché demeure.")])
+
 # -------- Template de page --------
 def page(V, d):
     url=f"https://selectum.fr/guides/{d['slug']}.html"
