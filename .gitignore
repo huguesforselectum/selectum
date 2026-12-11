@@ -2,3 +2,6 @@
 *.zip
 node_modules/
 .netlify/
+
+# Docs prospection privés (ne pas publier)
+prospection/
