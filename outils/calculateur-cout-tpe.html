@@ -63,6 +63,7 @@
 <h2 id="materiel">Prix du matériel (one-off, HT)</h2>
 <p style="color:var(--gray-600);font-size:.95rem;">Le terminal est un <strong>achat unique</strong>, séparé du coût mensuel ci-dessus. Prix publics relevés le 16 décembre 2026.</p>
 <div style="overflow-x:auto;"><table class="comparison-table" style="min-width:560px;"><thead><tr><th>Acteur</th><th>Matériel</th><th>Versement</th></tr></thead><tbody>
+<tr><td><strong>Qonto</strong></td><td>Tap to Pay sur téléphone · Pocket 99 € · Pro 199 € (relevé le 18 décembre 2026)</td><td>Jour ouvré suivant, sur le compte Qonto</td></tr>
 <tr><td><strong>SumUp</strong></td><td>Tap to Pay 0 € · Solo Lite 34 € · Solo 79 € · Terminal 169 €</td><td>J+1 dès 7 h, week-ends inclus</td></tr>
 <tr><td><strong>myPOS</strong></td><td>Sur devis (prix non communiqué publiquement) · location dès 59 €/mois HT</td><td>Instantané 24/7</td></tr>
 <tr><td><strong>PayPal Zettle</strong></td><td>Lecteur dès 29 € (79 € suppl.) · Terminal dès 199 €</td><td>Vers compte PayPal en quelques minutes</td></tr>
@@ -70,11 +71,13 @@
 
 <h2>Comment lire ce résultat ?</h2>
 <p>Le <strong>coût réel d'un TPE</strong> ne se limite pas à la commission affichée : il faut ajouter l'abonnement éventuel et, en one-off, le <strong>matériel</strong>. À faible volume, le « sans abonnement » (SumUp « Paiement à l'utilisation », myPOS « One », Zettle) gagne presque toujours ; à fort volume, une formule à <strong>commission réduite avec abonnement</strong> (SumUp « Plus/Max », myPOS « Plus/Pro ») devient nettement plus rentable. myPOS se distingue par le <strong>versement instantané 24/7</strong>.</p>
+<p><strong>Qonto</strong> : la commission est de 0,7 % sur les cartes européennes de particuliers, sans abonnement pour le terminal. Le montant affiché en « abonnement » correspond au <strong>compte pro Qonto, obligatoire</strong> (formule Basic, 9 € HT/mois, facturée annuellement). Le taux passe à 0,5 % à partir de 20 000 € encaissés par mois (non simulé ici, le calcul retient 0,7 %) et à 2,6 % pour les cartes professionnelles ou émises hors Union européenne.</p>
 <p><strong>Flatpay</strong> fonctionne sur devis (tarif fixe négociable, CA minimum mensuel) : non simulable automatiquement — voir le <a href="/comparatifs/terminaux-paiement.html">comparatif</a>.</p>
 <p>Pour le détail des offres : <a href="/comparatifs/terminaux-paiement.html">comparatif des terminaux de paiement</a>, <a href="/comparatifs/frais-tpe-comparatif.html">frais &amp; commissions TPE</a>, <a href="/comparatifs/tpe-petit-commerce.html">TPE pour petit commerce</a>, <a href="/comparatifs/tpe-micro-entreprise.html">TPE micro-entreprise</a>, <a href="/comparatifs/tpe-sans-abonnement.html">TPE sans abonnement</a>.</p>
 
 <h2 id="sources">📑 Sources</h2>
 <p style="color:var(--gray-500);font-size:.9rem;">Grilles officielles vérifiées le 16 décembre 2026 :
+<a href="https://qonto.com/fr/payment-methods/pos" target="_blank" rel="nofollow noopener">Qonto</a> (vérifié le 18 décembre 2026) ·
 <a href="https://www.sumup.com/fr-fr/tarifs/" target="_blank" rel="nofollow noopener">SumUp</a> ·
 <a href="https://www.mypos.com/fr-fr/pricing-and-fees" target="_blank" rel="nofollow noopener">myPOS</a> ·
 <a href="https://www.zettle.com/fr/tarifs" target="_blank" rel="nofollow noopener">PayPal Zettle</a>.</p>
@@ -82,8 +85,11 @@
 <div class="rel-links"><h2>À lire aussi</h2><div class="rel-list"><a href="/comparatifs/terminaux-paiement.html" class="rel-chip">Comparatif terminaux de paiement →</a><a href="/comparatifs/frais-tpe-comparatif.html" class="rel-chip">Frais &amp; commissions TPE →</a><a href="/comparatifs/tpe-sans-abonnement.html" class="rel-chip">TPE sans abonnement →</a><a href="/comparatifs/tpe-gratuit.html" class="rel-chip">TPE gratuit : que valent les offres ? →</a><a href="/comparatifs/louer-un-tpe.html" class="rel-chip">Louer un TPE →</a><a href="/comparatifs/tpe-petit-commerce.html" class="rel-chip">TPE pour petit commerce →</a><a href="/outils/barometre-frais-comptes-pro.html" class="rel-chip">Baromètre des frais des comptes pro →</a><a href="/outils.html" class="rel-chip">Tous nos simulateurs &amp; outils →</a></div></div>
 </div></div>
 <script>
-// Grilles officielles vérifiées le 16/12/2026 — taux présentiel, cartes particuliers EEE.
+// Grilles officielles vérifiées le 16/12/2026 (Qonto : 18/12/2026) — taux présentiel, cartes particuliers EEE.
+// Qonto : "abo" = compte pro Basic requis (9 € HT/mois, facturé annuellement) ; taux réduit 0,5 % dès 20 000 €/mois non simulé.
 var PROV=[
+ {n:"Qonto",go:"/go/qonto",plans:[
+   {f:"Terminal + compte pro Basic",com:0.7,abo:9}]},
  {n:"SumUp",go:"/go/sumup",plans:[
    {f:"Paiement à l'utilisation",com:1.75,abo:0},
    {f:"Plus",com:0.89,abo:19},
