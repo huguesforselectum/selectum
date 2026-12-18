@@ -1,0 +1,48 @@
+# Selectum
+
+> Selectum (selectum.fr) est un comparateur français indépendant de services pour les professionnels et les particuliers : terminaux de paiement, comptes pro, facturation, domiciliation, banque, assurance. Les tarifs sont relevés sur les grilles officielles des éditeurs, datés, et les coûts sont simulés par profil d'usage.
+
+Les pages sont en HTML statique : tableaux de prix, simulations et questions-réponses sont lisibles sans JavaScript. Selectum peut percevoir une commission de certains partenaires ; la méthode de classement est publique.
+
+## Comparatifs professionnels
+
+- [Meilleur Terminal de Paiement 2027 : SumUp, Zettle, myPOS, Flatpay](https://selectum.fr/comparatifs/terminaux-paiement.html): Comparatif des meilleurs terminaux de paiement (TPE) 2027 pour commerçants : SumUp, Zettle, myPOS, Flatpay. Frais, abonnement, versement.
+- [Meilleur Compte Pro 2027 : Comparatif (Qonto, Shine, Finom)](https://selectum.fr/comparatifs/comptes-pro.html): Comparatif des meilleurs comptes pro en ligne 2027 : 10 comptes pro comparés (Qonto, Shine, Finom, Revolut Business, Vivid, Hello bank! Pro…) : formules, virements, cartes, dépôt de capital, coût par profil.
+- [Meilleur Logiciel de Facturation 2027 : Indy, Tiime, Henrri](https://selectum.fr/comparatifs/facturation.html): Comparatif des meilleurs logiciels de facturation et gestion 2027 : Indy, Tiime, Henrri, Pennylane. Devis, compta, compte pro.
+- [Meilleure Domiciliation d'Entreprise 2027 : Digidom, SeDomicilier, Kandbaz](https://selectum.fr/comparatifs/domiciliation.html): Comparatif des sociétés de domiciliation 2027 : prix par mois, courrier, engagement. Coût réel de 171 à 408 € HT par an selon le besoin, tarifs officiels vérifiés.
+- [Meilleur Logiciel Comptabilité 2027 : Comparatif PME & Indépendants](https://selectum.fr/comparatifs/logiciels-comptabilite.html): Comparatif des meilleurs logiciels de comptabilité 2027 : Pennylane, QuickBooks, Sage, Dext, Cegid. Tarifs, fonctionnalités et avis.
+- [Meilleure plateforme e-commerce 2027 : le comparatif pour créer sa boutique](https://selectum.fr/comparatifs/ecommerce.html): Quelle plateforme e-commerce choisir en 2027 ? Comparatif Shopify, WooCommerce, Wix, PrestaShop, Squarespace. Prix, simplicité, SEO et évolutivité.
+
+## Outils et données chiffrées
+
+- [Calculateur : coût réel d'un terminal de paiement (TPE) 2026](https://selectum.fr/outils/calculateur-cout-tpe.html): Calculez le coût réel de votre TPE : commissions, abonnement, matériel amorti. Comparez SumUp, Zettle, myPOS et Flatpay selon votre chiffre d'affaires carte.
+- [Simulateur coût compte pro 2026 : Qonto, Shine, Finom](https://selectum.fr/outils/cout-banque-pro-12-mois.html): Calculez le coût réel de votre compte pro selon vos opérations, virements et cartes : formule la moins chère chez Qonto, Shine et Finom, grilles officielles vérifiées.
+- [Baromètre Selectum 2027 : combien coûte réellement un compte pro ?](https://selectum.fr/outils/barometre-frais-comptes-pro.html): Baromètre Selectum 2027 des comptes pro : coût réel par volume de virements, compte le moins cher pour une SASU, surcoût hors forfait, coût sur 3 ans. Calculs sur grilles officielles.
+- [Simulateur de frais crypto selon votre volume 2026](https://selectum.fr/outils/simulateur-frais-crypto.html): Simulez les frais d'achat de cryptomonnaies selon votre volume mensuel : Kraken, Coinbase, Binance, Bitpanda. Taux indicatifs modifiables.
+- [Calculateur : coût d'un hébergement web sur 3 ans (2026)](https://selectum.fr/outils/calculateur-hebergement-3-ans.html): Comparez le vrai coût d'un hébergement web sur 3 ans, renouvellement inclus : o2switch, Hostinger, IONOS, Infomaniak, OVHcloud.
+
+## Guides
+
+- [Compte pro : 18 questions, 18 réponses chiffrées (2027)](https://selectum.fr/guides/questions-compte-pro.html): Quelle banque pour une SASU ? Quel compte pro gratuit ? Qonto ou Shine ? Les réponses directes et chiffrées, calculées sur les grilles officielles.
+- [Compte pro avec terminal de paiement : le coût réel de l'offre Qonto (2027)](https://selectum.fr/guides/compte-pro-avec-terminal-de-paiement.html): Compte pro + TPE : avec Qonto, 9 € HT par mois et 0,7 % par paiement carte. Coût tout compris de 500 à 20 000 € encaissés, comparé à SumUp, myPOS et Zettle.
+- [Qonto Basic, Smart ou Premium : quelle formule choisir en 2027 ?](https://selectum.fr/guides/qonto-quelle-formule.html): Quelle formule Qonto choisir ? Seuils calculés : Basic jusqu'à 80 opérations par mois, Smart jusqu'à 200, Premium au-delà. Tableau des prix et coût réel par volume.
+- [Frais Qonto 2026 : le détail complet, vérifié](https://selectum.fr/guides/frais-qonto.html): Frais Qonto 2026 : abonnement, cartes, virements… Le détail vérifié à la source et nos conseils pour payer moins.
+
+## Autres comparatifs
+
+- [Meilleure Banque en Ligne 2027 : Comparatif Complet](https://selectum.fr/comparatifs/banque-en-ligne.html): Comparatif des meilleures banques en ligne en 2027 : Boursorama, Hello Bank, Fortuneo, Monabanq, Orange Bank. Frais, services, offres de bienvenue analysés.
+- [Meilleur VPN 2027 : Comparatif & Avis](https://selectum.fr/comparatifs/vpn.html): Comparatif des meilleurs VPN 2027 : NordVPN, ExpressVPN, Surfshark, CyberGhost, ProtonVPN. Sécurité, vitesse et prix analysés.
+- [Meilleur Hébergement Web 2027 : Comparatif Complet](https://selectum.fr/comparatifs/hebergement-web.html): Comparatif des meilleurs hébergeurs web 2027 : o2switch, OVH, Infomaniak, Hostinger, PlanetHoster. Performances, prix et avis.
+- [Meilleur CRM 2027 : Comparatif Logiciels CRM PME](https://selectum.fr/comparatifs/logiciels-crm.html): Comparatif des meilleurs logiciels CRM 2027 : HubSpot, Salesforce, Pipedrive, Monday CRM, Sellsy. Fonctionnalités, prix et avis pour PME françaises.
+- [Meilleure Mutuelle Santé 2027 : Comparatif Complet](https://selectum.fr/comparatifs/mutuelle-sante.html): Comparatif des meilleures mutuelles santé 2027 : Alan, Malakoff Humanis, Harmonie Mutuelle, Allianz. Remboursements, tarifs et avis.
+- [Meilleure Assurance Auto 2027 : Comparatif & Avis](https://selectum.fr/comparatifs/assurance-auto.html): Comparatif des meilleures assurances auto 2027 : MAIF, Direct Assurance, AXA, Macif, Groupama. Tarifs, garanties et avis détaillés.
+
+## À propos
+
+- [Méthodologie : comment Selectum note et compare les marques](https://selectum.fr/methodologie.html): Notre méthodologie de notation : critères par verticale, pondération, vérification des prix, rôle de l'affiliation, fréquence de mise à jour et signalement d'erreur.
+- [À propos de Selectum : qui sommes-nous ? (HALBC SAS)](https://selectum.fr/a-propos.html): Qui est derrière Selectum ? Notre mission, notre indépendance éditoriale, notre équipe, notre modèle économique et nos contacts presse & partenaires. Édité par HALBC SAS.
+- [Tous nos comparatifs — 25 catégories](https://selectum.fr/autres-comparatifs.html): Retrouvez l'ensemble des comparatifs Selectum : banque, bourse, épargne, crédit, assurance, outils pro et tech. 25 catégories indépendantes.
+
+## Index complet
+
+- [Plan du site (XML)](https://selectum.fr/sitemap.xml)

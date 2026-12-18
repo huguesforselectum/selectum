@@ -316,7 +316,7 @@ html.js .faq-item.open .faq-answer { display: block; }
 .footer ul a:hover { color: white; }
 .footer-bottom { border-top: 1px solid rgba(255,255,255,.1); padding: 20px 0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
 .footer-bottom p { color: var(--gray-500); font-size: 0.8rem; }
-.footer-bottom-links { display: flex; gap: 20px; }
+.footer-bottom-links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
 .footer-bottom-links a { color: var(--gray-500); font-size: 0.8rem; }
 .footer-bottom-links a:hover { color: var(--gray-300); }
 
