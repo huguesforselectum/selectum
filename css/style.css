@@ -771,3 +771,67 @@ body.lp { background: var(--gray-50); }
   .sidebar-cta, .sidebar-card { margin-bottom: 16px; }
   .container-article { padding: 0 16px; }
 }
+
+/* ============================================================
+   ERGONOMIE — correctifs du 19/12/2026
+   ============================================================ */
+/* Tableaux : plus jamais de mots coupés lettre par lettre.
+   Sur mobile le tableau garde une largeur lisible et défile horizontalement,
+   avec la 1re colonne figée. */
+.article-body table { max-width: none; }
+.comparison-table th, .comparison-table td { overflow-wrap: normal; word-break: normal; }
+.comparison-table th:first-child { min-width: 0; }
+.comparison-table td:first-child, .comparison-table th:first-child { white-space: nowrap; }
+.comparison-table-wrap { max-width: 100%; }
+@media (max-width: 760px) {
+  .comparison-table-wrap { margin: 20px 0; }
+  .comparison-table { width: max-content; min-width: 100%; }
+  .comparison-table th, .comparison-table td { padding: 11px 12px; font-size: .84rem; line-height: 1.45; min-width: 104px; max-width: 220px; }
+  .comparison-table td:first-child, .comparison-table th:first-child { min-width: 0; max-width: 150px; white-space: normal; position: sticky; left: 0; z-index: 1; box-shadow: 1px 0 0 var(--gray-200); }
+  .comparison-table tbody td:first-child { background: #fff; }
+  .comparison-table tbody tr:nth-child(even) td:first-child { background: var(--gray-50); }
+  .comparison-table thead th:first-child { background: var(--gray-900); }
+}
+/* Bloc « En bref » : tableau compact sans défilement */
+#en-bref .comparison-table-wrap { margin: 14px 0; }
+#en-bref .comparison-table td:first-child, #en-bref .comparison-table th:first-child { width: 1%; text-align: center; }
+@media (max-width: 760px) {
+  #en-bref { padding: 16px 14px !important; }
+  #en-bref .comparison-table { width: 100%; }
+  #en-bref .comparison-table th, #en-bref .comparison-table td { min-width: 0; max-width: none; padding: 9px 8px; }
+  #en-bref .comparison-table td:first-child, #en-bref .comparison-table th:first-child { position: static; box-shadow: none; padding-left: 10px; }
+  #en-bref .comparison-table td:nth-child(2), #en-bref .comparison-table td:nth-child(3),
+  #en-bref .comparison-table th:nth-child(2), #en-bref .comparison-table th:nth-child(3) { white-space: nowrap; }
+}
+
+/* Le texte des articles ne coupe plus les mots au milieu (seulement les longues URL) */
+.article-body { overflow-wrap: break-word; }
+
+/* Sommaire : inutile tout en bas de page sur mobile */
+@media (max-width: 1024px) {
+  .sidebar .sidebar-card:has(.sidebar-toc) { display: none; }
+}
+
+/* Accueil : chiffres clés sur une grille régulière */
+@media (max-width: 768px) {
+  .hero-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px 12px; max-width: 340px; margin: 0 auto; }
+  .trust-bar-inner { flex-direction: column; align-items: flex-start; gap: 12px; max-width: 320px; margin: 0 auto; }
+}
+
+/* Pied de page court (pages articles) : plus aéré et lisible */
+.footer-bottom p a { white-space: nowrap; }
+@media (max-width: 768px) {
+  .footer { padding-top: 32px; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; }
+}
+
+/* Boutons et liens : zones de clic confortables au doigt */
+@media (max-width: 768px) {
+  .rel-chip, .vs-link-chip { padding: 10px 14px; }
+  .faq-question { padding: 16px; }
+}
+
+/* Cartes d'offres : le texte garde toujours une largeur lisible ; si la place manque
+   (colonne avec barre latérale), le prix et le bouton passent à la ligne. */
+.offer-card { flex-wrap: wrap; }
+.offer-info { flex: 1 1 220px; }

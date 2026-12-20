@@ -47,7 +47,7 @@ def build_block(names,tags,scores):
         if len(picks)>=4: break
     inline=" ".join(f"Pour <strong>{l.lower()}</strong> : {nm}." for l,nm in picks)
     verdict=(f'<p style="margin:0 0 12px;"><strong>Notre choix global : {names[0]} ({scores[0]}/10)</strong>'
-             f'{" — "+tags[0] if tags else ""}. {inline}</p>') if n else ""
+             f'{" — "+tags[0].rstrip(".") if tags else ""}. {inline}</p>') if n else ""
     plist=""
     if picks:
         plist=('<div style="margin-top:12px;"><strong>🎯 Le meilleur selon votre profil</strong>'
