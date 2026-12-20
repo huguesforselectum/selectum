@@ -7,6 +7,9 @@ import re, glob, os, html
 
 FONT='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap'
 
+HEAD_EXTRA='<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Selectum", "url": "https://selectum.fr/", "logo": "https://selectum.fr/assets/selectum-logo.png", "description": "Comparatifs et avis indépendants : banque, bourse, crypto, assurance, crédit, hébergement et logiciels."}</script>\n<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Selectum", "url": "https://selectum.fr/", "inLanguage": "fr-FR"}</script>'
+FOOT_LINE='    © 2026 Selectum — HALBC SAS · <a href="/mentions-legales.html">Mentions légales</a> · <a href="/a-propos.html" style="color:var(--gray-500)">À propos</a> · <a href="/politique-confidentialite.html">Confidentialité</a> · <a href="/code-promo.html" style="color:var(--gray-500)">Codes promo</a> · <a href="/guides.html" style="color:var(--gray-500)">Guides</a> · <a href="/etudes.html" style="color:var(--gray-500)">Études</a>'
+
 def txt(s): return re.sub(r'\s+',' ', re.sub(r'<[^>]+>','',s)).strip()
 def find(s,pat,d=''):
     m=re.search(pat,s,re.S); return m.group(1).strip() if m else d
@@ -20,16 +23,16 @@ def parse(path):
     # tous les offer-card dans l'ordre
     cards=re.findall(r'<div class="offer-card[^"]*">(.*?)(?=<div class="offer-card|</div>\s*</div>\s*<h2|<div class="offers-list"|$)', s, re.S)
     offers=[]
-    for c in re.findall(r'<div class="offer-card.*?</a>\s*</div>|<div class="offer-card.*?offer-cta.*?</div>\s*</div>', s, re.S):
-        name=find(c,r'offer-name">([^<]+)<')
+    for c in re.findall(r'<div class="offer-card top-pick">.*?(?=<div class="offer-card[ "])|<div class="offer-card[ "].*?</a>\s*</div>|<div class="offer-card[ "].*?offer-cta.*?</div>\s*</div>', s, re.S):
+        name=find(c,r'offer-name">([^<]+)<') or find(c,r'tp-name">([^<]+)<')
         go=find(c,r'href="(/go/[^"]+)"')
-        logo=find(c,r'offer-logo[^>]*><img src="([^"]+)"')
-        d=find(c,r'offer-desc">([^<]+)<')
-        rating=find(c,r'rating-text">([^<]+)<')
-        price=find(c,r'class="price">([^<]+)<') or find(c,r'offer-price">([^<<]+?)<span')
+        logo=find(c,r'(?:offer-logo|tp-logo)[^>]*><img[^>]*?src="([^"]+)"')
+        d=find(c,r'offer-desc">([^<]+)<') or find(c,r'tp-tagline">([^<]+)<')
+        rating=find(c,r'(?:tp-score|offer-score-mini)"><b>([^<]+)</b>')
+        price=find(c,r'class="price">([^<]+)<') or find(c,r'price-pill">(?:💶\s*)?([^<]+)<') or find(c,r'offer-price">([^<<]+?)<span')
         if name and go:
             cname=re.split(r'\s+[—–-]\s+', name)[0].split(' (')[0].strip()
-            offers.append(dict(name=cname,go=go,logo=logo,desc=d,rating=rating,price=price.strip()))
+            offers.append(dict(name=html.unescape(cname),go=go,logo=logo,desc=html.unescape(d),rating=rating,price=html.unescape(price.strip())))
     # dédoublonne par nom en gardant l'ordre
     seen=set(); uniq=[]
     for o in offers:
@@ -40,12 +43,12 @@ def landing(d):
     if not d['offers']: return None
     top=d['offers'][0]
     others=d['offers'][1:4]
-    short_h1 = re.sub(r'\s*:?\s*(le )?comparatif.*$','',d['h1'],flags=re.I).strip() or d['h1']
-    logo = f'<img src="{top["logo"]}" alt="{html.escape(top["name"])}" class="lp-logo">' if top.get('logo') else ''
-    rating = f'<div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="rating-text">{top["rating"] or "4.8/5"}</span></div>'
+    short_h1 = re.sub(r'\s*:?\s*((le|notre)\s+)?comparatif.*$','',d['h1'],flags=re.I).strip() or d['h1']
+    logo = f'<img width="104" height="60" loading="lazy" src="{top["logo"]}" alt="{html.escape(top["name"])}" class="lp-logo">' if top.get('logo') else ''
+    rating = f'<div class="stars"><span class="rating-text">Note Selectum : {top["rating"]}/10</span></div>' if top.get("rating") else ''
     others_html=''
     for i,o in enumerate(others,2):
-        ol=f'<img src="{o["logo"]}" alt="{html.escape(o["name"])}">' if o.get("logo") else ''
+        ol=f'<img width="104" height="60" loading="lazy" src="{o["logo"]}" alt="{html.escape(o["name"])}">' if o.get("logo") else ''
         others_html+=f'''<div class="lp-alt">
           <span class="lp-alt-rank">{i}</span>
           <div class="lp-alt-logo">{ol}</div>
@@ -54,7 +57,7 @@ def landing(d):
         </div>'''
     price_html=f'<div class="lp-price">{html.escape(top["price"])}</div>' if top.get('price') else ''
     title=f'{short_h1} — Notre n°1 : {top["name"]} | Selectum'
-    desc=html.escape(d['desc'] or f"Découvrez notre sélection n°1 pour {short_h1.lower()} : {top['name']}. Comparez les meilleures offres et profitez de l'offre du moment.")
+    desc=html.escape(html.unescape(d['desc']) or f"Découvrez notre sélection n°1 pour {short_h1.lower()} : {top['name']}. Comparez les meilleures offres et profitez de l'offre du moment.")
     return f'''<!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -67,9 +70,10 @@ def landing(d):
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="{FONT}" rel="stylesheet">
-  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
   <link rel="icon" type="image/svg+xml" href="/assets/selectum-appicon.svg">
   <link rel="stylesheet" href="/css/style.css">
+{HEAD_EXTRA}
 </head>
 <body class="lp">
 <header class="lp-header">
@@ -129,7 +133,7 @@ def landing(d):
 
 <footer class="lp-footer">
   <div class="container-sm">
-    © 2026 Selectum — HALBC SAS · <a href="/mentions-legales.html">Mentions légales</a> · <a href="/politique-confidentialite.html">Confidentialité</a>
+{FOOT_LINE}
     <div class="lp-disclaimer">Selectum peut percevoir une commission via les liens partenaires, sans surcoût pour vous.</div>
   </div>
 </footer>
