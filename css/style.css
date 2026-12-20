@@ -835,3 +835,9 @@ body.lp { background: var(--gray-50); }
    (colonne avec barre latérale), le prix et le bouton passent à la ligne. */
 .offer-card { flex-wrap: wrap; }
 .offer-info { flex: 1 1 220px; }
+
+/* Carte n°1 : le bloc note + bouton reste à droite sur ordinateur (correctif du 20/12/2026).
+   La règle flex-wrap du 19/12 le faisait passer sous la carte quand la liste d'atouts était longue. */
+@media (min-width: 761px) {
+  .offer-card.top-pick { flex-wrap: nowrap; }
+}
