@@ -413,7 +413,7 @@ def gen_avis(slug, name, url, vert, desc):
   {risk_box}
   <div class="highlight-box"><p>💡 <strong>Offres {n} :</strong> consultez le <a href="/code-promo/{slug}.html">code promo {n}</a> et le <a href="/parrainage/{slug}.html">parrainage {n}</a> pour les bonus de bienvenue en cours.</p></div>
   <h2 id="auteur">Méthodologie & auteur</h2>
-  <ul><li><strong>Auteur :</strong> équipe éditoriale Selectum (HALBC SAS) — contact@selectum.fr</li><li><strong>Méthodologie :</strong> <a href="/methodologie.html">comment nous évaluons les marques</a></li><li><strong>Indépendance :</strong> l'affiliation n'influence ni la présentation ni le classement.</li></ul>
+  <ul><li><strong>Auteur :</strong> équipe éditoriale Selectum (HALBC SAS) — hugues@selectum.fr</li><li><strong>Méthodologie :</strong> <a href="/methodologie.html">comment nous évaluons les marques</a></li><li><strong>Indépendance :</strong> l'affiliation n'influence ni la présentation ni le classement.</li></ul>
   <div class="faq"><h2>❓ Questions fréquentes</h2>{"".join(f'<div class="faq-item"><div class="faq-question">{html.escape(q)} <span>+</span></div><div class="faq-answer">{html.escape(a)}</div></div>' for q,a in faq)}</div>
   <div class="rel-links"><h2>À lire aussi</h2><div class="rel-list"><a href="{comp_url}" class="rel-chip">{html.escape(comp_label.capitalize())} →</a><a href="/code-promo/{slug}.html" class="rel-chip">Code promo {n} →</a><a href="/parrainage/{slug}.html" class="rel-chip">Parrainage {n} →</a>{sib_links}</div></div>
 </div></div>'''

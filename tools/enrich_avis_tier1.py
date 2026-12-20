@@ -93,7 +93,7 @@ for slug,(name,typ,risk,comp) in BR.items():
         f'<li><strong>3 juin 2026</strong> : mise à jour des frais et des conditions.</li>'
         f'<li><strong>20 mai 2026</strong> : revue des alternatives et du positionnement.</li></ul>'
         f'<h2 id="methodo-auteur">Méthodologie &amp; auteur</h2>'
-        f'<ul><li><strong>Auteur :</strong> équipe éditoriale Selectum (HALBC SAS) — contact@selectum.fr.</li>'
+        f'<ul><li><strong>Auteur :</strong> équipe éditoriale Selectum (HALBC SAS) — hugues@selectum.fr.</li>'
         f'<li><strong>Méthodologie :</strong> <a href="/methodologie.html">comment nous évaluons les marques</a> (test du parcours, vérification des frais, comparaison aux alternatives).</li>'
         f'<li><strong>Indépendance :</strong> l\'affiliation n\'influence ni l\'analyse ni le classement. Données vérifiées le 15 juin 2026 ; le site officiel {n} fait foi.</li></ul>'
         f'</div></div>\n')

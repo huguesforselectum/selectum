@@ -85,7 +85,7 @@ def main():
       <h2 id="historique">🗂️ Historique de cette page</h2>
       <ul><li><strong>{DATE_AFF} :</strong> enrichissement éditorial — parcours de test détaillé, frais re-vérifiés à la source, cas d'usage et alternatives.</li><li><strong>10 juin 2026 :</strong> vérification des offres et tarifs en cours.</li></ul>
       <h2 id="methodo-auteur">✍️ Qui a écrit cet avis ?</h2>
-      <ul><li><strong>Auteur :</strong> l'équipe éditoriale Selectum (HALBC SAS) — contact : contact@selectum.fr</li>{relecteur}<li><strong>Méthodologie :</strong> note construite sur des critères pondérés et publics — <a href="/methodologie.html">voir comment nous notons</a></li><li><strong>Indépendance :</strong> l'affiliation ne modifie jamais la note ni le classement.</li></ul>
+      <ul><li><strong>Auteur :</strong> l'équipe éditoriale Selectum (HALBC SAS) — contact : hugues@selectum.fr</li>{relecteur}<li><strong>Méthodologie :</strong> note construite sur des critères pondérés et publics — <a href="/methodologie.html">voir comment nous notons</a></li><li><strong>Indépendance :</strong> l'affiliation ne modifie jamais la note ni le classement.</li></ul>
 '''
         # injection avant la FAQ (ou avant vs-links à défaut)
         if '<div class="faq">' in t:
