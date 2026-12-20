@@ -52,6 +52,9 @@ OB_BANNER = ('<div class="highlight-box" data-closed="orangebank" style="border-
              'La banque a fermé et ses clients ont été orientés vers Hello bank! en 2024 : il n\'est plus possible d\'y ouvrir un compte. '
              'Cette page est conservée à titre d\'archive. Voir notre <a href="/comparatifs/banque-en-ligne.html">comparatif des banques en ligne</a>.</p></div>')
 
+# Pages figées à la demande de Hugues (20/12/2026) : ne pas les retoucher automatiquement.
+FIGEES = {"comparatifs/terminaux-paiement.html"}
+
 def text_nodes(t, fn):
     parts = re.split(r"(<[^>]+>)", t)
     return "".join(p if p.startswith("<") else fn(p) for p in parts)
@@ -60,6 +63,8 @@ def main():
     st = dict(hero=0, annee=0, archive=0, faq=0, orangebank=0, luko=0, divers=0)
     for f in sorted(glob.glob("**/*.html", recursive=True)):
         if f.startswith(("prospection/","node_modules/","youtube/","lp/")) or f.startswith("google"):
+            continue
+        if f in FIGEES:
             continue
         t = open(f, encoding="utf-8").read(); t0 = t
 
@@ -98,15 +103,13 @@ def main():
 
         if f == "avis/linxea.html":
             t = re.sub(r"Avenir 2(?![+\d])", "Avenir 2+", t)
-        if f == "comparatifs/terminaux-paiement.html":
-            t = t.replace("vérifiés le <strong>9 décembre 2026</strong>", "vérifiés le <strong>16 décembre 2026</strong>")
         if f == "outils/calculateur-cout-tpe.html" and "sont à égalité" not in t:
             tie = (' if(s&&Math.abs(s.total-b.total)<0.005){var ex=res.filter(function(r){return Math.abs(r.total-b.total)<0.005;})'
                    '.map(function(r){return r.n;});document.getElementById("verdict").innerHTML=\'💡 Pour <strong>\'+fmt(ca)+\'</strong> de CA carte mensuel, <strong>\''
                    '+ex.join(\'</strong> et <strong>\')+\'</strong> sont à égalité : <strong>\'+fmt(b.total)+\'/mois</strong>. Hors achat du matériel.\';}\n')
             t = t.replace(" // Détail par formule", tie + " // Détail par formule", 1)
         if t != t0:
-            if f in ("avis/linxea.html","comparatifs/terminaux-paiement.html","outils/calculateur-cout-tpe.html"): st["divers"] += 1
+            if f in ("avis/linxea.html","outils/calculateur-cout-tpe.html"): st["divers"] += 1
             open(f, "w", encoding="utf-8").write(t)
     print(st)
 
