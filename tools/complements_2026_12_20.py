@@ -13,7 +13,7 @@ FIGEES = {"comparatifs/terminaux-paiement.html"}
 OB = {"avis/orangebank.html": ("Orange Bank : la banque a fermé (page d'archive)", "Avis Orange Bank"),
       "code-promo/orangebank.html": ("Code promo Orange Bank : plus d'offre, la banque a fermé", "Code promo Orange Bank"),
       "parrainage/orangebank.html": ("Parrainage Orange Bank : programme arrêté, la banque a fermé", "Parrainage Orange Bank"),
-      "guides/orangebank.html": ("Orange Bank : la banque a fermé (page d'archive)", "Orange Bank")}
+      "guides/orangebank.html": ("Guide Orange Bank : la banque a fermé (page d'archive)", "Orange Bank")}
 OB_DUELS = {"comparatifs/%s-vs-orangebank.html" % b for b in ("boursobank", "fortuneo", "hellobank", "monabanq")}
 GENERAUX = {"comparatifs/crypto.html", "comparatifs/logiciels-comptabilite.html", "comparatifs/trading-bourse.html", "comparatifs/comptes-pro.html"}
 NOTE = ('<p class="rank-note" style="font-size:.85rem;color:var(--gray-500);margin-top:12px;">Classement établi pour cet usage précis : '
