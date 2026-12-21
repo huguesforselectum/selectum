@@ -841,3 +841,8 @@ body.lp { background: var(--gray-50); }
 @media (min-width: 761px) {
   .offer-card.top-pick { flex-wrap: nowrap; }
 }
+
+/* Tableau des pages légales : défile horizontalement sur mobile au lieu de déborder (21/12/2026) */
+@media (max-width: 760px) {
+  .legal-table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+}
