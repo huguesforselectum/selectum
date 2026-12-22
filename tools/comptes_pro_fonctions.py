@@ -37,7 +37,8 @@ F = {
  "Shine": dict(sous="Start 1 · Plus 5 · Business 9", cartes="Start 1 physique · Plus 3 · Business 5 ; virtuelles illimitées dès Plus", iban="Oui", dep="Notes de frais et cartes pour employés avec Business",
     inter="Virements en devises : 1,5 % à 0,5 % selon la formule ; carte hors zone euro : 2,5 % à 1 %", factu="Devis et factures illimités, toutes formules", users="Plus 2 accès · Business illimités ; 5 € HT par accès supplémentaire", compta="Exports comptables et intégrations aux logiciels comptables"),
  "Hello bank! Pro": dict(remun="Livret professionnel : 2,5 % brut jusqu'à 50 000 €, 1 % au-delà", cartes="1 carte Visa", iban="Oui", inter="Paiements et retraits par carte sans frais à l'étranger", factu="Devis et factures"),
- "Wise Business": dict(sous="Comptes multidevises", iban="Non (IBAN belge)", inter="Envoi et conversion dès 0,2 % selon la devise", compta="Connexion à un logiciel de comptabilité"),
+ "Wise Business": dict(sous="Comptes multidevises", cartes="Première carte gratuite ; carte supplémentaire 4 €", iban="Non (IBAN belge)", inter="Envoi et conversion dès 0,2 % selon la devise", factu="Création de factures et liens de paiement",
+    users="Accès d'équipe et autorisations de dépenses par membre", compta="Connexion à un logiciel de comptabilité"),
  "Manager.one": dict(sous="Compte supplémentaire avec IBAN : 9,99 € par mois", cartes="Visa Corporate et virtuelles sans frais mensuel", iban="Oui", dep="Justificatifs illimités avec lecture automatique ; plafonds par carte en temps réel",
     inter="Virement non SEPA 0,05 % (minimum 19 €) ; change 0,9 % ; carte hors zone euro 2,5 %", factu="Réception des factures électroniques", users="Utilisateurs illimités", compta="Export du journal ; formats CSV, XLS, QIF, OFX"),
  "Memo Bank": dict(remun="Valorisation de trésorerie en euros, dollars et livres (formule Scale)", sous="IBAN virtuels", iban="Oui", inter="Virements internationaux", compta="API"),
@@ -91,7 +92,7 @@ def section_fonctions(t):
 
 # ---------- coût selon le nombre d'opérations ----------
 REGLES = {  # (formule, prix, opérations incluses, prix au-delà)
-    "Revolut Business": [("Basique", 10, 10, 0.20), ("Grow", 35, 100, 0.20), ("Scale", 125, 1000, 0.20)],
+    "Revolut Business": [("Basique", 10, 10, 0.20)],
     "L by LCL Pro": [("offre unique", 9, 40, 0.40)],
     "Pro by Crédit Agricole": [("Liberté", 10, 10, 0.50)],
     "Hello bank! Pro": [("offre unique", 10.90, 10 ** 6, 0)],
@@ -115,10 +116,10 @@ def table_couts():
     lignes.append(["<strong>Finom</strong>"] + ["0 € (Solo) jusqu'à 2 500 € de virements sortants par mois ; 17 € HT (Basic) jusqu'à 25 000 €"] + [""] * 4)
     lignes.append(["<strong>Manager.one</strong>"] + ["29,99 €"] * 4 + [""])
     lignes.append(["<strong>Wise Business</strong>", "0 € d'abonnement, 60 € à l'ouverture, frais par virement selon la devise", "", "", "", ""])
-    lignes.append(["<strong>Memo Bank</strong>"] + ["449 €"] * 5)
+    lignes.append(["<strong>Memo Bank</strong>", "Dès 449 € HT par mois, tarification selon les volumes", "", "", "", ""])
     mini = []
     for k in OPS:
-        autres = sorted([(cout(n, k)[1], "%s %s" % (n, cout(n, k)[0])) for n in noms if n != "Vivid Business"] + [(6.90, "Vivid Business Basic")])
+        autres = sorted([(cout(n, k)[1], ("%s %s" % (n, cout(n, k)[0])).replace(" offre unique", "")) for n in noms if n != "Vivid Business"] + [(6.90, "Vivid Business Basic")])
         mini.append("Vivid Business Standard à 0 € pour un indépendant ; ensuite %s à %s, puis %s à %s" % (autres[0][1], C.eur(autres[0][0]), autres[1][1], C.eur(autres[1][0])))
     return tbl(["Compte"] + ["%d opérations par mois" % k for k in OPS], lignes), mini
 
@@ -126,19 +127,21 @@ def table_couts():
 def page_moins_cher():
     table, mini = table_couts()
     s20 = sorted(((cout(n, 20)[1], n, cout(n, 20)[0]) for n in ["Vivid Business", "Shine", "Qonto", "L by LCL Pro", "Revolut Business", "Pro by Crédit Agricole", "Hello bank! Pro"]))
-    corps = ('<p class="intro" style="font-size:1.12rem;color:var(--gray-700);"><strong>Réponse rapide.</strong> Pour 20 virements et prélèvements par mois, le compte pro le moins cher est %s (%s) à %s, devant %s (%s) à %s et %s (%s) à %s. Le classement change avec le nombre d\'opérations : le tableau donne le coût de chaque compte de 5 à 200 opérations.</p>\n'
-             % (s20[0][1], s20[0][2], C.eur(s20[0][0]), s20[1][1], s20[1][2], C.eur(s20[1][0]), s20[2][1], s20[2][2], C.eur(s20[2][0]))
+    lab = lambda x: "%s (%s)" % (x[1], x[2]) if x[2] != "offre unique" else x[1]
+    ex = " et ".join(lab(x) for x in s20 if abs(x[0] - s20[2][0]) < 0.005)
+    corps = ('<p class="intro" style="font-size:1.12rem;color:var(--gray-700);"><strong>Réponse rapide.</strong> Pour 20 virements et prélèvements par mois, le compte pro le moins cher est %s à %s (formule réservée aux indépendants), devant %s à %s, puis %s à %s. Le classement change avec le nombre d\'opérations : le tableau donne le coût de chaque compte de 5 à 200 opérations.</p>\n'
+             % (lab(s20[0]), C.eur(s20[0][0]), lab(s20[1]), C.eur(s20[1][0]), ex, C.eur(s20[2][0]))
              + '<h2 id="cout">Coût mensuel selon le nombre d\'opérations</h2>\n<p>Pour chaque compte : prix de la formule la moins chère à ce volume, virements et prélèvements SEPA hors forfait compris.</p>\n' + table
              + '<p style="color:var(--gray-600);font-size:.9rem;">Prix par mois tels qu\'affichés par chaque marque, relevés sur les grilles officielles le %s. Pro by Crédit Agricole : calcul sur la formule Liberté. Vivid Business : formule Standard, réservée aux indépendants ; pour une société, la formule Basic est à 6,90 € par mois.</p>\n' % DATE
              + '<h2 id="moins-cher">Le moins cher à chaque volume</h2>\n<ul>' + "".join("<li><strong>%d opérations par mois</strong> : %s.</li>" % (k, m) for k, m in zip(OPS, mini)) + "</ul>\n"
              + '<h2 id="seuils">Quand changer de formule</h2>\n<ul><li>Shine Free (0 €, 3 opérations puis 0,50 € HT) reste moins cher que Shine Start (9 € HT) jusqu\'à 21 opérations par mois.</li>'
                '<li>Qonto Basic (9 € HT, 30 opérations puis 0,20 €) reste moins cher que Qonto Smart (19 € HT) jusqu\'à 80 opérations.</li>'
-               '<li>Revolut Business Basique (10 €, 10 virements puis 0,20 €) reste moins cher que Grow (35 €) jusqu\'à %d virements.</li>'
-               '<li>L by LCL Pro (9 € HT) inclut 40 opérations, puis 0,40 € l\'unité ; il est à 0 € pour les clients particuliers LCL.</li></ul>\n' % (10 + int((35 - 10) / 0.20))
+               '<li>L by LCL Pro (9 € HT) inclut 40 opérations, puis 0,40 € l\'unité ; il est à 0 € pour les clients particuliers LCL.</li></ul>\n'
              + '<h2 id="frais">Les autres frais à regarder</h2>\n<ul><li><strong>Carte physique</strong> : en option à 7 € HT chez Shine Free ; aucune carte physique incluse chez Finom Solo.</li>'
                '<li><strong>Ouverture</strong> : 60 € une seule fois chez Wise Business.</li><li><strong>Dépôt de capital</strong> : 69 € chez Qonto ; pack dès 69 € HT chez Shine ; gratuit en agence chez Pro by Crédit Agricole et L by LCL Pro.</li>'
                '<li><strong>Paiements en devises</strong> : 1,9 % par paiement chez L by LCL Pro, 1 % de change chez Vivid Business, 0,6 % au-delà du quota chez Revolut Business.</li></ul>\n'
              + '<div class="rel-links"><h2>Pour aller plus loin</h2><div class="rel-list"><a href="/comparatifs/comptes-pro.html" class="rel-chip">Comparatif des comptes pro →</a><a href="/guides/compte-pro-gratuit.html" class="rel-chip">Compte pro gratuit →</a><a href="/comparatifs/compte-pro-auto-entrepreneur.html" class="rel-chip">Compte pro auto-entrepreneur →</a><a href="/avis/vivid-business.html" class="rel-chip">Avis Vivid Business →</a></div></div>\n')
+    corps = corps.replace("L by LCL Pro (offre unique) à", "L by LCL Pro à").replace("Hello bank! Pro (offre unique) à", "Hello bank! Pro à")
     faq = [("Quel compte pro a les frais les moins chers ?", "Cela dépend du nombre d'opérations. " + " ".join("À %d opérations par mois : %s." % (k, m) for k, m in zip(OPS, mini))),
            ("Quel est le compte pro le moins cher pour une société ?", "Vivid Business Basic est à 6,90 € par mois, Qonto Basic, Shine Start et L by LCL Pro à 9 € HT, Revolut Business Basique et Pro by Crédit Agricole Liberté à 10 €, Hello bank! Pro à 10,90 € HT."),
            ("Un compte pro à 0 € coûte-t-il vraiment 0 € ?", "Shine Free facture 0,50 € HT par opération au-delà de 3 par mois : 20 opérations reviennent à 8,50 €. Finom Solo est gratuit jusqu'à 2 500 € de virements sortants par mois. Vivid Business Standard ne facture pas les virements SEPA sortants.")]
@@ -151,7 +154,7 @@ def page_gratuit():
               ["<strong>Shine</strong> — Free", "0 €", "3 virements et prélèvements, puis 0,50 € HT", "1 carte virtuelle ; carte physique en option à 7 € HT", "Au-delà de 21 opérations par mois, Shine Start (9 € HT) coûte moins", "Activité qui démarre, moins de 20 opérations par mois"],
               ["<strong>Finom</strong> — Solo", "0 €", "Virements sortants gratuits jusqu'à 2 500 € par mois", "1 carte virtuelle, pas de carte physique incluse", "1 utilisateur ; virements internationaux à 1 %", "Indépendant avec peu de sorties d'argent"],
               ["<strong>L by LCL Pro</strong>", "0 € pour les clients particuliers LCL (9 € HT sinon)", "40 virements et prélèvements, puis 0,40 €", "1 Visa Platinum Business et 5 cartes virtuelles", "Gratuité liée à un compte particulier LCL", "Indépendant ou dirigeant déjà client LCL"],
-              ["<strong>Wise Business</strong>", "0 € par mois", "Frais par virement selon la devise, dès 0,2 %", "", "60 € à l'ouverture ; IBAN belge", "Activité tournée vers l'international"]]
+              ["<strong>Wise Business</strong>", "0 € par mois", "Frais par virement selon la devise, dès 0,2 %", "Première carte gratuite ; carte supplémentaire 4 €", "60 € à l'ouverture ; IBAN belge", "Activité tournée vers l'international"]]
     corps = ('<p class="intro" style="font-size:1.12rem;color:var(--gray-700);"><strong>Réponse rapide.</strong> Cinq comptes pro du comparatif n\'ont pas de frais mensuels : Vivid Business (Standard), Shine (Free), Finom (Solo), L by LCL Pro pour les clients particuliers LCL, et Wise Business, qui facture 60 € à l\'ouverture. Le plus complet à 0 € est Vivid Business Standard, avec virements SEPA sortants et cartes gratuits ; il est réservé aux indépendants.</p>\n'
              '<h2 id="comparatif">Les comptes pro sans frais mensuels</h2>\n'
              + tbl(["Compte et formule", "Prix par mois", "Opérations incluses", "Cartes", "Limites", "Pour qui"], lignes)
@@ -190,23 +193,23 @@ def page_avis_vivid():
                '<li><strong>Retraits</strong> : gratuits jusqu\'à 200 € par mois en Basic et 500 € en Pro et Enterprise, puis 1 %.</li><li><strong>Plafonds avancés et restrictions par catégorie</strong> sur les formules Pro, Enterprise, Enterprise+ et Pro+.</li></ul>\n'
              + '<h2 id="virements">Virements et international</h2>\n<ul><li>Virements SEPA sortants gratuits.</li><li>Virements SWIFT sortants : de 5 à 35 gratuits par mois selon la formule, puis 5 € ; non disponibles avec Standard.</li><li>Change hors euro : 1 % ; change entre comptes Vivid : 0,50 %.</li></ul>\n'
              + '<h2 id="gestion">Facturation, comptabilité et équipe</h2>\n<ul><li>Création et envoi de factures illimités.</li><li>Justificatifs illimités et export pour le comptable ; intégrations avec Agicap, Sage et Pennylane.</li><li>Membres d\'équipe illimités sur les formules sociétés ; budgets, rôles personnalisés et flux d\'approbation sur Enterprise, Enterprise+ et Pro+.</li></ul>\n'
-             + '<h2 id="limites">Ce que Vivid Business ne fait pas</h2>\n<ul><li>Pas de dépôt d\'espèces ni d\'encaissement de chèques.</li><li>Pas de dépôt de capital en France.</li><li>Service client par chat et par e-mail, 24 h/24 et 7 j/7, sans ligne téléphonique.</li><li>La formule à 0 € est réservée aux indépendants.</li></ul>\n'
-             + '<h2 id="fiable">Vivid Money est-il fiable ?</h2>\n<p>Vivid Business est proposé par Vivid Money S.A., un établissement de monnaie électronique agréé au Luxembourg, qui opère en France par une succursale. Les fonds des clients sont cantonnés, c\'est-à-dire conservés séparément des fonds propres de l\'établissement. Les comptes ont un IBAN français.</p>\n'
+             + '<h2 id="limites">Ce que Vivid Business ne fait pas</h2>\n<ul><li>La grille tarifaire ne prévoit ni dépôt d\'espèces ni encaissement de chèques.</li><li>Pas de dépôt de capital en France.</li><li>Service client par chat et par e-mail, 24 h/24 et 7 j/7.</li><li>La formule à 0 € est réservée aux indépendants.</li></ul>\n'
+             + '<h2 id="fiable">Vivid Money est-il fiable ?</h2>\n<p>Vivid Business est proposé par Vivid Money S.A., un établissement de monnaie électronique agréé au Luxembourg et supervisé par la CSSF ; ce n\'est pas une banque. Les fonds des clients sont conservés séparément de ceux de l\'établissement, sur des comptes de cantonnement auprès de banques partenaires et dans un fonds monétaire. Les fonds détenus chez Natixis sont couverts par la garantie française des dépôts, jusqu\'à 100 000 € par client. Les comptes ont un IBAN français.</p>\n'
              + '<h2 id="note">Notre note : %s/10</h2>\n' % note
              + tbl(["Critère", "Poids", "Note"], [[lab, "%d %%" % w, "<strong>%s/10</strong>" % C.fr(a[k][0])] for k, lab, w in C.POIDS])
              + '<h2 id="pour-qui">Pour qui ?</h2>\n<ul><li><strong>Indépendant</strong> : la formule Standard à 0 € couvre les virements SEPA et les cartes.</li><li><strong>Société avec de la trésorerie</strong> : le taux après l\'offre de départ va de 0,5 % (Basic) à 2,25 % (Enterprise+).</li>'
                '<li><strong>Société à créer</strong> : le dépôt de capital n\'est pas proposé ; Qonto (69 €) et Shine (pack dès 69 € HT) le font.</li><li><strong>Activité avec espèces ou chèques</strong> : voir Shine, Hello bank! Pro ou Pro by Crédit Agricole.</li></ul>\n'
              + '<div class="rel-links"><h2>Pour aller plus loin</h2><div class="rel-list"><a href="/comparatifs/qonto-vs-vivid-business.html" class="rel-chip">Vivid Business ou Qonto →</a><a href="/comparatifs/comptes-pro.html" class="rel-chip">Comparatif des comptes pro →</a><a href="/guides/compte-pro-gratuit.html" class="rel-chip">Compte pro gratuit →</a><a href="/code-promo/vivid-business.html" class="rel-chip">Offre de bienvenue Vivid Business →</a><a href="/avis/qonto.html" class="rel-chip">Avis Qonto →</a></div></div>\n'
              + '<p style="color:var(--gray-600);font-size:.9rem;">Source : <a href="https://vivid.money/fr-fr/business/plans/" target="_blank" rel="nofollow noopener">grille tarifaire officielle Vivid Business</a>, relevée le %s.</p>' % DATE)
-    faq = [("Quel est notre avis sur Vivid Business ?", "Vivid Business obtient %s/10. Ses atouts : une formule à 0 € pour les indépendants, une trésorerie rémunérée, du cashback et des comptes avec IBAN français illimités. Ses limites : pas d'espèces ni de chèques, pas de dépôt de capital en France, pas de ligne téléphonique." % note),
-           ("Vivid Money est-il fiable ?", "Vivid Business est proposé par Vivid Money S.A., un établissement de monnaie électronique agréé au Luxembourg, présent en France par une succursale. Les fonds des clients sont cantonnés, séparément des fonds de l'établissement."),
+    faq = [("Quel est notre avis sur Vivid Business ?", "Vivid Business obtient %s/10. Ses atouts : une formule à 0 € pour les indépendants, une trésorerie rémunérée, du cashback et des comptes avec IBAN français illimités. Ses limites : ni espèces ni chèques, pas de dépôt de capital en France." % note),
+           ("Vivid Money est-il fiable ?", "Vivid Business est proposé par Vivid Money S.A., un établissement de monnaie électronique agréé au Luxembourg et supervisé par la CSSF. Les fonds des clients sont conservés séparément de ceux de l'établissement ; ceux détenus chez Natixis sont couverts par la garantie française des dépôts jusqu'à 100 000 € par client."),
            ("Vivid Business est-il gratuit ?", "Oui pour les indépendants, avec la formule Standard à 0 € par mois. Pour une société, la première formule, Basic, est à 6,90 € par mois. Les formules payantes ont 2 mois d'essai gratuit."),
            ("Quel taux pour la trésorerie chez Vivid Business ?", "5,5 % en euros pendant les 5 premiers mois, puis de 0,5 % à 2,7 % selon la formule."),
            ("Vivid Business donne-t-il un IBAN français ?", "Oui, sur toutes les formules, avec des comptes supplémentaires en nombre illimité."),
-           ("Peut-on déposer des chèques ou des espèces chez Vivid Business ?", "Non, Vivid Business ne propose ni dépôt d'espèces ni encaissement de chèques."),
+           ("Peut-on déposer des chèques ou des espèces chez Vivid Business ?", "Non, la grille tarifaire Vivid Business ne prévoit ni dépôt d'espèces ni encaissement de chèques."),
            ("Peut-on déposer le capital de sa société chez Vivid Business ?", "Non, le dépôt de capital n'est pas proposé en France. Qonto le facture 69 € et Shine propose un pack dès 69 € HT.")]
     g.annexe("avis/vivid-business.html", [("Accueil", "/"), ("Avis", "/avis.html")], "Avis Vivid Business 2027 : tarifs, trésorerie rémunérée, cashback et limites",
-             "Avis Vivid Business 2027 : tarifs, trésorerie, cashback, limites", "Avis Vivid Business : formules de 0 € à 249 € par mois, trésorerie rémunérée, cashback, IBAN français, limites (pas d'espèces, de chèques ni de dépôt de capital) et note Selectum.", corps, faq)
+             "Avis Vivid Business 2027 : tarifs, trésorerie, cashback, limites", "Avis Vivid Business : formules de 0 € à 249 € par mois, trésorerie rémunérée, cashback, IBAN français, limites (ni espèces, ni chèques, ni dépôt de capital) et note Selectum.", corps, faq)
 
 
 def page_duel():
@@ -218,7 +221,7 @@ def page_duel():
               ["Virements SEPA", "Sortants gratuits", "30 (Basic), 100 (Smart), 200 (Premium) par mois, puis 0,20 € ou 0,10 €"],
               ["Essai gratuit", "2 mois sur les formules payantes", "1 mois"],
               ["Trésorerie rémunérée", v["remun"], q["remun"]], ["Cashback", v["cash"], "Non"], ["Sous-comptes", v["sous"], q["sous"]], ["Cartes", v["cartes"], q["cartes"]],
-              ["IBAN français", "Oui", "Oui"], ["Dépôt de capital", "Non proposé en France", "69 €"], ["Espèces et chèques", "Non", "Chèques : 2 € l'unité"],
+              ["IBAN français", "Oui", "Oui"], ["Dépôt de capital", "Non proposé en France", "69 €"], ["Espèces et chèques", "Non prévus dans la grille tarifaire", "Chèques : 2 € l'unité"],
               ["Devis et factures", v["factu"], q["factu"]], ["Gestion des dépenses", v["dep"], q["dep"]], ["Utilisateurs", v["users"], q["users"]],
               ["Expert-comptable", v["compta"], q["compta"]], ["International", v["inter"], q["inter"]]]
     sim = [["Indépendant, 20 opérations par mois", "0 € (Standard)", "%s (Basic)" % C.eur(C.cout("Qonto", 20)[1])],
