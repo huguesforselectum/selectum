@@ -18,7 +18,7 @@ CHAINE = "https://www.youtube.com/@Selectum_compare"
 INTERDITES = {"comparatifs/terminaux-paiement.html", "comparatifs/comptes-pro.html", "comparatifs/terminal-paiement.html"}
 
 VIDEOS = [  # une vidéo = une seule page. id, publication (heure de Paris), titre affiché, phrase, page
- dict(id="M7ubJ5GfOC8", date="2026-12-18T18:00", titre="Meilleur TPE 2027 : 5 terminaux comparés", texte="SumUp, Qonto, PayPal Zettle, myPOS et Flatpay : tarifs officiels et coût réel selon le montant encaissé.",
+ dict(id="M7ubJ5GfOC8", date="2026-12-18T18:00", titre="Meilleur TPE 2027 : 5 terminaux comparés", texte="SumUp, Qonto, PayPal POS (ex-Zettle), myPOS et Flatpay : tarifs officiels et coût réel selon le montant encaissé.",
       pages=["guides/comment-choisir-son-tpe.html"]),
  dict(id="cCx8Fbc8qck", date="2026-12-19T18:00", titre="SumUp ou myPOS : lequel est le moins cher ?", texte="Commission, abonnement, versement et matériel : les deux terminaux comparés formule par formule.",
       pages=["comparatifs/sumup-vs-mypos.html"]),
@@ -39,7 +39,7 @@ VIDEOS = [  # une vidéo = une seule page. id, publication (heure de Paris), tit
 ]
 NOMS = {  # libellé des liens internes entre les pages à vidéo
  "comparatifs/sumup-vs-mypos.html": "SumUp ou myPOS", "avis/sumup.html": "avis SumUp", "comparatifs/tpe-sans-abonnement.html": "TPE sans abonnement", "comparatifs/frais-tpe-comparatif.html": "frais de TPE comparés",
- "avis/mypos.html": "avis myPOS", "avis/zettle.html": "avis PayPal Zettle", "guides/compte-pro-avec-terminal-de-paiement.html": "compte pro avec terminal de paiement", "guides/comment-choisir-son-tpe.html": "comment choisir son TPE",
+ "avis/mypos.html": "avis myPOS", "avis/zettle.html": "avis PayPal POS (ex-Zettle)", "guides/compte-pro-avec-terminal-de-paiement.html": "compte pro avec terminal de paiement", "guides/comment-choisir-son-tpe.html": "comment choisir son TPE",
  "comparatifs/alternative-sumup.html": "alternatives à SumUp"}
 
 
