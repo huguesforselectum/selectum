@@ -107,6 +107,7 @@
 <style>.preset-btn{cursor:pointer;border:1px solid var(--gray-300);background:var(--white);color:var(--gray-700);border-radius:999px;padding:6px 14px;font-size:.9rem;font-weight:600;transition:all .15s}.preset-btn:hover{border-color:var(--blue);color:var(--blue)}</style>
 <div class="tool-form" id="calc">
   <div class="tool-row"><label for="ca">CA encaissé par carte / mois (€)</label><input type="number" id="ca" value="5000" min="0" step="100"></div>
+  <div class="tool-row"><label for="nv">Virements myPOS vers votre banque / mois</label><input type="number" id="nv" value="0" min="0" step="1"></div>
   <div id="presets" style="display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 2px;">
     <button type="button" class="preset-btn" data-ca="1000">1 000 €</button>
     <button type="button" class="preset-btn" data-ca="3000">3 000 €</button>
@@ -121,7 +122,7 @@
 <div class="highlight-box"><p id="verdict">💡 Renseignez votre CA pour voir le classement.</p></div>
 
 <h2 id="detail">Détail par formule</h2>
-<p style="color:var(--gray-600);font-size:.95rem;">Coût mensuel = <strong>commission × CA carte + abonnement + frais de virement</strong>, à votre volume. La formule retenue ci-dessus est surlignée. myPOS : 4 virements par mois vers votre banque sont comptés (1 € l'un avec la formule One, inclus avec Plus et Pro).</p>
+<p style="color:var(--gray-600);font-size:.95rem;">Coût mensuel = <strong>commission × CA carte + abonnement + frais de virement</strong>, à votre volume. La formule retenue ci-dessus est surlignée. myPOS : indiquez ci-dessus votre nombre de virements par mois vers votre banque (1 € l'un avec la formule One, 15 gratuits avec Plus, 30 avec Pro).</p>
 <div style="overflow-x:auto;"><table class="comparison-table" style="min-width:560px;"><thead><tr><th>Acteur</th><th>Formule</th><th>Commission</th><th>Abonnement et virements</th><th>Coût / mois</th></tr></thead><tbody id="detail-rows"></tbody></table></div>
 
 <h2 id="materiel">Prix du matériel (one-off, HT)</h2>
@@ -150,7 +151,7 @@
 </div></div>
 <script>
 // Grilles officielles vérifiées le 22/12/2026 — taux présentiel, cartes particuliers EEE.
-// Qonto : "abo" = compte pro Basic requis (9 € HT/mois, facturé annuellement) ; taux de 0,5 % appliqué dès 20 000 €/mois. myPOS : NV virements par mois vers la banque (1 € en One, 15 gratuits en Plus, 30 en Pro).
+// Qonto : "abo" = compte pro Basic requis (9 € HT/mois, facturé annuellement) ; taux de 0,5 % appliqué dès 20 000 €/mois. myPOS : virements vers la banque saisis par le visiteur (1 € en One, 15 gratuits en Plus, 30 en Pro).
 var PROV=[
  {n:"Qonto",go:"/go/qonto-tpe",plans:[
    {f:"Terminal + compte pro Basic",com:0.7,abo:9,palier:[20000,0.5]}]},
@@ -166,12 +167,13 @@ var PROV=[
    {f:"Taux unique",com:1.75,abo:0}]}
 ];
 function fmt(x){return x.toLocaleString("fr-FR",{maximumFractionDigits:0})+" €";}
-var NV=4;
+var NV=0;
 function taux(p,ca){return (p.palier&&ca>=p.palier[0])?p.palier[1]:p.com;}
 function virs(p){return p.vir?Math.max(0,NV-p.vir[1])*p.vir[0]:0;}
 function planCost(p,ca){return ca*taux(p,ca)/100+p.abo+virs(p);}
 function calc(){
  var ca=parseFloat(document.getElementById("ca").value)||0;
+ NV=Math.max(0,parseInt(document.getElementById("nv").value,10)||0);
  // Meilleure formule par acteur
  var res=PROV.map(function(a){
    var best=a.plans.map(function(p){return {f:p.f,com:taux(p,ca),abo:p.abo+virs(p),total:planCost(p,ca)};})

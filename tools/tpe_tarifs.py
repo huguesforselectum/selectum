@@ -5,18 +5,21 @@ Les taux ci-dessous sont ceux du tableau de comparatifs/terminaux-paiement.html
 (grilles officielles revérifiées le 22/12/2026). verifier() contrôle que la
 page principale affiche toujours ces valeurs : si un tarif change, on corrige les deux endroits.
 Hypothèse de tous les calculs : cartes de particuliers de l'Espace économique européen, en présentiel,
-hors achat du terminal. Coût = commission x encaissements + abonnement + frais de virement vers la banque.
+hors achat du terminal. Coût = commission x encaissements + abonnement.
 Depuis le 22/12/2026 (décisions de Hugues) :
 - Qonto passe à 0,5 % à partir de 20 000 € encaissés par mois (palier annoncé sur qonto.com/fr/get-paid/retail) ;
-- myPOS : NB_VIREMENTS virements SEPA par mois vers la banque du commerçant sont comptés (1 € en One,
-  15 gratuits puis 0,50 € en Plus, 30 gratuits puis 0,25 € en Pro) ;
+- myPOS : les virements SEPA vers la banque du commerçant sont payants (1 € en One, 15 gratuits puis 0,50 €
+  en Plus, 30 gratuits puis 0,25 € en Pro ; vérifié en direct sur mypos.com le 22/12/2026). Leur nombre dépend de
+  chaque commerçant : AUCUNE hypothèse n'est faite (consigne de Hugues). Les coûts affichés sont hors virements,
+  le tarif est rappelé à côté (NOTE_MYPOS) et les simulateurs laissent le visiteur saisir son nombre de virements ;
 - Flatpay : engagement de 36 mois rappelé partout où son coût est affiché ;
 - Zettle s'appelle « PayPal POS (ex-Zettle) ».
 """
 DATE_TARIFS = "22 décembre 2026"
 DATE_FONCTIONS = "21 décembre 2026"
 DATE_MAJ = "22 décembre 2026"
-NB_VIREMENTS = 4            # hypothèse : un virement par semaine du compte myPOS vers la banque
+NB_VIREMENTS = 0            # aucun virement supposé : le visiteur saisit le sien dans les simulateurs
+NOTE_MYPOS = "myPOS : coût hors virements vers votre banque, facturés 1 € l'un avec la formule One (15 gratuits par mois avec Plus, 30 avec Pro)"
 PP = "PayPal POS (ex-Zettle)"
 
 # (nom affiché, formules [(libellé, taux %, abonnement €/mois)], terminal dès, lien /go/)

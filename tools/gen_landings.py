@@ -56,6 +56,8 @@ def landing(d):
           <a href="{o["go"]}" class="btn-secondary" target="_blank" rel="sponsored nofollow noopener">Voir →</a>
         </div>'''
     price_html=f'<div class="lp-price">{html.escape(top["price"])}</div>' if top.get('price') else ''
+    # Flatpay engage 36 mois : pas de mention « Sans engagement » sous son bouton (22/12/2026)
+    sans_eng='' if top["name"]=="Flatpay" else '✓ Sans engagement &nbsp;·&nbsp; '
     title=f'{short_h1} — Notre n°1 : {top["name"]} | Selectum'
     desc=html.escape(html.unescape(d['desc']) or f"Découvrez notre sélection n°1 pour {short_h1.lower()} : {top['name']}. Comparez les meilleures offres et profitez de l'offre du moment.")
     return f'''<!DOCTYPE html>
@@ -100,7 +102,7 @@ def landing(d):
         {price_html}
       </div>
       <a href="{top["go"]}" class="btn-green lp-cta" target="_blank" rel="sponsored nofollow noopener">Voir l'offre {html.escape(top["name"])} →</a>
-      <div class="lp-reassure">✓ Sans engagement &nbsp;·&nbsp; ✓ Offre vérifiée &nbsp;·&nbsp; ✓ 100% indépendant</div>
+      <div class="lp-reassure">{sans_eng}✓ Offre vérifiée &nbsp;·&nbsp; ✓ 100% indépendant</div>
     </div>
   </div>
 </section>

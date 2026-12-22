@@ -141,7 +141,7 @@ M["fleuriste"] = dict(nom="fleuriste", sujet="un fleuriste", lieu="chez un fleur
         ("Commandes par téléphone", "Un paiement à distance (lien de paiement) est facturé plus cher que le présentiel et n'entre pas dans la simulation."),
         ("Sur un bouquet à {p} €", "La commission est de {t175} à 1,75 %, {t089} à 0,89 % et {t07} à 0,7 %."),
     ],
-    faq=[("Faut-il un abonnement TPE quand l'activité est saisonnière ?", "Seulement si les mois creux restent au-dessus du seuil de rentabilité : 2 209 € encaissés par mois chez SumUp, 1 875 € chez myPOS (4 virements par mois vers votre banque compris). En dessous, le sans-abonnement coûte moins cher.")])
+    faq=[("Faut-il un abonnement TPE quand l'activité est saisonnière ?", "Seulement si les mois creux restent au-dessus du seuil de rentabilité : 2 209 € encaissés par mois chez SumUp, 2 375 € chez myPOS (hors virements vers votre banque, 1 € l'un en formule One). En dessous, le sans-abonnement coûte moins cher.")])
 
 M["boutique"] = dict(nom="boutique", sujet="une boutique", lieu="en boutique", v=8000, p=45, cols=[], autres=0.1, src=[],
     cle="En boutique, comparez la commission à votre volume réel, puis le lien avec la caisse.",

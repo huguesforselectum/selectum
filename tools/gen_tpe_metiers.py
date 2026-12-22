@@ -53,21 +53,21 @@ def jetons(m):
     return j, sim, b1, b2
 
 
-SCRIPT = """<script>(function(){var A=__DATA__,NV=__NV__;
+SCRIPT = """<script>(function(){var A=__DATA__,NV=0;
 function eur(x){return x.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';}
 function ent(x){return Math.round(x).toLocaleString('fr-FR');}
 function pc(t){return String(t).replace('.',',')+' %';}
 function best(a,v){var b=null;a.plans.forEach(function(p){var t=(a.palier&&v>=a.palier[0])?a.palier[1]:p[1],w=a.virements&&a.virements[p[0]],x=w?Math.max(0,NV-w[1])*w[0]:0,c=v*t/100+p[2]+x;if(!b||c<b.c-1e-9)b={f:p[0],t:t,abo:p[2],x:x,c:c};});b.hors=!!(a.minimum&&v<a.minimum);if(b.hors)b.c+=a.redevance;return b;}
 function nom(r){return r.a.plans.length>1?r.a.n+' ('+r.b.f+')':r.a.n;}
 function mini(rs){var m=Math.min.apply(null,rs.map(function(r){return r.b.c;}));var g=rs.filter(function(r){return Math.abs(r.b.c-m)<0.005;});return {t:g.length>1?g.map(nom).join(' et ')+', à égalité':nom(g[0]),c:m,compte:!!g[0].a.compte};}
-function calc(){var v=Math.max(0,parseFloat(document.getElementById('tpe-v').value)||0),p=Math.max(0,parseFloat(document.getElementById('tpe-p').value)||0);
+function calc(){var v=Math.max(0,parseFloat(document.getElementById('tpe-v').value)||0),p=Math.max(0,parseFloat(document.getElementById('tpe-p').value)||0);NV=Math.max(0,parseInt(document.getElementById('tpe-n').value,10)||0);
 var rows=document.querySelectorAll('#tpe-sim tbody tr'),res=A.map(function(a){return {a:a,b:best(a,v)};});
 res.forEach(function(r,i){var td=rows[i].children;td[1].textContent=r.b.f+' : '+pc(r.b.t)+(r.b.abo?' + '+ent(r.b.abo)+' €/mois':'')+(r.b.x?' + '+ent(r.b.x)+' € de virements':'');td[2].innerHTML='<strong>'+eur(r.b.c)+(r.b.hors?'*':'')+'</strong>';td[3].textContent=eur(r.b.c*12)+(r.b.hors?'*':'');td[4].textContent=eur(p*r.b.t/100);});
 var ok=res.filter(function(r){return !r.b.hors;}),x=mini(ok),y=mini(ok.filter(function(r){return !r.a.compte;}));
 var s='Pour <strong>'+ent(v)+' €</strong> encaissés par carte chaque mois, le moins cher est <strong>'+x.t+'</strong> : <strong>'+eur(x.c)+'</strong> par mois'+(x.compte?', compte pro compris':'')+'.';
 if(x.compte)s+=' Sans compte pro : <strong>'+y.t+'</strong>, '+eur(y.c)+'.';
 document.getElementById('tpe-verdict').innerHTML=s;var e=document.getElementById('tpe-pth');if(e)e.textContent='Commission sur un ticket de '+ent(p)+' €';}
-['tpe-v','tpe-p'].forEach(function(i){document.getElementById(i).addEventListener('input',calc);});})();</script>"""
+['tpe-v','tpe-p','tpe-n'].forEach(function(i){document.getElementById(i).addEventListener('input',calc);});})();</script>"""
 
 
 def bloc_simulation(m, j, sim, b1, b2):
@@ -84,17 +84,17 @@ def bloc_simulation(m, j, sim, b1, b2):
     style = "width:110px;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:1rem;"
     out = ('<h2 id="simulation">💶 Simulation : combien coûte un TPE %s ?</h2>\n' % m["lieu"]
            + '<p><strong>Profil type retenu :</strong> %s € encaissés par carte chaque mois, ticket moyen de %s €, soit environ %s paiements. C\'est une hypothèse de calcul, pas une statistique : remplacez-la par vos chiffres.</p>\n' % (j["v"], j["p"], j["n"])
-           + '<div class="highlight-box" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;"><label>Encaissements carte par mois <input id="tpe-v" type="number" inputmode="numeric" min="0" step="100" value="%d" style="%s"> €</label><label>Ticket moyen <input id="tpe-p" type="number" inputmode="numeric" min="0" step="1" value="%d" style="%s"> €</label></div>\n' % (v, style, p, style)
+           + '<div class="highlight-box" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;"><label>Encaissements carte par mois <input id="tpe-v" type="number" inputmode="numeric" min="0" step="100" value="%d" style="%s"> €</label><label>Ticket moyen <input id="tpe-p" type="number" inputmode="numeric" min="0" step="1" value="%d" style="%s"> €</label><label>Virements myPOS vers votre banque, par mois <input id="tpe-n" type="number" inputmode="numeric" min="0" step="1" value="0" style="%s"></label></div>\n' % (v, style, p, style, style)
            + '<div class="comparison-table-wrap"><table class="comparison-table" id="tpe-sim"><thead><tr><th>Solution</th><th>Formule la plus avantageuse</th><th>Coût par mois</th><th>Coût par an</th><th id="tpe-pth">Commission sur un ticket de %s €</th><th>Terminal dès (HT)</th></tr></thead><tbody>%s</tbody></table></div>\n' % (j["p"], lignes)
            + '<p id="tpe-verdict" class="highlight-box" style="display:block;">💡 %s</p>\n' % verdict
-           + '<p style="color:var(--gray-600);font-size:.9rem;">Coût = commission × encaissements + abonnement éventuel, hors achat du terminal, pour des cartes de particuliers européennes en présentiel. Qonto : compte pro compris (9 € HT par mois), 0,5 %% à partir de 20 000 € encaissés par mois. myPOS : %d virements par mois vers votre banque compris (1 € l\'un avec la formule One). *Flatpay engage pour 36 mois et demande 1 300 € encaissés par mois ; en dessous, une redevance de 50 € HT s\'ajoute, et son taux se négocie sous le maximum de 1,29 %%. Grilles officielles vérifiées le %s : <a href="/comparatifs/terminaux-paiement.html#sources">sources et détail dans le comparatif des terminaux de paiement</a>.</p>\n' % (T.NB_VIREMENTS, T.DATE_TARIFS))
+           + '<p style="color:var(--gray-600);font-size:.9rem;">Coût = commission × encaissements + abonnement éventuel, hors achat du terminal, pour des cartes de particuliers européennes en présentiel. Qonto : compte pro compris (9 € HT par mois), 0,5 %% à partir de 20 000 € encaissés par mois. %s : indiquez leur nombre dans le simulateur. *Flatpay engage pour 36 mois et demande 1 300 € encaissés par mois ; en dessous, une redevance de 50 € HT s\'ajoute, et son taux se négocie sous le maximum de 1,29 %%. Grilles officielles vérifiées le %s : <a href="/comparatifs/terminaux-paiement.html#sources">sources et détail dans le comparatif des terminaux de paiement</a>.</p>\n' % (T.NOTE_MYPOS, T.DATE_TARIFS))
     if m["autres"]:
         f = m["autres"]; q = next(r for r in sim if r["n"] == "Qonto")["c"]; fl = next(r for r in sim if r["n"] == "Flatpay")["c"]
         qmix = v * ((1 - f) * 0.7 + f * T.QONTO_AUTRES_CARTES) / 100 + 9
         s = (1.29 - 0.7 - 900 / v) / (T.QONTO_AUTRES_CARTES - 0.7) * 100
         out += ('<h3 id="autres-cartes">Cartes professionnelles et étrangères : ce qui change</h3>\n<p>Les coûts du tableau valent pour des cartes de particuliers européennes. Le taux Qonto passe de 0,7 %% à 2,6 %% sur les cartes professionnelles et hors Union européenne : si %d %% de vos encaissements viennent de ces cartes, Qonto revient à <strong>%s par mois au lieu de %s</strong>. Flatpay applique le même taux à toutes les cartes (1,29 %% au maximum, soit %s) : il devient moins cher que Qonto lorsque ces cartes dépassent <strong>%d %% de vos encaissements</strong>. Square ajoute 1,5 %% sur les cartes hors France. Pour SumUp et myPOS, vérifiez sur la grille le taux appliqué à ces cartes avec les formules Plus.</p>\n'
                 % (round(f * 100), T.eur(qmix), T.eur(q), T.eur(fl), round(s)))
-    return out + SCRIPT.replace("__DATA__", data).replace("__NV__", str(T.NB_VIREMENTS)) + "\n"
+    return out + SCRIPT.replace("__DATA__", data) + "\n"
 
 
 def a_retenir(nom, cols):
@@ -121,7 +121,7 @@ def construire(slug, m, P):
     bref = ('<div id="en-bref" class="intro-box" style="background:#f0f6ff;border:1px solid #d6e4ff;border-radius:14px;padding:18px 20px;margin:18px 0;"><h2 style="margin-top:0;">⚡ En bref</h2>'
             '<div class="comparison-table-wrap"><table class="comparison-table"><thead><tr><th>#</th><th>Solution</th><th>Note</th><th>Coût par mois pour ce profil</th><th>À retenir %s</th></tr></thead><tbody>%s</tbody></table></div>'
             '<p style="margin:10px 0 0;font-size:.9rem;color:var(--gray-600);">Classement et notes : ceux du comparatif général. Coût : %s € encaissés par mois, cartes de particuliers européennes, hors achat du terminal%s.</p></div>\n'
-            % (m["lieu"], lig, j["v"], (" (*redevance Flatpay de 50 € comprise, minimum de 1 300 € non atteint)" if par_nom["Flatpay"]["hors"] else "") + ". myPOS : %d virements par mois vers votre banque compris. Flatpay : engagement de 36 mois" % T.NB_VIREMENTS))
+            % (m["lieu"], lig, j["v"], (" (*redevance Flatpay de 50 € comprise, minimum de 1 300 € non atteint)" if par_nom["Flatpay"]["hors"] else "") + ". %s. Flatpay : engagement de 36 mois" % T.NOTE_MYPOS))
     besoins = '<h2 id="metier">Ce qui compte %s</h2>\n' % m["lieu"] + "".join("<h3>%s</h3>\n<p>%s</p>\n" % (fmt(a), fmt(b)) for a, b in m["besoins"])
     classement = ('<h2 id="classement">🏆 Notre classement</h2>\n' + P["cartes"]
                   + '\n<p class="rank-note" style="font-size:.85rem;color:var(--gray-500);margin-top:12px;">Classement général Selectum, identique à celui du <a href="/comparatifs/terminaux-paiement.html">comparatif des terminaux de paiement</a> : les notes ne changent pas d\'un métier à l\'autre. Ce qui change, c\'est le coût pour votre profil, calculé dans la simulation. Qonto et PayPal POS ont la même note (8,6) ; Qonto passe devant car il est moins cher dès 5 000 € encaissés par mois, à condition d\'avoir un compte pro Qonto.</p>\n')
@@ -136,7 +136,7 @@ def construire(slug, m, P):
             % (j["v"], j["p"], j["b1"], j["c1"], j["compte1"], " Sans compte pro : %s, %s." % (j["b2"], j["c2"]) if b1[0]["compte"] else "", P["noms"][0], P["notes"][0], P["noms"][1], P["notes"][1])),
            ("Combien coûte un TPE %s ?" % pour, "Pour %s € encaissés par carte chaque mois, hors achat du terminal : %s. Le terminal s'achète une fois, de 0 € avec Tap to Pay à 199 € HT." % (j["v"], tous))]
     faq += [(fmt(q), fmt(a)) for q, a in m["faq"]]
-    faq.append(("Comment cette simulation est-elle calculée ?", "Coût mensuel = commission × encaissements par carte + abonnement éventuel, avec la formule la plus avantageuse de chaque acteur, pour des cartes de particuliers européennes en présentiel. Pour myPOS, %d virements par mois vers votre banque sont comptés (1 € l'un avec la formule One). Les taux viennent des grilles officielles vérifiées le %s. Le profil type est une hypothèse, modifiable dans le simulateur." % (T.NB_VIREMENTS, T.DATE_TARIFS)))
+    faq.append(("Comment cette simulation est-elle calculée ?", "Coût mensuel = commission × encaissements par carte + abonnement éventuel, avec la formule la plus avantageuse de chaque acteur, pour des cartes de particuliers européennes en présentiel. Pour myPOS, le coût est donné hors virements vers votre banque (1 € l'un avec la formule One, 15 gratuits par mois avec Plus, 30 avec Pro) : le simulateur vous laisse indiquer leur nombre. Les taux viennent des grilles officielles vérifiées le %s. Le profil type est une hypothèse, modifiable dans le simulateur." % T.DATE_TARIFS))
     faq_html = '<div class="faq" id="questions"><h2>❓ Questions fréquentes</h2>' + "".join('<div class="faq-item"><div class="faq-question">%s <span>+</span></div><div class="faq-answer">%s</div></div>' % (H.escape(q, False), H.escape(a, False)) for q, a in faq) + "</div>\n"
     src = []
     for k in m["src"]:
@@ -237,14 +237,15 @@ def maj_principale():
     seg = re.search(r'(<h2 id="simulation">.*?<tbody>)(.*?)(</tbody>)', t, re.S)
     vols = (1000, 5000, 10000); sims = [T.simulation(v) for v in vols]; lig = ""
     for i, a in enumerate(T.ACTEURS):
-        sous = {"Qonto": " <small>(+ compte dès 9 €)</small>", "Flatpay": " <small>(taux max)</small>", "myPOS": " <small>(%d virements compris)</small>" % T.NB_VIREMENTS}.get(a["n"], "")
+        sous = {"Qonto": " <small>(+ compte dès 9 €)</small>", "Flatpay": " <small>(taux max)</small>", "myPOS": " <small>(hors virements)</small>"}.get(a["n"], "")
         cel = "".join("<td>%s%s%s</td>" % (T.eur(s[i]["c"]), "*" if s[i]["hors"] else "", " <small>(%s)</small>" % ("sans abo" if s[i]["f"] == "sans abonnement" else s[i]["f"]) if len(a["plans"]) > 1 else "") for s in sims)
         lig += "\n        <tr><td><strong>%s</strong>%s</td>%s</tr>" % (a["n"], sous, cel)
     t = t[:seg.start(2)] + lig + "\n      " + t[seg.end(2):]
     t = t.replace("*Flatpay applique un chiffre d'affaires minimum de 1 300 €/mois (sinon redevance de 50 €) et un taux négociable sous le maximum de 1,29 %.",
-                  "myPOS : %d virements par mois vers votre banque compris (1 € l'un avec la formule One). *Flatpay engage pour 36 mois et applique un minimum de 1 300 € encaissés par mois : en dessous, la redevance de 50 € HT est comprise dans le coût affiché ; son taux se négocie sous le maximum de 1,29 %%." % T.NB_VIREMENTS)
-    t = t.replace("le <strong>sans-abonnement</strong> (SumUp, myPOS, Square) est le plus économique", "le <strong>sans-abonnement</strong> (SumUp, Square) est le plus économique")
+                  T.NOTE_MYPOS + ". *Flatpay engage pour 36 mois et applique un minimum de 1 300 € encaissés par mois : en dessous, la redevance de 50 € HT est comprise dans le coût affiché ; son taux se négocie sous le maximum de 1,29 %.")
+    t = t.replace("le <strong>sans-abonnement</strong> (SumUp, Square) est le plus économique", "le <strong>sans-abonnement</strong> (SumUp, myPOS, Square) est le plus économique")
     t = t.replace("Qonto et Zettle ont la même note (8,6)", "Qonto et PayPal POS ont la même note (8,6)")
+    t = re.sub(r"myPOS : \d+ virements par mois vers votre banque compris \(1 € l'un avec la formule One\)\.", T.NOTE_MYPOS + ".", t)
     ecrire(MAIN, t)
 
 
@@ -268,7 +269,7 @@ def duels(P):
         rows = "".join("<tr><td><strong>%s</strong></td><td>%s</td><td>%s</td></tr>" % tuple(H.escape(x, quote=False) for x in l) for l in lignes)
         note = "Coût mensuel estimé = commission × encaissements carte + abonnement éventuel, hors achat du matériel, avec la formule la plus avantageuse de chaque acteur au volume indiqué. À titre indicatif."
         if "myPOS" in (A, B):
-            note += " myPOS : %d virements par mois vers votre banque compris (1 € l'un avec la formule One, inclus avec Plus et Pro)." % T.NB_VIREMENTS
+            note += " " + T.NOTE_MYPOS + "."
         if "Flatpay" in (A, B):
             note += " *Flatpay : engagement de 36 mois ; taux maximum de 1,29 %, négociable ; redevance de 50 € HT comprise sous 1 300 € encaissés par mois."
         bloc = ('<!--chiffres-tpe--><h2 id="chiffres">%s vs %s : les chiffres</h2>\n'
@@ -285,11 +286,11 @@ def calculateur():
     """Simulateur de coût TPE : palier Qonto à 0,5 % et virements myPOS, comme dans tools/tpe_tarifs.py."""
     f = "outils/calculateur-cout-tpe.html"; t = lire(f); t0 = t
     t = t.replace("// Grilles officielles vérifiées le 16/12/2026 (Qonto : 18/12/2026)", "// Grilles officielles vérifiées le 22/12/2026")
-    t = t.replace('taux réduit 0,5 % dès 20 000 €/mois non simulé.', 'taux de 0,5 % appliqué dès 20 000 €/mois. myPOS : NV virements par mois vers la banque (1 € en One, 15 gratuits en Plus, 30 en Pro).')
+    t = t.replace('taux réduit 0,5 % dès 20 000 €/mois non simulé.', 'taux de 0,5 % appliqué dès 20 000 €/mois. myPOS : virements vers la banque saisis par le visiteur (1 € en One, 15 gratuits en Plus, 30 en Pro).')
     t = t.replace('{f:"Terminal + compte pro Basic",com:0.7,abo:9}]},', '{f:"Terminal + compte pro Basic",com:0.7,abo:9,palier:[20000,0.5]}]},')
     t = t.replace('{f:"One",com:1.69,abo:0},\n   {f:"Plus",com:0.89,abo:19},\n   {f:"Pro",com:0.79,abo:39}]},', '{f:"One",com:1.69,abo:0,vir:[1,0]},\n   {f:"Plus",com:0.89,abo:19,vir:[0.5,15]},\n   {f:"Pro",com:0.79,abo:39,vir:[0.25,30]}]},')
     t = t.replace('function planCost(p,ca){return ca*p.com/100+p.abo;}',
-                  'var NV=%d;\nfunction taux(p,ca){return (p.palier&&ca>=p.palier[0])?p.palier[1]:p.com;}\nfunction virs(p){return p.vir?Math.max(0,NV-p.vir[1])*p.vir[0]:0;}\nfunction planCost(p,ca){return ca*taux(p,ca)/100+p.abo+virs(p);}' % T.NB_VIREMENTS)
+                  'var NV=0;\nfunction taux(p,ca){return (p.palier&&ca>=p.palier[0])?p.palier[1]:p.com;}\nfunction virs(p){return p.vir?Math.max(0,NV-p.vir[1])*p.vir[0]:0;}\nfunction planCost(p,ca){return ca*taux(p,ca)/100+p.abo+virs(p);}')
     t = t.replace("var best=a.plans.map(function(p){return {f:p.f,com:p.com,abo:p.abo,total:planCost(p,ca)};})", "var best=a.plans.map(function(p){return {f:p.f,com:taux(p,ca),abo:p.abo+virs(p),total:planCost(p,ca)};})")
     t = t.replace("'</td><td>'+p.com.toLocaleString(\"fr-FR\")+' %</td><td>'+fmt(p.abo)+'</td>", "'</td><td>'+taux(p,ca).toLocaleString(\"fr-FR\")+' %</td><td>'+fmt(p.abo+virs(p))+'</td>")
     t = t.replace("· abonnement '+fmt(r.abo)+' — soit", "· abonnement et virements '+fmt(r.abo)+' — soit")
@@ -298,8 +299,20 @@ def calculateur():
     t = t.replace("16 décembre 2026", T.DATE_TARIFS)
     t = t.replace("<th>Commission</th><th>Abonnement</th><th>Coût / mois</th>", "<th>Commission</th><th>Abonnement et virements</th><th>Coût / mois</th>")
     note = "Coût mensuel = <strong>commission × CA carte + abonnement</strong>, à votre volume. La formule retenue ci-dessus est surlignée."
-    if note in t:
-        t = t.replace(note, "Coût mensuel = <strong>commission × CA carte + abonnement + frais de virement</strong>, à votre volume. La formule retenue ci-dessus est surlignée. myPOS : %d virements par mois vers votre banque sont comptés (1 € l'un avec la formule One, inclus avec Plus et Pro)." % T.NB_VIREMENTS)
+    t = t.replace(note, "Coût mensuel = <strong>commission × CA carte + abonnement + frais de virement</strong>, à votre volume. La formule retenue ci-dessus est surlignée.")
+    # aucun nombre de virements supposé : le visiteur saisit le sien
+    t = re.sub(r"var NV=\d+;", "var NV=0;", t)
+    t = t.replace("myPOS : NV virements par mois vers la banque (1 € en One, 15 gratuits en Plus, 30 en Pro).", "myPOS : virements vers la banque saisis par le visiteur (1 € en One, 15 gratuits en Plus, 30 en Pro).")
+    if 'id="nv"' not in t:
+        champ = '<input type="number" id="ca" value="5000" min="0" step="100"></div>'
+        assert champ in t
+        t = t.replace(champ, champ + '\n  <div class="tool-row"><label for="nv">Virements myPOS vers votre banque / mois</label><input type="number" id="nv" value="0" min="0" step="1"></div>', 1)
+    if 'getElementById("nv")' not in t:
+        ca = ' var ca=parseFloat(document.getElementById("ca").value)||0;'
+        assert ca in t
+        t = t.replace(ca, ca + '\n NV=Math.max(0,parseInt(document.getElementById("nv").value,10)||0);', 1)
+    t = re.sub(r"(frais de virement</strong>, à votre volume\. La formule retenue ci-dessus est surlignée\.)[^<]*",
+               lambda x: x.group(1) + " myPOS : indiquez ci-dessus votre nombre de virements par mois vers votre banque (1 € l'un avec la formule One, 15 gratuits avec Plus, 30 avec Pro).", t, count=1)
     if t != t0: ecrire(f, t)
     return "palier:[20000,0.5]" in t and "vir:[1,0]" in t and "function virs" in t
 
@@ -322,22 +335,22 @@ def etoffer_principal(resume):
         '      <h2 id="seuils">📊 Quel TPE est le moins cher selon vos encaissements ?</h2>\n'
         '      <p>Le terminal le moins cher n\'est pas le même à 1 000 € et à 10 000 € encaissés par mois. Le tableau reprend le calcul de la simulation sur sept volumes, avec la formule la plus avantageuse de chaque acteur.</p>\n'
         '      <div class="comparison-table-wrap"><table class="comparison-table"><thead><tr><th>Encaissements carte par mois</th>%s<th>Le moins cher sans compte pro</th><th>Le moins cher, compte pro Qonto compris</th></tr></thead><tbody>%s</tbody></table></div>\n'
-        '      <p style="color:var(--gray-500);font-size:.85rem;">Coût mensuel HT, cartes de particuliers européennes en présentiel, hors achat du terminal. Qonto : compte pro compris (9 € HT par mois), 0,5 %% à partir de 20 000 € encaissés par mois. myPOS : NBVIR virements par mois vers votre banque compris (1 € l\'un avec la formule One, inclus avec Plus et Pro). *Flatpay : engagement de 36 mois ; redevance de 50 € comprise lorsque le minimum de 1 300 € encaissés n\'est pas atteint ; son taux se négocie sous le maximum de 1,29 %%.</p>\n'
+        '      <p style="color:var(--gray-500);font-size:.85rem;">Coût mensuel HT, cartes de particuliers européennes en présentiel, hors achat du terminal. Qonto : compte pro compris (9 € HT par mois), 0,5 %% à partir de 20 000 € encaissés par mois. NOTEMYPOS. *Flatpay : engagement de 36 mois ; redevance de 50 € comprise lorsque le minimum de 1 300 € encaissés n\'est pas atteint ; son taux se négocie sous le maximum de 1,29 %%.</p>\n'
         '      <h3>Les seuils de bascule</h3>\n      <ul>\n'
         '      <li><strong>SumUp Plus</strong> (0,89 %% + 19 € par mois) devient moins cher que SumUp sans abonnement (1,75 %%) à partir de <strong>%s € encaissés par mois</strong> ; SumUp Max (0,69 %% + 49 €) à partir de %s €.</li>\n'
-        '      <li><strong>myPOS Plus</strong> (0,89 %% + 19 €) devient moins cher que myPOS One (1,69 %% + 1 € par virement) à partir de <strong>%s €</strong>, avec NBVIR virements par mois vers votre banque ; myPOS Pro (0,79 %% + 39 €) à partir de %s €.</li>\n'
+        '      <li><strong>myPOS Plus</strong> (0,89 %% + 19 €) devient moins cher que myPOS One (1,69 %%) à partir de <strong>%s €</strong>, hors virements : chaque virement vers votre banque payé 1 € en formule One abaisse ce seuil de 125 € ; myPOS Pro (0,79 %% + 39 €) à partir de %s €.</li>\n'
         '      <li><strong>Qonto</strong> (0,7 %% + compte à 9 € HT) devient moins cher que Square (1,65 %%) à partir de <strong>%s €</strong> et qu\'un lecteur à 1,75 %% à partir de %s €. Si vous avez déjà un compte Qonto, seule la commission de 0,7 %% s\'ajoute. À partir de 20 000 € encaissés par mois, Qonto annonce 0,5 %%.</li>\n'
         '      <li><strong>Flatpay</strong> (1,29 %% au maximum, sans abonnement, engagement de 36 mois) est le moins cher sans compte pro entre 1 300 € et %s € encaissés par mois ; au-delà, SumUp Plus et myPOS Plus passent devant.</li>\n'
         '      <li><strong>Cartes professionnelles et hors Union européenne</strong> : Qonto passe de 0,7 %% à 2,6 %%, Square ajoute 1,5 %% hors France, Flatpay garde le même taux pour toutes les cartes.</li>\n      </ul>\n'
         '      <h3 id="cout-annuel">Coût sur un an</h3>\n'
         '      <div class="comparison-table-wrap"><table class="comparison-table"><thead><tr><th>Solution</th><th>1 000 €/mois</th><th>5 000 €/mois</th><th>10 000 €/mois</th><th>20 000 €/mois</th><th>Terminal dès (HT, payé une fois)</th></tr></thead><tbody>%s</tbody></table></div>\n'
-        '      <p style="color:var(--gray-500);font-size:.85rem;">Coût annuel = 12 × le coût mensuel de la simulation, hors achat du terminal, virements myPOS compris. *Redevance Flatpay comprise sous 1 300 € encaissés par mois.</p>\n'
+        '      <p style="color:var(--gray-500);font-size:.85rem;">Coût annuel = 12 × le coût mensuel de la simulation, hors achat du terminal et hors virements myPOS. *Redevance Flatpay comprise sous 1 300 € encaissés par mois.</p>\n'
         '      <h2 id="metiers">🧑‍🍳 Quel TPE pour quel métier ?</h2>\n'
         '      <p>Chaque page métier part d\'un profil type (une hypothèse de calcul, modifiable sur la page) et détaille ce qui est propre à l\'activité : titres-restaurant, pourboire, connexion en déplacement, cartes étrangères.</p>\n'
         '      <div class="comparison-table-wrap"><table class="comparison-table"><thead><tr><th>Métier</th><th>Profil type simulé</th><th>Le moins cher (compte pro compris)</th><th>Le moins cher sans compte pro</th></tr></thead><tbody>%s</tbody></table></div>\n'
         "      <!--/tpe-plus-->\n"
         % ("".join("<th>%s</th>" % a["n"] for a in T.ACTEURS), lig, T.entier(T.seuil(su[0], su[1])), T.entier(T.seuil(su[1], su[2])), T.entier(T.seuil(my[0], my[1], MY)), T.entier(T.seuil(my[1], my[2], MY)),
-           T.entier(q_sq), T.entier(q_su), T.entier(19 / (1.29 - 0.89) * 100), an, met)).replace("NBVIR", str(T.NB_VIREMENTS))
+           T.entier(q_sq), T.entier(q_su), T.entier(19 / (1.29 - 0.89) * 100), an, met)).replace("NOTEMYPOS", T.NOTE_MYPOS)
     if "<!--tpe-plus-->" in t:
         t = re.sub(r"<!--tpe-plus-->.*?<!--/tpe-plus-->\n", lambda x: plus, t, flags=re.S)
     else:
@@ -354,9 +367,9 @@ def etoffer_principal(resume):
     nq = [("Quel est le TPE le moins cher pour 5 000 € encaissés par mois ?", "Qonto : %s par mois, compte pro compris (0,7 %% + 9 € HT). Sans compte pro, %s à %s, devant Flatpay (%s au taux maximum, avec un engagement de 36 mois), Square (%s) et PayPal POS (%s)."
            % (T.eur(s5["Qonto"]["c"], 0), T.libelle(b5).replace(", à égalité", " sont à égalité"), T.eur(b5[0]["c"]), T.eur(s5["Flatpay"]["c"]), T.eur(s5["Square"]["c"]), T.eur(s5[T.PP]["c"]))),
           ("Quel est le TPE le moins cher pour 20 000 € encaissés par mois ?", "%s : %s par mois, compte pro compris, au taux de 0,5 %% que Qonto annonce à partir de 20 000 € encaissés par mois. Sans compte pro : %s, %s. Un lecteur à 1,75 %% sans abonnement coûterait 350 €." % (T.libelle(T.moins_chers(20000)), T.eur(T.moins_chers(20000)[0]["c"]), T.libelle(T.moins_chers(20000, True)), T.eur(T.moins_chers(20000, True)[0]["c"]))),
-          ("Quel TPE pour moins de 1 000 € encaissés par mois ?", "Un lecteur sans abonnement : Square à 1,65 %%, SumUp ou PayPal POS à 1,75 %%. Pour 500 € encaissés, cela représente %s à %s par mois. myPOS affiche 1,69 %%, mais chaque virement vers votre banque coûte 1 € : %s avec %d virements. Qonto ne devient moins cher qu'à partir de %s € encaissés, et Flatpay demande 1 300 € par mois au minimum."
-           % (T.eur(s500["Square"]["c"]), T.eur(s500["SumUp"]["c"]), T.eur(s500["myPOS"]["c"]), T.NB_VIREMENTS, T.entier(q_sq))),
-          ("À partir de quel montant un abonnement TPE est-il rentable ?", "À partir de %s € encaissés par mois chez SumUp (Plus : 0,89 %% + 19 €) et de %s € chez myPOS (Plus : 0,89 %% + 19 €, %d virements par mois compris). En dessous, le sans-abonnement coûte moins cher." % (T.entier(T.seuil(su[0], su[1])), T.entier(T.seuil(my[0], my[1], MY)), T.NB_VIREMENTS))]
+          ("Quel TPE pour moins de 1 000 € encaissés par mois ?", "Un lecteur sans abonnement : Square à 1,65 %%, SumUp ou PayPal POS à 1,75 %%. Pour 500 € encaissés, cela représente %s à %s par mois. myPOS affiche 1,69 %% (%s), plus 1 € par virement vers votre banque. Qonto ne devient moins cher qu'à partir de %s € encaissés, et Flatpay demande 1 300 € par mois au minimum."
+           % (T.eur(s500["Square"]["c"]), T.eur(s500["SumUp"]["c"]), T.eur(s500["myPOS"]["c"]), T.entier(q_sq))),
+          ("À partir de quel montant un abonnement TPE est-il rentable ?", "À partir de %s € encaissés par mois chez SumUp (Plus : 0,89 %% + 19 €) et de %s € chez myPOS (Plus : 0,89 %% + 19 €, hors virements vers votre banque). En dessous, le sans-abonnement coûte moins cher." % (T.entier(T.seuil(su[0], su[1])), T.entier(T.seuil(my[0], my[1], MY))))]
     t = poser_questions(t, nq)
     ecrire(MAIN, t)
 
