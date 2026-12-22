@@ -80,7 +80,7 @@ def bloc_plus():
         '</tbody></table></div>\n'
         % (DATE, seuil(s[0], s[1]) - 1, seuil(s[0], s[1]), seuil(s[1], s[2]), seuil(s[2], s[3]), seuil(q[0], q[1]), seuil(q[1], q[2]),
            eur(cout("Shine", 120)[1]), eur(cout("Qonto", 120)[1]), eur(cout("Shine", 300)[1]), eur(cout("Qonto", 300)[1]), eur(cout("Qonto", 500)[1]), eur(cout("Shine", 500)[1]))
-        + section_notes() + "      <!--/cp-plus-->\n")
+        + "      <!--/cp-plus-->\n")
 
 
 def questions():
@@ -118,6 +118,13 @@ def faq_ld(t, ajout):
 DATE_NOTES = "22 décembre 2026"
 POIDS = (("t", "Tarifs", 30), ("p", "Produit", 30), ("s", "Service client", 20), ("c", "Transparence et conformité", 20))
 AUTRES = [
+    dict(nom="L by LCL Pro", offre="L by LCL Pro est gratuit pour les clients particuliers LCL (0 € au lieu de 9 € HT par mois). L'offre de 6 mois offerts concernait les ouvertures de compte du 16 novembre au 20 décembre 2026.", src="https://www.l.lcl.fr/pro/tarifs", prio=-1,
+         logo="l-by-lcl-pro.png", go="/go/l-by-lcl-pro", url="https://www.l.lcl.fr/pro", tags=["Indépendants", "Facturation"], prix="9 € HT par mois · 0 € pour les clients LCL",
+         desc="Compte en ligne de LCL : 40 virements et prélèvements par mois, carte Visa Platinum Business, facturation Kolecto incluse.",
+         t=(9, "9 € HT par mois, 40 virements et prélèvements inclus"),
+         p=(7.5, "5 sur 10 : carte, cartes virtuelles, devis et factures (Kolecto), pré-comptabilité, dépôt de capital en agence"),
+         s=(8, "téléphone, e-mail et chat ; horaires non indiqués"),
+         c=(10, "grille publique, banque (Crédit Lyonnais), IBAN français, sans engagement")),
     dict(nom="Wise Business", offre="Wise Business ne facture pas d'abonnement : l'ouverture du compte coûte 60 € une seule fois. Aucune offre de bienvenue n'est affichée sur sa page tarifs.", src='https://wise.com/fr/pricing/business', logo="wise.png", go="/go/wise-business", url="https://wise.com/fr/pricing/business", tags=["Multidevise", "Sans abonnement"], prix="0 € par mois · 60 € à l'ouverture",
          desc="Compte multidevise sans abonnement : virements dès 0,2 % selon la devise, conversion dès 0,2 %.",
          t=(8.5, "0 € d'abonnement, 60 € à l'ouverture (5 € par mois sur un an), frais de virement variables selon la devise"),
@@ -211,7 +218,7 @@ def cartes_autres(t):
              '          <div class="offer-score-mini"><b>%s</b><span>/10</span></div><div class="offer-buy"><a href="%s" class="btn-green" target="_blank" rel="sponsored nofollow noopener">Voir l\'offre →</a>'
              '<a class="card-bonus" href="/code-promo/%s.html" title="Offre de bienvenue %s">🎁 Offre de bienvenue</a></div>\n        </div>'
              % (img, nom, a["desc"], "".join('<span class="offer-tag">%s</span>' % x for x in a["tags"]), a["prix"], ("%.1f" % a["note"]).replace(".", ","), a["go"], slug, nom))
-        cartes.append((-a["note"], k, c))
+        cartes.append((-a["note"], a.get("prio", k), c))
     cartes.sort(key=lambda x: (x[0], x[1]))
     corps = "".join(re.sub(r'<div class="offer-rank">\d+</div>', '<div class="offer-rank">%d</div>' % r, c, count=1) for r, (_, _, c) in enumerate(cartes, 2))
     t = t[:i] + m.group(1) + top + corps + "</div>" + m.group(3) + t[j:]
@@ -235,6 +242,14 @@ def cartes_autres(t):
     # tableau détaillé : informations relevées le 22/12/2026
     t = t.replace("Basique 10 € (Grow, Scale, Enterprise : voir grille)", "Basique 10 € · Grow 35 € · Scale 125 € · Enterprise sur devis")
     t = t.replace("<td>Forfait unique, prix sur demande</td>", "<td>Forfait unique à 29,99 € par mois</td>")
+    lcl = ("<tr><td><strong>L by LCL Pro</strong></td><td>9 € HT · 0 € pour les clients particuliers LCL</td><td>40 virements et prélèvements, puis 0,40 €</td><td>1 Visa Platinum Business · 5 cartes virtuelles</td>"
+           "<td>1,9 % par paiement en devise</td><td>—</td><td>Gratuit, en agence</td><td>Kolecto : devis, facturation électronique, pré-comptabilité</td><td>EI (dont micro-entreprise), EURL, SASU, SAS, SARL, SCI</td></tr>")
+    if "40 virements et prélèvements, puis 0,40 €" not in t:
+        mm = re.search(r"<tr><td><strong>Pro by Crédit Agricole</strong></td>.*?</tr>", t, re.S)
+        t = t[:mm.end()] + "\n" + lcl + t[mm.end():]
+        t = t.replace("Comparatif détaillé : 10 comptes pro sur 8 critères", "Comparatif détaillé : 11 comptes pro sur 8 critères").replace("10 comptes sur 8 critères", "11 comptes sur 8 critères").replace("10 offres comparées", "11 offres comparées")
+        t = t.replace('<li>Pro by Crédit Agricole — ', '<li>L by LCL Pro — <a href="https://www.l.lcl.fr/pro/tarifs" target="_blank" rel="nofollow noopener">grille officielle</a> (relevée le 22 décembre 2026)</li>\n      <li>Pro by Crédit Agricole — ', 1)
+    t = t.replace("10 comptes pro comparés", "11 comptes pro comparés")
     r = open("_redirects", encoding="utf-8").read()
     for a in AUTRES:
         if a["url"] and not re.search(r"^%s\s" % re.escape(a["go"]), r, re.M):
@@ -279,7 +294,6 @@ def methodologie():
     bloc = ('<!--notes-doc--><h2 id="notes-documentation">Notes sur documentation</h2>\n<p>Quand une marque n\'a pas encore fait l\'objet d\'un parcours réel, sa note est établie <strong>sur documentation</strong> : même pondération, mais à partir des seules informations publiées sur son site officiel (grille tarifaire, fonctions, canaux du service client, statut réglementaire). '
             'L\'application, l\'ergonomie et la réactivité du support ne sont alors pas évaluées. Leur barème est publié sur la page concernée, par exemple pour les <a href="/comparatifs/comptes-pro.html#notes">comptes pro</a>.</p><!--/notes-doc-->\n\n')
     t = re.sub(r"<!--notes-doc-->.*?<!--/notes-doc-->\n\n", "", t, flags=re.S)
-    t = t.replace('<h2 id="affiliation">', bloc + '<h2 id="affiliation">', 1)
     open(f, "w", encoding="utf-8").write(t)
 
 
@@ -294,8 +308,7 @@ def principale():
         t = t.replace('<h2 id="comparatif-detaille">', plus + '      <h2 id="comparatif-detaille">', 1)
     if 'data-sommaire="1"' not in t:
         t = t.replace('<div id="en-bref"', '<p data-sommaire="1" style="font-size:.9rem;color:var(--gray-600);"><strong>Sur cette page :</strong> <a href="#classement">classement</a> · <a href="#tableau">tarifs par formule</a> · <a href="#simulation-cout">coût par profil</a> · <a href="#seuils">le moins cher selon le volume</a> · <a href="#statuts">par statut</a> · <a href="#notes">détail des notes</a> · <a href="#comparatif-detaille">10 comptes sur 8 critères</a> · <a href="#sources">sources</a></p>\n      <div id="en-bref"', 1)
-    if '#notes">détail des notes' not in t:
-        t = t.replace('<a href="#statuts">par statut</a> · <a href="#comparatif-detaille">', '<a href="#statuts">par statut</a> · <a href="#notes">détail des notes</a> · <a href="#comparatif-detaille">', 1)
+    t = t.replace('<a href="#notes">détail des notes</a> · ', '')
     t = re.sub(r'<div class="affiliate-notice">.*?</div>', lambda x: NOTICE, t, count=1, flags=re.S)
     t = t.replace("Tableau comparatif des tarifs (vérifié le 18 décembre 2026)", "Tableau comparatif des tarifs (vérifié le %s)" % DATE)
     t = t.replace("Tarifs relevés sur les grilles officielles le 18 décembre 2026", "Tarifs Qonto, Shine et Finom vérifiés sur les grilles officielles le %s" % DATE)
@@ -325,7 +338,7 @@ def filles(t_main):
                  + tableau()
                  + ('<p><strong>Dépôt de capital :</strong> 69 € chez Qonto ; pack dès 69 € HT chez Shine, ou dès 108 € HT avec 12 mois de compte. Le certificat de dépôt est exigé pour l\'immatriculation de la société.</p>\n' if kind == "societe" else "")
                  + ('<p><strong>Auto-entrepreneur :</strong> un compte dédié devient obligatoire au-delà de 10 000 € de chiffre d\'affaires deux années de suite. Deux formules sont à 0 € par mois : Shine Free (3 opérations incluses) et Finom Solo.</p>\n' if kind == "ae" else "")
-                 + '<p style="color:var(--gray-600);font-size:.9rem;">Grilles officielles vérifiées le %s. Les dix comptes comparés sur huit critères, les sources et la simulation par profil sont dans le <a href="/comparatifs/comptes-pro.html">comparatif complet des comptes pro</a>.</p>\n<!--/cp-fille-->\n' % DATE)
+                 + '<p style="color:var(--gray-600);font-size:.9rem;">Grilles officielles vérifiées le %s. Les onze comptes comparés sur huit critères, les sources et la simulation par profil sont dans le <a href="/comparatifs/comptes-pro.html">comparatif complet des comptes pro</a>.</p>\n<!--/cp-fille-->\n' % DATE)
         t = re.sub(r"<!--cp-fille-->.*?<!--/cp-fille-->\n", "", t, flags=re.S)
         t = re.sub(r'<div id="en-bref".*?(?=<div class="faq">)', lambda x: bloc + "\n" + extra, t, count=1, flags=re.S)
         t = re.sub(r'<div class="affiliate-notice">.*?</div>', lambda x: NOTICE, t, count=1, flags=re.S)
