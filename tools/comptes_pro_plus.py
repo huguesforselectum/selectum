@@ -373,7 +373,7 @@ def cartes_autres(t):
     t = t.replace("Basique 10 € (Grow, Scale, Enterprise : voir grille)", "Basique 10 € · Grow 35 € · Scale 125 € · Enterprise sur devis")
     t = t.replace("<td>Forfait unique, prix sur demande</td>", "<td>Forfait unique à 29,99 € par mois</td>")
     lcl = ("<tr><td><strong>L by LCL Pro</strong></td><td>9 € HT · 0 € pour les clients particuliers LCL</td><td>40 virements et prélèvements, puis 0,40 €</td><td>1 Visa Platinum Business · 5 cartes virtuelles</td>"
-           "<td>1,9 % par paiement en devise</td><td>—</td><td>Gratuit, en agence</td><td>Kolecto : devis, facturation électronique, pré-comptabilité</td><td>EI (dont micro-entreprise), EURL, SASU, SAS, SARL, SCI</td></tr>")
+           "<td>1,9 % par paiement en devise</td><td>Virements et prélèvements reçus ; ni chèques ni espèces dans la grille</td><td>Gratuit, en agence</td><td>Kolecto : devis, facturation électronique, pré-comptabilité</td><td>EI (dont micro-entreprise), EURL, SASU, SAS, SARL, SCI</td></tr>")
     if "40 virements et prélèvements, puis 0,40 €" not in t:
         mm = re.search(r"<tr><td><strong>Pro by Crédit Agricole</strong></td>.*?</tr>", t, re.S)
         t = t[:mm.end()] + "\n" + lcl + t[mm.end():]
