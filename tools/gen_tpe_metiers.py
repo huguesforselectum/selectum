@@ -128,7 +128,7 @@ def construire(slug, m, P):
                   + '\n<p class="rank-note" style="font-size:.85rem;color:var(--gray-500);margin-top:12px;">Classement général Selectum, identique à celui du <a href="/comparatifs/terminaux-paiement.html">comparatif des terminaux de paiement</a> : les notes ne changent pas d\'un métier à l\'autre. Ce qui change, c\'est le coût pour votre profil, calculé dans la simulation. Qonto et Zettle ont la même note (8,6) ; Qonto passe devant car il est moins cher dès 5 000 € encaissés par mois, à condition d\'avoir un compte pro Qonto.</p>\n')
     cols = m["cols"]
     fonctions = ('<h2 id="fonctions">Fonctions utiles %s, solution par solution</h2>\n<div class="comparison-table-wrap"><table class="comparison-table"><thead><tr><th>Solution</th>%s<th>Versement</th><th>Abonnement ou compte</th></tr></thead><tbody>%s</tbody></table></div>\n'
-                 '<p style="color:var(--gray-600);font-size:.9rem;">Fonctions relevées sur les sites officiels le %s, sans test en conditions réelles. « À vérifier » : l\'information ne figurait pas sur les pages consultées.</p>\n'
+                 '<p style="color:var(--gray-600);font-size:.9rem;">Fonctions relevées sur les sites officiels le %s.</p>\n'
                  % (m["lieu"], "".join("<th>%s</th>" % T.ENTETES[c] for c in cols),
                     "".join("<tr><td><strong>%s</strong></td>%s<td>%s</td><td>%s</td></tr>" % (a["n"], "".join("<td>%s</td>" % T.FONCTIONS[a["n"]][c] for c in cols), P["grille"][a["n"]][3], P["grille"][a["n"]][1]) for a in T.ACTEURS),
                     T.DATE_FONCTIONS))

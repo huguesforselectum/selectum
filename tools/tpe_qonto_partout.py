@@ -61,7 +61,6 @@ def page(f):
         for n, e in enumerate(it, 1): e["position"] = n
         return '<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False) + "</script>"
     t = re.sub(r'<script type="application/ld\+json">(.*?)</script>', il, t, flags=re.S)
-    t = re.sub(r'<div class="affiliate-notice">.*?</div>', lambda x: NOTICE, t, count=1, flags=re.S)
     t = t.replace("top 4", "top 5").replace("Top 4", "Top 5")
     open(f, "w", encoding="utf-8").write(t)
     return True

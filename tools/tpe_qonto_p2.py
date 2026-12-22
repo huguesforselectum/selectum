@@ -42,8 +42,6 @@ for a, b in (
     ('<li><strong>Les pros</strong> → myPOS</li>', '<li><strong>Volumes réguliers, compte pro</strong> → Qonto</li><li><strong>Versement instantané</strong> → myPOS</li>'),
     ('Nous avons comparé SumUp, Zettle, myPOS et Flatpay sur les frais', 'Nous avons comparé SumUp, Qonto, Zettle, myPOS et Flatpay sur les frais'),
     ('pour les petits volumes, myPOS pour le versement instantané', "pour les petits volumes, Qonto pour les volumes réguliers quand on a déjà un compte pro Qonto, myPOS pour le versement instantané"),
-    ('<div class="affiliate-notice">ℹ️ <strong>Transparence :</strong> Selectum peut percevoir une commission si vous souscrivez via nos liens. Cela ne biaise pas nos recommandations.</div>',
-     '<div class="affiliate-notice">ℹ️ <strong>Transparence :</strong> Selectum est rémunéré par certaines des marques présentées, sous forme de commission ou de partenariat commercial. Les notes sont établies selon notre <a href="/methodologie.html">méthodologie</a>.</div>'),
     ('🗓️ Mis à jour le 9 décembre 2026 — Vérifié par notre équipe éditoriale', '🗓️ Mis à jour le 21 décembre 2026 — Vérifié par notre équipe éditoriale'),
 ):
     assert a in t, a[:50]; t = t.replace(a, b)

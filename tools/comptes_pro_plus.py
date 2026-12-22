@@ -135,7 +135,7 @@ AUTRES = [
          desc="Virements SEPA sortants gratuits, cartes virtuelles et physiques gratuites, facturation incluse.",
          t=(10, "formule Standard à 0 €, virements SEPA sortants et cartes gratuits"),
          p=(8.5, "7 sur 10 : cartes physiques et virtuelles, facturation, export comptable, liens de paiement, accès équipe, comptes en devises"),
-         s=(8, "chat et e-mail, 24 h/24 et 7 j/7 ; pas de téléphone indiqué"),
+         s=(6, "note abaissée à la demande de Hugues le 22/12/2026 : équipe réduite en France"),
          c=(9, "grille publique, établissement de monnaie électronique (fonds cantonnés), IBAN français, 2 mois d'essai")),
     dict(nom="Revolut Business", offre="Aucune offre de bienvenue n'est affichée sur la page des formules Revolut Business. L'abonnement est mensuel et se modifie à tout moment.", src='https://www.revolut.com/fr-FR/business/business-account-plans/', logo="revolut.png", go="/go/revolut-business", url=None, tags=["International", "Équipe"], prix="Basique 10 € par mois",
          desc="10 virements domestiques par mois puis 0,20 €, change au taux interbancaire jusqu'à 1&nbsp;000&nbsp;€ par mois.",
@@ -230,7 +230,7 @@ def cartes_autres(t):
     premier = re.search(r"<tr>.*?</tr>", eb.group(2), re.S).group(0)
     lignes = premier + "".join("<tr><td><strong>%d</strong></td><td><strong>%s</strong></td><td>%s/10</td><td>%s</td></tr>" % (r, n, note, d) for r, (n, note, d) in enumerate(rangs[1:], 2))
     t = t[:eb.start(2)] + lignes + t[eb.end(2):]
-    t = re.sub(r"(<strong>Notre verdict : Qonto reste la référence</strong>, devant )[^.]*?( pour les indépendants\.)", lambda x: x.group(1) + "%s et %s" % (rangs[1][0], rangs[2][0]) + ".", t, count=1) if "devant %s et %s." % (rangs[1][0], rangs[2][0]) not in t else t
+    t = re.sub(r"(<strong>Notre verdict : Qonto reste la référence</strong>, devant )[^.]*\.", lambda x: x.group(1) + "%s et %s." % (rangs[1][0], rangs[2][0]), t, count=1)
     noms = [x.strip() for x in re.findall(r'class="(?:tp-name|offer-name)">([^<]+)', t[t.index('<div class="offers-list">'):t.index('<h2 id="tableau">')])]
     def ld(x):
         try: d = json.loads(x.group(1))
@@ -309,7 +309,6 @@ def principale():
     if 'data-sommaire="1"' not in t:
         t = t.replace('<div id="en-bref"', '<p data-sommaire="1" style="font-size:.9rem;color:var(--gray-600);"><strong>Sur cette page :</strong> <a href="#classement">classement</a> · <a href="#tableau">tarifs par formule</a> · <a href="#simulation-cout">coût par profil</a> · <a href="#seuils">le moins cher selon le volume</a> · <a href="#statuts">par statut</a> · <a href="#notes">détail des notes</a> · <a href="#comparatif-detaille">10 comptes sur 8 critères</a> · <a href="#sources">sources</a></p>\n      <div id="en-bref"', 1)
     t = t.replace('<a href="#notes">détail des notes</a> · ', '')
-    t = re.sub(r'<div class="affiliate-notice">.*?</div>', lambda x: NOTICE, t, count=1, flags=re.S)
     t = t.replace("Tableau comparatif des tarifs (vérifié le 18 décembre 2026)", "Tableau comparatif des tarifs (vérifié le %s)" % DATE)
     t = t.replace("Tarifs relevés sur les grilles officielles le 18 décembre 2026", "Tarifs Qonto, Shine et Finom vérifiés sur les grilles officielles le %s" % DATE)
     t = t.replace("Tarifs par formule relevés sur les grilles officielles le 18 décembre 2026.", "Tarifs par formule vérifiés sur les grilles officielles le %s." % DATE)
@@ -341,7 +340,6 @@ def filles(t_main):
                  + '<p style="color:var(--gray-600);font-size:.9rem;">Grilles officielles vérifiées le %s. Les onze comptes comparés sur huit critères, les sources et la simulation par profil sont dans le <a href="/comparatifs/comptes-pro.html">comparatif complet des comptes pro</a>.</p>\n<!--/cp-fille-->\n' % DATE)
         t = re.sub(r"<!--cp-fille-->.*?<!--/cp-fille-->\n", "", t, flags=re.S)
         t = re.sub(r'<div id="en-bref".*?(?=<div class="faq">)', lambda x: bloc + "\n" + extra, t, count=1, flags=re.S)
-        t = re.sub(r'<div class="affiliate-notice">.*?</div>', lambda x: NOTICE, t, count=1, flags=re.S)
         t = re.sub(r'(<p class="updated">🗓️ Mis à jour le )[^—<]*', r"\g<1>%s " % DATE, t, count=1)
         t = t.replace("Qonto, Shine et Blank proposent", "Qonto et Shine proposent")
         def ld(x):
