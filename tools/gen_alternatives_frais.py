@@ -206,7 +206,7 @@ def gen_frais():
         faq = [(f"Quels sont les frais de {name} ?",
                 f"Les postes principaux : {', '.join(k.lower() for k, _ in lignes)}. Le détail chiffré à jour figure sur la grille officielle de {name}."),
                (f"Les tarifs {name} affichés ici sont-ils à jour ?",
-                f"Ils ont été vérifiés le {D} sur la grille officielle. En cas d'écart, la page tarifs officielle fait foi — signalez-nous toute erreur à hugues@selectum.fr."),
+                f"Ils ont été vérifiés le {D} sur la grille officielle. En cas d'écart, la page tarifs officielle fait foi — signalez-nous toute erreur à contact@selectum.fr."),
                (f"{name} a-t-il des frais cachés ?",
                 "Les coûts à surveiller sont listés dans le tableau ci-dessus ; lisez toujours les conditions de la formule choisie avant de souscrire.")]
         url = f"https://selectum.fr/guides/frais-{slug}.html"

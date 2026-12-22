@@ -145,7 +145,7 @@ hub+=f'''<div class="hero" style="padding:52px 0 36px;"><div class="container"><
 <a href="/etudes/barometre-frais-crypto.html" class="hub-item">📊 Baromètre 2026 des frais des applications crypto</a>
 <a href="/etudes/classement-hebergeurs-moins-chers.html" class="hub-item">🏆 Classement 2026 des hébergeurs web les moins chers</a>
 </div>
-<div class="highlight-box"><p>💡 Journalistes & blogueurs : ces données sont libres de reprise avec un lien vers la source. Contact : hugues@selectum.fr</p></div>
+<div class="highlight-box"><p>💡 Journalistes & blogueurs : ces données sont libres de reprise avec un lien vers la source. Contact : contact@selectum.fr</p></div>
 </div></div>'''
 hub+=FOOT
 open("etudes.html","w",encoding="utf-8").write(hub)

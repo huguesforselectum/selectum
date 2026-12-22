@@ -104,7 +104,7 @@ def wallester():
 <h3>Alternatives directes</h3><p><strong>Qonto</strong> (cartes + compte complet), <strong>Revolut Business</strong> (multi-devises), <strong>Finom</strong> (gratuit avec facturation).</p>
 {cta}
 <h2 id="historique">🗂️ Historique</h2><ul><li><strong>{D} :</strong> publication initiale de l'avis, tarifs vérifiés à la source.</li></ul>
-<h2 id="methodo-auteur">✍️ Qui a écrit cet avis ?</h2><ul><li><strong>Auteur :</strong> l'équipe éditoriale Selectum — hugues@selectum.fr</li><li><strong>Relecture :</strong> contenu finance relu avant publication</li><li><strong>Méthodologie :</strong> <a href="/methodologie.html">voir comment nous notons</a></li></ul>''',
+<h2 id="methodo-auteur">✍️ Qui a écrit cet avis ?</h2><ul><li><strong>Auteur :</strong> l'équipe éditoriale Selectum — contact@selectum.fr</li><li><strong>Relecture :</strong> contenu finance relu avant publication</li><li><strong>Méthodologie :</strong> <a href="/methodologie.html">voir comment nous notons</a></li></ul>''',
         [("Wallester est-il gratuit ?","Wallester Business propose une offre d'entrée gratuite incluant un volume de cartes virtuelles ; les plans payants débloquent plus de cartes et de fonctionnalités."),
          ("Wallester est-il un compte pro ?","Non, c'est une plateforme de cartes d'entreprise et de gestion des dépenses. Pour un compte pro complet, voyez Qonto ou Shine."),
          ("Wallester est-il régulé ?","Wallester est un établissement de monnaie électronique agréé dans l'Union européenne, partenaire officiel Visa.")]),
