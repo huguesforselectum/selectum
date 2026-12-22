@@ -77,9 +77,10 @@ def bloc_plus():
         '<tr><td><strong>SASU, EURL</strong></td><td>Le dépôt de capital et l\'attestation, nécessaires à l\'immatriculation.</td><td>Dépôt de capital : 69 € chez Qonto ; pack dès 69 € HT chez Shine, ou dès 108 € HT avec 12 mois de compte ; gratuit en agence chez Pro by Crédit Agricole.</td><td><a href="/comparatifs/compte-pro-sasu.html">Compte pro pour SASU</a></td></tr>'
         '<tr><td><strong>SAS, SARL avec associés ou salariés</strong></td><td>Le nombre de cartes et d\'accès inclus.</td><td>Qonto Essential (49 € HT) : 5 cartes physiques, utilisateurs illimités, 250 opérations. Shine Business (45 € HT) : 5 cartes, accès illimités, 300 opérations.</td><td><a href="/comparatifs/compte-pro-sas.html">Compte pro pour SAS</a></td></tr>'
         '<tr><td><strong>Commerçant qui encaisse par carte</strong></td><td>Le coût du terminal ajouté à celui du compte.</td><td>Terminal Qonto : 0,7 %% par paiement, avec un compte dès 9 € HT par mois.</td><td><a href="/comparatifs/terminaux-paiement.html">Comparatif des terminaux de paiement</a></td></tr>'
-        '</tbody></table></div>\n      <!--/cp-plus-->\n'
+        '</tbody></table></div>\n'
         % (DATE, seuil(s[0], s[1]) - 1, seuil(s[0], s[1]), seuil(s[1], s[2]), seuil(s[2], s[3]), seuil(q[0], q[1]), seuil(q[1], q[2]),
-           eur(cout("Shine", 120)[1]), eur(cout("Qonto", 120)[1]), eur(cout("Shine", 300)[1]), eur(cout("Qonto", 300)[1]), eur(cout("Qonto", 500)[1]), eur(cout("Shine", 500)[1])))
+           eur(cout("Shine", 120)[1]), eur(cout("Qonto", 120)[1]), eur(cout("Shine", 300)[1]), eur(cout("Qonto", 300)[1]), eur(cout("Qonto", 500)[1]), eur(cout("Shine", 500)[1]))
+        + section_notes() + "      <!--/cp-plus-->\n")
 
 
 def questions():
@@ -99,30 +100,110 @@ def faq_ld(t, ajout):
     return re.sub(JSON_LD, ld, t, count=0, flags=re.S)
 
 
-# Comptes comparés mais pas encore notés (la méthodologie demande un parcours réel) : listés par prix d'entrée croissant.
-# Faits repris du tableau « 10 comptes sur 8 critères » de la page (grilles officielles relevées le 18/12/2026).
+# ---- Comptes 4 à 10 : NOTES SUR DOCUMENTATION (22/12/2026) ----
+# La méthodologie Selectum note après un parcours réel (ouverture de compte, test du support). Ces sept comptes n'ont
+# pas été ouverts : ils sont notés avec la même pondération (tarifs 30 %, produit 30 %, service client 20 %,
+# transparence et conformité 20 %), mais uniquement sur ce qui se lit sur les sites officiels. Le barème est fixe :
+#   Tarifs      : coût mensuel HT du profil de référence (20 opérations SEPA, 1 carte physique ; frais d'ouverture
+#                 lissés sur 12 mois). 0 € = 10 ; <= 5 € = 9,5 ; <= 10 € = 9 ; <= 15 € = 8,5 ; <= 20 € = 8 ; <= 30 € = 7 ;
+#                 <= 50 € = 6 ; <= 100 € = 5 ; au-delà = 3. Moins 0,5 si une partie du coût n'est pas calculable.
+#   Produit     : 5 + 0,5 par fonction documentée parmi dix (carte physique, cartes virtuelles, facturation, export ou
+#                 connexion comptable, encaissement, dépôt de capital, accès à plusieurs utilisateurs, chèques, espèces,
+#                 comptes en devises). Application et ergonomie non évaluées.
+#   Service     : 6 + 1 chat + 1 téléphone + 1 joignable le soir ou le week-end + 1 conseiller dédié ou agences.
+#                 Réactivité non testée.
+#   Conformité  : grille publique (3 complète, 1,5 partielle) + statut (4 banque avec garantie des dépôts, 3 établissement
+#                 de paiement ou de monnaie électronique) + 1,5 IBAN français + 1,5 sans engagement ou essai gratuit.
+# Chaque sous-note : (valeur, justification affichée). Sources : pages officielles consultées le 22/12/2026.
+DATE_NOTES = "22 décembre 2026"
+POIDS = (("t", "Tarifs", 30), ("p", "Produit", 30), ("s", "Service client", 20), ("c", "Transparence et conformité", 20))
 AUTRES = [
-    ("Wise Business", "wise.png", "/go/wise-business", "https://wise.com/fr/pricing/business", "Compte multidevise sans abonnement : virements dès 0,2 % selon la devise, conversion dès 0,2 %.", ["Multidevise", "Sans abonnement"], "0 € par mois · 60 € à l'ouverture"),
-    ("Vivid Business", "vivid.png", "/go/vivid-business", "https://vivid.money/fr-fr/business/plans/", "Virements SEPA sortants gratuits, cartes virtuelles et physiques gratuites, facturation incluse.", ["Indépendants", "Facturation"], "Standard 0 € · Prime 6,90 €"),
-    ("Revolut Business", "revolut.png", "/go/revolut-business", None, "10 virements domestiques par mois puis 0,20 €, change au taux interbancaire jusqu'à 1&nbsp;000&nbsp;€ par mois.", ["International", "Équipe"], "Basique 10 € par mois"),
-    ("Pro by Crédit Agricole", None, "/go/pro-credit-agricole", "https://pro.credit-agricole.fr/tarifs", "Compte en ligne adossé aux agences : dépôt de capital gratuit, chèques et espèces en agence.", ["Agences", "Dépôt de capital"], "Liberté 10 € · Essentiel 25 €"),
-    ("Hello bank! Pro", "hellobank.png", "/go/hello-bank-pro", "https://www.hellobankpro.fr/", "Virements et prélèvements illimités en France, chèques et espèces dans les automates BNP Paribas.", ["Indépendants", "Chèques et espèces"], "Offre unique 10,90 € HT"),
-    ("Manager.one", None, "/go/manager-one", "https://www.manager.one/fr/tarifs/", "100 virements SEPA sortants par mois, cartes illimitées, compte de dépôt de capital inclus.", ["Forfait unique", "Cartes illimitées"], "Prix sur demande"),
-    ("Memo Bank", None, "/go/memo-bank", "https://memo.bank/tarifs", "Banque pour PME et ETI, tarification selon les volumes.", ["PME et ETI"], "Dès 449 € HT par mois"),
+    dict(nom="Wise Business", logo="wise.png", go="/go/wise-business", url="https://wise.com/fr/pricing/business", tags=["Multidevise", "Sans abonnement"], prix="0 € par mois · 60 € à l'ouverture",
+         desc="Compte multidevise sans abonnement : virements dès 0,2 % selon la devise, conversion dès 0,2 %.",
+         t=(8.5, "0 € d'abonnement, 60 € à l'ouverture (5 € par mois sur un an), frais de virement variables selon la devise"),
+         p=(7.5, "5 fonctions sur 10 : carte, connexion comptable, encaissement par carte, accès équipe, comptes en devises"),
+         s=(8, "chat, e-mail et téléphone ; horaires non indiqués"),
+         c=(7.5, "grille publique, établissement de paiement agréé en Belgique (fonds cantonnés, pas de garantie des dépôts), IBAN belge, sans abonnement")),
+    dict(nom="Vivid Business", logo="vivid.png", go="/go/vivid-business", url="https://vivid.money/fr-fr/business/plans/", tags=["Indépendants", "Facturation"], prix="Standard 0 € · Prime 6,90 €",
+         desc="Virements SEPA sortants gratuits, cartes virtuelles et physiques gratuites, facturation incluse.",
+         t=(10, "formule Standard à 0 €, virements SEPA sortants et cartes gratuits"),
+         p=(8.5, "7 sur 10 : cartes physiques et virtuelles, facturation, export comptable, liens de paiement, accès équipe, comptes en devises"),
+         s=(8, "chat et e-mail, 24 h/24 et 7 j/7 ; pas de téléphone indiqué"),
+         c=(9, "grille publique, établissement de monnaie électronique (fonds cantonnés), IBAN français, 2 mois d'essai")),
+    dict(nom="Revolut Business", logo="revolut.png", go="/go/revolut-business", url=None, tags=["International", "Équipe"], prix="Basique 10 € par mois",
+         desc="10 virements domestiques par mois puis 0,20 €, change au taux interbancaire jusqu'à 1&nbsp;000&nbsp;€ par mois.",
+         t=(8.5, "Basique 10 € + 10 virements hors forfait à 0,20 € = 12 €"),
+         p=(8.5, "7 sur 10 : cartes physiques et virtuelles, facturation, connexion comptable, terminal et liens de paiement, accès équipe, comptes en devises"),
+         s=(8, "chat dans l'application et e-mail, en français 24 h/24 et 7 j/7 ; pas de téléphone indiqué"),
+         c=(10, "grille publique, banque (Revolut Bank S.A., garantie des dépôts), IBAN français, abonnement mensuel modifiable à tout moment")),
+    dict(nom="Pro by Crédit Agricole", logo=None, go="/go/pro-credit-agricole", url="https://pro.credit-agricole.fr/tarifs", tags=["Agences", "Dépôt de capital"], prix="Liberté 10 € · Essentiel 25 €",
+         desc="Compte en ligne adossé aux agences : dépôt de capital gratuit, chèques et espèces en agence.",
+         t=(8.5, "Liberté 10 € + 10 opérations hors forfait à 0,50 € = 15 €"),
+         p=(9, "8 sur 10 : carte, facturation (Kolecto), relevés au format comptable, solutions d'encaissement, dépôt de capital, accès multiples, chèques, espèces"),
+         s=(8, "e-mail et tchat, conseiller dédié dès Essentiel, plus de 6 000 agences ; horaires non indiqués"),
+         c=(10, "grille publique, banque, IBAN français, sans engagement")),
+    dict(nom="Hello bank! Pro", logo="hellobank.png", go="/go/hello-bank-pro", url="https://www.hellobankpro.fr/", tags=["Indépendants", "Chèques et espèces"], prix="Offre unique 10,90 € HT",
+         desc="Virements et prélèvements illimités en France, chèques et espèces dans les automates BNP Paribas.",
+         t=(8.5, "offre unique à 10,90 € HT, virements et prélèvements illimités"),
+         p=(7.5, "5 sur 10 : carte, devis et factures, terminal, chèques, espèces"),
+         s=(9, "téléphone et chat, conseillers du lundi au samedi de 8 h à 20 h"),
+         c=(8.5, "prix public, banque (BNP Paribas), IBAN français ; engagement non indiqué")),
+    dict(nom="Manager.one", logo=None, go="/go/manager-one", url="https://www.manager.one/fr/tarifs/", tags=["Forfait unique", "Cartes illimitées"], prix="29,99 € par mois",
+         desc="100 virements SEPA sortants par mois, cartes illimitées, compte de dépôt de capital inclus.",
+         t=(6.5, "29,99 € par mois, prix absent du corps de la page tarifs"),
+         p=(8.5, "7 sur 10 : cartes physiques et virtuelles, exports comptables, terminal, dépôt de capital, utilisateurs illimités, chèques"),
+         s=(6, "canaux et horaires non indiqués sur la page tarifs"),
+         c=(7, "grille partielle, banque (Banque Wormser Frères), IBAN français ; engagement non indiqué")),
+    dict(nom="Memo Bank", logo=None, go="/go/memo-bank", url="https://memo.bank/tarifs", tags=["PME et ETI"], prix="Dès 449 € HT par mois",
+         desc="Banque pour PME et ETI, tarification selon les volumes.",
+         t=(3, "dès 449 € HT par mois : compte conçu pour les PME et ETI, hors du profil de référence"),
+         p=(6.5, "3 sur 10 : API, module d'encaissement, trésorerie en devises"),
+         s=(7, "chargé d'affaires attitré ; canaux non indiqués"),
+         c=(8.5, "prix d'entrée public, tarifs détaillés sur devis, banque française agréée, formule Core sans engagement")),
 ]
-NOTE_RANG = ('<p class="rank-note" data-cp="1" style="font-size:.85rem;color:var(--gray-500);margin-top:12px;">Les trois premiers comptes sont notés selon notre <a href="/methodologie.html">méthodologie</a>. '
-             'Les comptes 4 à 10 ont été comparés sur leurs grilles officielles mais ne sont pas encore notés : ils sont listés par prix d\'entrée croissant, sans ordre de préférence.</p>')
+
+
+def note(a):
+    """Moyenne pondérée, arrondie au dixième (demi supérieur), calculée en entiers pour éviter les erreurs d'arrondi."""
+    total = sum(int(round(a[k][0] * 10)) * w for k, _, w in POIDS)   # en millièmes
+    return (total + 50) // 100 / 10
+
+
+def fr(x):
+    return ("%g" % x).replace(".", ",")
+
+
+for _a in AUTRES:
+    _a["note"] = note(_a)
+AUTRES.sort(key=lambda a: -a["note"])
+NOTE_RANG = ('<p class="rank-note" data-cp="1" style="font-size:.85rem;color:var(--gray-500);margin-top:12px;">Qonto, Shine et Finom gardent leur note Selectum. '
+             'Les comptes 4 à 10 sont notés <strong>sur documentation</strong> : même pondération, mais à partir des seuls sites officiels, sans ouverture de compte ni test du support. '
+             'Ils sont classés entre eux par note. <a href="/comparatifs/comptes-pro.html#notes">Détail des notes et barème</a>.</p>')
+
+
+def section_notes():
+    lig = "".join("<tr><td><strong>%s</strong></td>%s<td><strong>%s/10</strong></td></tr>"
+                  % (a["nom"], "".join("<td><strong>%s</strong><br><span style=\"color:var(--gray-600);font-size:.85em;\">%s</span></td>" % (fr(a[k][0]), a[k][1]) for k, _, _ in POIDS), ("%.1f" % a["note"]).replace(".", ",")) for a in AUTRES)
+    return ('      <h2 id="notes">🔎 Notes sur documentation : détail et barème</h2>\n'
+            '      <p>Notre <a href="/methodologie.html">méthodologie</a> prévoit une note après ouverture de compte et test du support. Les sept comptes ci-dessous n\'ont pas été ouverts : leur note applique la même pondération, mais uniquement à ce qui figure sur leurs sites officiels, consultés le %s. L\'application, l\'ergonomie et la réactivité du support ne sont pas évaluées.</p>\n'
+            '      <div class="comparison-table-wrap"><table class="comparison-table" style="font-size:.9rem;"><thead><tr><th>Compte</th>%s<th>Note</th></tr></thead><tbody>%s</tbody></table></div>\n'
+            '      <p style="color:var(--gray-600);font-size:.9rem;"><strong>Barème.</strong> Tarifs : coût mensuel HT pour 20 opérations SEPA et une carte physique, frais d\'ouverture lissés sur 12 mois (0 € = 10 ; jusqu\'à 5 € = 9,5 ; 10 € = 9 ; 15 € = 8,5 ; 20 € = 8 ; 30 € = 7 ; 50 € = 6 ; 100 € = 5 ; au-delà = 3 ; moins 0,5 si une partie du coût n\'est pas calculable). '
+            'Produit : 5 points, plus 0,5 par fonction documentée parmi dix (carte physique, cartes virtuelles, facturation, export ou connexion comptable, encaissement, dépôt de capital, accès à plusieurs utilisateurs, chèques, espèces, comptes en devises). '
+            'Service client : 6 points, plus 1 pour le chat, 1 pour le téléphone, 1 pour un support joignable le soir ou le week-end, 1 pour un conseiller dédié ou des agences. '
+            'Transparence et conformité : grille publique (3 si complète, 1,5 si partielle), statut (4 pour une banque avec garantie des dépôts, 3 pour un établissement de paiement ou de monnaie électronique), 1,5 pour un IBAN français, 1,5 pour une offre sans engagement ou un essai gratuit.</p>\n'
+            % (DATE_NOTES, "".join("<th>%s (%d %%)</th>" % (lab, w) for _, lab, w in POIDS), lig))
 
 
 def cartes_autres(t):
     """Ajoute les cartes 4 à 10 dans le classement de la page principale, et leurs liens /go/."""
     cartes = "<!--cp-cartes-->"
-    for i, (nom, logo, go, url, desc, tags, prix) in enumerate(AUTRES, 4):
-        img = ('<img width="104" height="60" src="/assets/logos/%s" alt="%s" loading="lazy">' % (logo, nom)) if logo else ('<span style="font-weight:800;font-size:.95rem;color:var(--gray-900);text-align:center;line-height:1.2;">%s</span>' % nom)
+    for i, a in enumerate(AUTRES, 4):
+        nom = a["nom"]
+        img = ('<img width="104" height="60" src="/assets/logos/%s" alt="%s" loading="lazy">' % (a["logo"], nom)) if a["logo"] else ('<span style="font-weight:800;font-size:.95rem;color:var(--gray-900);text-align:center;line-height:1.2;">%s</span>' % nom)
         cartes += ('<div class="offer-card">\n          <div class="offer-rank">%d</div>\n          <div class="offer-logo brand">%s</div>\n          <div class="offer-info">\n            <div class="offer-name">%s</div>\n            <div class="offer-desc">%s</div>\n'
-                   '            <div class="offer-tags">%s<span class="offer-tag price-tag">💶 %s</span></div>\n          </div>\n'
-                   '          <div class="offer-score-mini"><span style="font-size:.8rem;">Non noté</span></div><div class="offer-buy"><a href="%s" class="btn-green" target="_blank" rel="sponsored nofollow noopener">Voir l\'offre →</a></div>\n        </div>'
-                   % (i, img, nom, desc, "".join('<span class="offer-tag">%s</span>' % x for x in tags), prix, go))
+                   '            <div class="offer-tags">%s<span class="offer-tag price-tag">💶 %s</span><span class="offer-tag" style="background:#f1f5f9;color:#475569;">Note sur documentation</span></div>\n          </div>\n'
+                   '          <div class="offer-score-mini"><b>%s</b><span>/10</span></div><div class="offer-buy"><a href="%s" class="btn-green" target="_blank" rel="sponsored nofollow noopener">Voir l\'offre →</a></div>\n        </div>'
+                   % (i, img, nom, a["desc"], "".join('<span class="offer-tag">%s</span>' % x for x in a["tags"]), a["prix"], ("%.1f" % a["note"]).replace(".", ","), a["go"]))
     cartes += "<!--/cp-cartes-->"
     t = re.sub(r"<!--cp-cartes-->.*?<!--/cp-cartes-->", "", t, flags=re.S)
     t = re.sub(r'\s*<p class="rank-note" data-cp="1".*?</p>', "", t, flags=re.S)
@@ -136,12 +217,24 @@ def cartes_autres(t):
         d["itemListElement"] = [{"@type": "ListItem", "position": i, "name": n} for i, n in enumerate(noms, 1)]
         return '<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False) + "</script>"
     t = re.sub(JSON_LD, ld, t, flags=re.S)
+    # tableau détaillé : informations relevées le 22/12/2026
+    t = t.replace("Basique 10 € (Grow, Scale, Enterprise : voir grille)", "Basique 10 € · Grow 35 € · Scale 125 € · Enterprise sur devis")
+    t = t.replace("<td>Forfait unique, prix sur demande</td>", "<td>Forfait unique à 29,99 € par mois</td>")
     r = open("_redirects", encoding="utf-8").read()
-    for nom, logo, go, url, *_ in AUTRES:
-        if url and not re.search(r"^%s\s" % re.escape(go), r, re.M):
-            r = r.rstrip("\n") + "\n%-22s %s 302\n" % (go, url)
+    for a in AUTRES:
+        if a["url"] and not re.search(r"^%s\s" % re.escape(a["go"]), r, re.M):
+            r = r.rstrip("\n") + "\n%-22s %s 302\n" % (a["go"], a["url"])
     open("_redirects", "w", encoding="utf-8").write(r)
     return t
+
+
+def methodologie():
+    f = "methodologie.html"; t = open(f, encoding="utf-8").read()
+    bloc = ('<!--notes-doc--><h2 id="notes-documentation">Notes sur documentation</h2>\n<p>Quand une marque n\'a pas encore fait l\'objet d\'un parcours réel, sa note est établie <strong>sur documentation</strong> : même pondération, mais à partir des seules informations publiées sur son site officiel (grille tarifaire, fonctions, canaux du service client, statut réglementaire). '
+            'L\'application, l\'ergonomie et la réactivité du support ne sont alors pas évaluées. Ces notes sont signalées par la mention « Note sur documentation », et leur barème est publié sur la page concernée, par exemple pour les <a href="/comparatifs/comptes-pro.html#notes">comptes pro</a>.</p><!--/notes-doc-->\n\n')
+    t = re.sub(r"<!--notes-doc-->.*?<!--/notes-doc-->\n\n", "", t, flags=re.S)
+    t = t.replace('<h2 id="affiliation">', bloc + '<h2 id="affiliation">', 1)
+    open(f, "w", encoding="utf-8").write(t)
 
 
 def principale():
@@ -154,7 +247,9 @@ def principale():
     else:
         t = t.replace('<h2 id="comparatif-detaille">', plus + '      <h2 id="comparatif-detaille">', 1)
     if 'data-sommaire="1"' not in t:
-        t = t.replace('<div id="en-bref"', '<p data-sommaire="1" style="font-size:.9rem;color:var(--gray-600);"><strong>Sur cette page :</strong> <a href="#classement">classement</a> · <a href="#tableau">tarifs par formule</a> · <a href="#simulation-cout">coût par profil</a> · <a href="#seuils">le moins cher selon le volume</a> · <a href="#statuts">par statut</a> · <a href="#comparatif-detaille">10 comptes sur 8 critères</a> · <a href="#sources">sources</a></p>\n      <div id="en-bref"', 1)
+        t = t.replace('<div id="en-bref"', '<p data-sommaire="1" style="font-size:.9rem;color:var(--gray-600);"><strong>Sur cette page :</strong> <a href="#classement">classement</a> · <a href="#tableau">tarifs par formule</a> · <a href="#simulation-cout">coût par profil</a> · <a href="#seuils">le moins cher selon le volume</a> · <a href="#statuts">par statut</a> · <a href="#notes">détail des notes</a> · <a href="#comparatif-detaille">10 comptes sur 8 critères</a> · <a href="#sources">sources</a></p>\n      <div id="en-bref"', 1)
+    if '#notes">détail des notes' not in t:
+        t = t.replace('<a href="#statuts">par statut</a> · <a href="#comparatif-detaille">', '<a href="#statuts">par statut</a> · <a href="#notes">détail des notes</a> · <a href="#comparatif-detaille">', 1)
     t = re.sub(r'<div class="affiliate-notice">.*?</div>', lambda x: NOTICE, t, count=1, flags=re.S)
     t = t.replace("Tableau comparatif des tarifs (vérifié le 18 décembre 2026)", "Tableau comparatif des tarifs (vérifié le %s)" % DATE)
     t = t.replace("Tarifs relevés sur les grilles officielles le 18 décembre 2026", "Tarifs Qonto, Shine et Finom vérifiés sur les grilles officielles le %s" % DATE)
@@ -203,4 +298,5 @@ def filles(t_main):
 
 if __name__ == "__main__":
     filles(principale())
+    methodologie()
     print("comptes pro : page principale étoffée, %d pages filles mises à jour" % len(FILLES))
