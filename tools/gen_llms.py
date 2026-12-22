@@ -14,7 +14,7 @@ import collections, html, os, re
 
 VERTICALES = [  # (adresse du comparatif principal, nom) dans l'ordre de présentation
  ("terminaux-paiement", "Terminaux de paiement (TPE)"), ("comptes-pro", "Comptes pro"), ("logiciel-paie", "Logiciels de paie"), ("facturation", "Logiciels de facturation"),
- ("logiciels-comptabilite", "Logiciels de comptabilité"), ("domiciliation", "Domiciliation d'entreprise"), ("logiciels-crm", "Logiciels CRM"), ("ecommerce", "E-commerce"),
+ ("logiciels-comptabilite", "Logiciels de comptabilité"), ("expert-comptable-en-ligne", "Experts-comptables en ligne"), ("domiciliation", "Domiciliation d'entreprise"), ("logiciels-crm", "Logiciels CRM"), ("ecommerce", "E-commerce"),
  ("hebergement-web", "Hébergement web"), ("formation", "Formation en ligne"),
  ("banque-en-ligne", "Banque en ligne"), ("cartes-famille", "Cartes pour ados et familles"), ("transfert-argent", "Transfert d'argent"), ("change-multidevises", "Change et comptes multidevises"),
  ("trading-bourse", "Bourse et courtiers"), ("crypto", "Cryptomonnaies"), ("epargne-pilotee", "Épargne pilotée"), ("assurance-vie", "Assurance vie"), ("per-retraite", "PER et retraite"),
@@ -25,7 +25,7 @@ VERTICALES = [  # (adresse du comparatif principal, nom) dans l'ordre de présen
 SLUGS = [v[0] for v in VERTICALES]
 MOTS = [  # repli : mots de l'adresse -> verticale
  (r"tpe|terminal|encaiss", "terminaux-paiement"), (r"compte-pro|banque-pro|neobanque-pro|wallester", "comptes-pro"), (r"paie", "logiciel-paie"), (r"factur", "facturation"),
- (r"compta|pennylane|cegid|dext|quickbooks|sage", "logiciels-comptabilite"), (r"domicili", "domiciliation"), (r"crm|hubspot|pipedrive|salesforce|sellsy|monday", "logiciels-crm"),
+ (r"expert-comptable|dougs|keobiz", "expert-comptable-en-ligne"), (r"compta|pennylane|cegid|dext|quickbooks|sage", "logiciels-comptabilite"), (r"domicili", "domiciliation"), (r"crm|hubspot|pipedrive|salesforce|sellsy|monday", "logiciels-crm"),
  (r"ecommerce|boutique|shopify|prestashop|squarespace|woocommerce|wix|bigcommerce", "ecommerce"), (r"heberge|ssl|wordpress|hosting", "hebergement-web"), (r"formation|openclassrooms|udemy", "formation"),
  (r"vpn", "vpn"), (r"pub|adblock|ghostery|brave", "bloqueur-de-pub"), (r"bourse|etf|courtier|courtage|degiro", "trading-bourse"), (r"crypto|bitcoin|coinbase", "crypto"),
  (r"assurance-vie|linxea|placement-direct|goodvest", "assurance-vie"), (r"nalo|ramify|yomoni", "epargne-pilotee"), (r"credit|cofidis|floa|younited", "credit-conso"), (r"pretto|meilleurtaux", "courtage-immobilier"),
@@ -52,7 +52,7 @@ def lire(f):
 TEXTE = [  # mots du titre (puis de la description) -> verticale
  (r"terminal de paiement|terminaux de paiement|\btpe\b", "terminaux-paiement"), (r"comptes? pro\b|banques? pro\b|néobanque pro", "comptes-pro"), (r"fiches? de paie|logiciels? de paie", "logiciel-paie"),
  (r"domiciliation", "domiciliation"), (r"\bcrm\b", "logiciels-crm"), (r"e-commerce|boutique en ligne|vendre en ligne", "ecommerce"), (r"hébergement|hébergeur|nom de domaine", "hebergement-web"),
- (r"facturation|devis et factures", "facturation"), (r"comptabilité|expert-comptable", "logiciels-comptabilite"), (r"formation", "formation"),
+ (r"facturation|devis et factures", "facturation"), (r"experts?-comptables?", "expert-comptable-en-ligne"), (r"comptabilité", "logiciels-comptabilite"), (r"formation", "formation"),
  (r"mutuelle|complémentaire santé|\bsanté\b", "mutuelle-sante"), (r"assurance auto|assurance voiture", "assurance-auto"), (r"assurance habitation", "assurance-habitation"),
  (r"assurance (chien|chat|animaux)|animaux", "assurance-animaux"), (r"assurance emprunteur", "assurance-emprunteur"), (r"assurance[- ]vie", "assurance-vie"), (r"\bper\b|retraite", "per-retraite"),
  (r"gestion pilotée|épargne pilotée", "epargne-pilotee"), (r"crowdlending|crowdfunding|financement participatif", "crowdlending-p2p"), (r"rachat de crédit", "rachat-credit"),

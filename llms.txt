@@ -1,6 +1,6 @@
 # Selectum
 
-> Selectum (selectum.fr) est un comparateur français indépendant de services pour les professionnels et les particuliers : 36 verticales, des terminaux de paiement et comptes pro à la banque, la bourse, l'assurance, les logiciels et les télécoms. Les tarifs sont relevés sur les grilles officielles des marques, datés, et les coûts sont calculés par profil d'usage.
+> Selectum (selectum.fr) est un comparateur français indépendant de services pour les professionnels et les particuliers : 37 verticales, des terminaux de paiement et comptes pro à la banque, la bourse, l'assurance, les logiciels et les télécoms. Les tarifs sont relevés sur les grilles officielles des marques, datés, et les coûts sont calculés par profil d'usage.
 
 Les pages sont en HTML statique : tableaux de prix, simulations et questions-réponses sont lisibles sans JavaScript. Chaque comparatif donne une réponse directe en tête de page, un classement noté, les prix par formule et le coût calculé selon le volume.
 
@@ -11,6 +11,7 @@ Les pages sont en HTML statique : tableaux de prix, simulations et questions-ré
 - [Logiciels de paie](https://selectum.fr/comparatifs/logiciel-paie.html)
 - [Logiciels de facturation](https://selectum.fr/comparatifs/facturation.html)
 - [Logiciels de comptabilité](https://selectum.fr/comparatifs/logiciels-comptabilite.html)
+- [Experts-comptables en ligne](https://selectum.fr/comparatifs/expert-comptable-en-ligne.html)
 - [Domiciliation d'entreprise](https://selectum.fr/comparatifs/domiciliation.html)
 - [Logiciels CRM](https://selectum.fr/comparatifs/logiciels-crm.html)
 - [E-commerce](https://selectum.fr/comparatifs/ecommerce.html)
@@ -204,6 +205,15 @@ Les pages sont en HTML statique : tableaux de prix, simulations et questions-ré
 ### Guides d'achat
 
 - [Comment choisir un logiciel de comptabilité en 2027 ? Guide d'achat](https://selectum.fr/guide-achat/logiciels-comptabilite.html): Comment choisir un logiciel de comptabilité en 2027 : les critères à comparer, les pièges à éviter et notre sélection. Guide d'achat indépendant…
+
+## Experts-comptables en ligne
+
+### Comparatifs et duels
+
+- [Meilleur expert-comptable en ligne 2027 : comparatif de 6 cabinets](https://selectum.fr/comparatifs/expert-comptable-en-ligne.html): Comparatif 2027 des experts-comptables en ligne : Dougs, L-Expert-Comptable.com, Ça Compte Pour Moi, Keobiz, Clementine, LegalPlace. Tarifs par…
+- [Expert-comptable en ligne pour SASU et EURL 2027 : coût annuel et comparatif](https://selectum.fr/comparatifs/expert-comptable-en-ligne-sasu.html): Quel expert-comptable en ligne pour une SASU ou une EURL ? Coût annuel complet de 5 cabinets, formules, formalités annuelles, paie du dirigeant.…
+- [Expert-comptable en ligne LMNP et SCI 2027 : tarifs et comparatif](https://selectum.fr/comparatifs/expert-comptable-lmnp.html): Quel expert-comptable en ligne pour une location meublée (LMNP) ou une SCI ? Dougs dès 39 € HT, Keobiz et Ça Compte Pour Moi dès 49 € HT. Relevé le…
+- [Dougs vs Keobiz 2027 : quel expert-comptable en ligne choisir ?](https://selectum.fr/comparatifs/dougs-vs-keobiz.html): Dougs ou Keobiz : prix, coût annuel complet, TVA, interlocuteur dédié, engagement, paie. Tarifs officiels relevés le 22 décembre 2026.
 
 ## Domiciliation d'entreprise
 
