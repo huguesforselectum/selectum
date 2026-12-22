@@ -34,11 +34,11 @@ FONCTIONS = {
               "bref": {"base": "sans compte pro, abonnement facultatif", "tr": "titres-restaurant via Conecs", "tip": "pourboire à l'écran", "mob": "4G intégrée sur le Solo"}},
     "Qonto": {"tr": "Oui : Swile et Conecs (agrément CNTR requis)", "tip": "Oui", "mob": "Pocket : 3G/4G et Wi-Fi intégrés",
               "bref": {"base": "compte pro Qonto requis (dès 9 € HT par mois)", "tr": "titres-restaurant Swile et Conecs", "tip": "pourboire", "mob": "3G/4G sur le terminal Pocket"}},
-    "PayPal Zettle": {"tr": "Réseau Conecs non indiqué par PayPal", "tip": "—", "mob": "Lecteur relié au téléphone",
+    "PayPal Zettle": {"tr": "Réseau Conecs non indiqué par PayPal", "tip": "", "mob": "Lecteur relié au téléphone",
               "bref": {"base": "taux unique de 1,75 %, versement sur le compte PayPal", "mob": "lecteur relié au téléphone"}},
     "myPOS": {"tr": "Oui, via Conecs (identifiant Conecs requis)", "tip": "Oui", "mob": "Carte SIM 4G gratuite",
               "bref": {"base": "versement instantané", "tr": "titres-restaurant via Conecs", "tip": "pourboire", "mob": "carte SIM 4G gratuite"}},
-    "Flatpay": {"tr": "Oui, avec un identifiant Conecs", "tip": "—", "mob": "—",
+    "Flatpay": {"tr": "Oui, avec un identifiant Conecs", "tip": "", "mob": "",
               "bref": {"base": "même taux pour toutes les cartes, minimum de 1 300 € encaissés par mois", "tr": "titres-restaurant avec identifiant Conecs"}},
     "Square": {"tr": "Certaines cartes ; pas les cartes co-badgées Conecs et CB", "tip": "Oui", "mob": "Reader relié au téléphone", "bref": {"base": "taux unique de 1,65 %"}},
 }
