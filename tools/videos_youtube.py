@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Vidéos YouTube Selectum intégrées dans les pages utiles (jamais dans un comparatif principal). Idempotent.
+"""Vidéos YouTube Selectum : chaque vidéo longue est intégrée sur UNE seule page utile, jamais sur un comparatif principal. Idempotent.
 
     python3 tools/videos_youtube.py      (depuis la racine du repo)
 
@@ -7,7 +7,7 @@ Chaque bloc : titre, une phrase, le lecteur (youtube-nocookie, chargé à la dem
 comparatif principal, le simulateur et les pages où sont les autres vidéos (maillage).
 Une vidéo déjà publiée est intégrée directement, avec ses données VideoObject. Une vidéo programmée est posée
 masquée : le bloc s'affiche tout seul à l'heure de publication. Relancer le script après une publication ajoute
-les données VideoObject. Pour ajouter une vidéo : une ligne dans VIDEOS.
+les données VideoObject. Pour ajouter une vidéo : une ligne dans VIDEOS, avec une seule page.
 """
 import datetime, html, json, os, re
 
@@ -17,34 +17,30 @@ SIMU = ("/outils/calculateur-cout-tpe.html", "le simulateur de coût d'un TPE")
 CHAINE = "https://www.youtube.com/@Selectum_compare"
 INTERDITES = {"comparatifs/terminaux-paiement.html", "comparatifs/comptes-pro.html", "comparatifs/terminal-paiement.html"}
 
-VIDEOS = [  # id, format, publication (heure de Paris), titre affiché, phrase, pages, lien « à lire »
+VIDEOS = [  # une vidéo = une seule page. id, publication (heure de Paris), titre affiché, phrase, page
  dict(id="M7ubJ5GfOC8", date="2026-12-18T18:00", titre="Meilleur TPE 2027 : 5 terminaux comparés", texte="SumUp, Qonto, PayPal Zettle, myPOS et Flatpay : tarifs officiels et coût réel selon le montant encaissé.",
-      pages=["guides/comment-choisir-son-tpe.html", "comparatifs/tpe-petit-commerce.html", "guides/comment-accepter-carte-bancaire-commerce.html"]),
+      pages=["guides/comment-choisir-son-tpe.html"]),
  dict(id="cCx8Fbc8qck", date="2026-12-19T18:00", titre="SumUp ou myPOS : lequel est le moins cher ?", texte="Commission, abonnement, versement et matériel : les deux terminaux comparés formule par formule.",
-      pages=["comparatifs/sumup-vs-mypos.html", "comparatifs/meilleur-tpe-mobile.html"]),
+      pages=["comparatifs/sumup-vs-mypos.html"]),
  dict(id="slMfLy4N-I0", date="2026-12-20T18:00", titre="SumUp : quel abonnement choisir ?", texte="Sans abonnement, Plus ou Max : les deux seuils de chiffre d'affaires à partir desquels l'abonnement devient rentable.",
-      pages=["avis/sumup.html", "guides/frais-sumup.html", "guides/sumup.html"]),
+      pages=["avis/sumup.html"]),
  dict(id="ySFLuYYoQtE", date="2026-12-21T18:00", titre="TPE sans abonnement : le moins cher", texte="Pour les auto-entrepreneurs et les activités qui démarrent : la commission de chaque offre sans abonnement et le prix du boîtier.",
-      pages=["comparatifs/tpe-sans-abonnement.html", "comparatifs/terminal-paiement-sans-abonnement.html", "comparatifs/meilleur-tpe-auto-entrepreneur.html", "guides/tpe-pour-auto-entrepreneur-guide.html"]),
+      pages=["comparatifs/tpe-sans-abonnement.html"]),
  dict(id="_ZtE-DQkweg", date="2026-12-22T18:00", titre="Frais de TPE : combien pour 5 000 € encaissés par mois ?", texte="Le calcul complet, formule par formule : sans abonnement, avec un abonnement à 19 €, avec le terminal d'un compte pro.",
-      pages=["comparatifs/frais-tpe-comparatif.html", "guides/frais-tpe-comment-ca-marche.html", "outils/calculateur-cout-tpe.html"]),
+      pages=["comparatifs/frais-tpe-comparatif.html"]),
  dict(id="X4ro9QNs-X8", date="2026-12-23T18:00", titre="myPOS : One, Plus ou Pro ?", texte="Les trois formules myPOS et la bonne formule selon votre chiffre d'affaires.",
-      pages=["avis/mypos.html", "guides/mypos.html"]),
+      pages=["avis/mypos.html"]),
  dict(id="Lmim2dCmSAw", date="2026-12-24T18:00", titre="PayPal Zettle : avis et tarifs 2027", texte="Un taux unique, sans abonnement ni engagement : pour qui PayPal Zettle est-il vraiment rentable ?",
-      pages=["avis/zettle.html", "guides/frais-zettle.html", "guides/zettle.html"]),
+      pages=["avis/zettle.html"]),
  dict(id="MC4BwGl_LpE", date="2026-12-25T18:00", titre="Terminal de paiement Qonto : avis et tarifs 2027", texte="Commission, compte pro, boîtier : ce que coûte vraiment le terminal Qonto.",
-      pages=["guides/compte-pro-avec-terminal-de-paiement.html", "comparatifs/meilleur-tpe-pme.html"]),
+      pages=["guides/compte-pro-avec-terminal-de-paiement.html"]),
  dict(id="Fun-JSGTp3E", date="2026-12-26T18:00", titre="Qonto ou SumUp : quel terminal coûte le moins cher ?", texte="La banque pro face au spécialiste du paiement : les deux terminaux comparés selon le montant encaissé.",
-      pages=["comparatifs/alternative-sumup.html", "comparatifs/meilleur-tpe-pas-cher.html"]),
- dict(id="LdPBwkokLdk", court=True, date="2026-12-22T12:00", titre="Encaisser par carte sans TPE : combien ça coûte ?", texte="Le coût de l'encaissement sur smartphone, en moins d'une minute.",
-      pages=["comparatifs/encaisser-sans-tpe.html", "guides/tpe-ou-paiement-smartphone.html"]),
- dict(id="xIbZZe7zpLQ", court=True, date="2026-12-21T12:00", titre="TPE : à partir de quand l'abonnement est rentable ?", texte="Le seuil d'encaissements à partir duquel un abonnement coûte moins que la commission seule.",
-      pages=["guides/tpe-avec-ou-sans-abonnement.html"]),
+      pages=["comparatifs/alternative-sumup.html"]),
 ]
-NOMS = {  # libellé des liens internes entre pages à vidéo
+NOMS = {  # libellé des liens internes entre les pages à vidéo
  "comparatifs/sumup-vs-mypos.html": "SumUp ou myPOS", "avis/sumup.html": "avis SumUp", "comparatifs/tpe-sans-abonnement.html": "TPE sans abonnement", "comparatifs/frais-tpe-comparatif.html": "frais de TPE comparés",
  "avis/mypos.html": "avis myPOS", "avis/zettle.html": "avis PayPal Zettle", "guides/compte-pro-avec-terminal-de-paiement.html": "compte pro avec terminal de paiement", "guides/comment-choisir-son-tpe.html": "comment choisir son TPE",
- "comparatifs/encaisser-sans-tpe.html": "encaisser sans TPE", "comparatifs/alternative-sumup.html": "alternatives à SumUp", "guides/tpe-avec-ou-sans-abonnement.html": "TPE avec ou sans abonnement"}
+ "comparatifs/alternative-sumup.html": "alternatives à SumUp"}
 
 
 def bloc(v, page, publie):
@@ -84,6 +80,14 @@ def poser(page, b):
 
 if __name__ == "__main__":
     now = datetime.datetime.now(PARIS); vus = set(); n = [0, 0]
+    cibles = {p for v in VIDEOS for p in v["pages"]}
+    assert all(len(v["pages"]) == 1 for v in VIDEOS), "une vidéo = une seule page"
+    for d in ("comparatifs", "guides", "avis", "outils", "code-promo", "parrainage"):  # retire les blocs des pages qui ne sont plus dans la liste
+        for f in sorted(os.listdir(d)):
+            p = d + "/" + f
+            if f.endswith(".html") and p not in cibles:
+                t = open(p, encoding="utf-8").read()
+                if "<!--video-yt-->" in t: open(p, "w", encoding="utf-8").write(re.sub(r"<!--video-yt-->.*?<!--/video-yt-->\n", "", t, flags=re.S))
     for v in VIDEOS:
         publie = datetime.datetime.fromisoformat(v["date"]).replace(tzinfo=PARIS) <= now
         for p in v["pages"]:
