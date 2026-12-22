@@ -12,7 +12,7 @@ Tous les coûts sont calculés : prix de la formule + opérations hors forfait.
 import json, re
 
 MAIN = "comparatifs/comptes-pro.html"
-DATE = "21 décembre 2026"
+DATE = "22 décembre 2026"
 FILLES = {
     "comparatifs/meilleur-compte-pro.html": None,
     "comparatifs/banque-pro-en-ligne.html": None,
@@ -248,7 +248,7 @@ def cartes_autres(t):
         mm = re.search(r"<tr><td><strong>Pro by Crédit Agricole</strong></td>.*?</tr>", t, re.S)
         t = t[:mm.end()] + "\n" + lcl + t[mm.end():]
         t = t.replace("Comparatif détaillé : 10 comptes pro sur 8 critères", "Comparatif détaillé : 11 comptes pro sur 8 critères").replace("10 comptes sur 8 critères", "11 comptes sur 8 critères").replace("10 offres comparées", "11 offres comparées")
-        t = t.replace('<li>Pro by Crédit Agricole — ', '<li>L by LCL Pro — <a href="https://www.l.lcl.fr/pro/tarifs" target="_blank" rel="nofollow noopener">grille officielle</a> (relevée le 22 décembre 2026)</li>\n      <li>Pro by Crédit Agricole — ', 1)
+        t = t.replace('<li>Pro by Crédit Agricole — ', '<li>L by LCL Pro — <a href="https://www.l.lcl.fr/pro/tarifs" target="_blank" rel="nofollow noopener">grille officielle</a></li>\n      <li>Pro by Crédit Agricole — ', 1)
     t = t.replace("10 comptes pro comparés", "11 comptes pro comparés")
     r = open("_redirects", encoding="utf-8").read()
     for a in AUTRES:
