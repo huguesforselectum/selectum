@@ -201,7 +201,7 @@ PAR = {c["slug"]: c for c in CABINETS}
 def logo(c, cls):
     if c["logo"]:
         return '<div class="%s"><img width="104" height="60" src="/assets/logos/%s" alt="%s" loading="lazy"></div>' % (cls, c["logo"], c["nom"])
-    return '<div class="%s"><span style="font-weight:800;font-size:.9rem;color:var(--gray-900);text-align:center;line-height:1.2;">%s</span></div>' % (cls, c["nom"])
+    return '<div class="%s"><span style="font-weight:800;font-size:%s;color:var(--gray-900);text-align:center;line-height:1.2;">%s</span></div>' % (cls, ".72rem" if len(c["nom"]) > 14 else ".9rem", c["nom"].replace("-Comptable.com", "-<wbr>Comptable<wbr>.com"))
 def lien_avis(c):
     return "/avis/%s.html" % c["slug"] if c["slug"] in ("dougs", "keobiz") else None
 def nomlie(c):
