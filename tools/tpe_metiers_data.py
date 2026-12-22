@@ -20,7 +20,7 @@ M["restaurant"] = dict(nom="restaurant", sujet="un restaurant", lieu="en restaur
         ("Proposer le pourboire", "Le pourboire peut s'afficher sur l'écran au moment du paiement chez SumUp, Qonto, myPOS et Square."),
         ("Volume élevé : la commission avant le matériel", "À {v} € encaissés par mois, un terminal à 99 € pèse peu : entre la solution la moins chère et la plus chère du tableau, l'écart atteint {ecart_an} € par an."),
     ],
-    faq=[("Quel TPE accepte les titres-restaurant en restaurant ?", "SumUp, Qonto, myPOS et Flatpay acceptent les cartes titres-restaurant du réseau Conecs, une fois l'agrément CNTR obtenu. Square accepte certaines cartes, mais pas celles co-badgées Conecs et CB. PayPal n'indique pas le réseau Conecs pour Zettle.")])
+    faq=[("Quel TPE accepte les titres-restaurant en restaurant ?", "SumUp, Qonto, myPOS et Flatpay acceptent les cartes titres-restaurant du réseau Conecs, une fois l'agrément CNTR obtenu. Square accepte certaines cartes, mais pas celles co-badgées Conecs et CB. PayPal n'indique pas le réseau Conecs pour PayPal POS.")])
 
 M["bar"] = dict(nom="bar ou café", sujet="un bar ou un café", lieu="dans un bar", v=8000, p=12, cols=["tip", "mob"], autres=None, src=["tip", "mob"],
     cle="Avec environ {n} paiements par mois, la rapidité du sans-contact compte autant que le taux.",
@@ -40,7 +40,7 @@ M["boulangerie"] = dict(nom="boulangerie", sujet="une boulangerie", lieu="en bou
         ("Titres-restaurant pour la vente à emporter", "Une boulangerie qui vend sandwichs, salades ou plats à emporter peut demander l'agrément de la CNTR pour accepter les cartes titres-restaurant. SumUp, Qonto, myPOS et Flatpay les encaissent via le réseau Conecs."),
         ("Volume régulier : l'abonnement est rentable", "À {v} € par mois, SumUp Plus ou myPOS Plus coûtent {c_plus}, contre {c_sans} sans abonnement à 1,75 %."),
     ],
-    faq=[("Y a-t-il des frais fixes par paiement sur les petits montants ?", "Pas chez SumUp, Qonto, PayPal Zettle, myPOS, Flatpay ni Square en présentiel : seule la commission en pourcentage s'applique. Revolut Business ajoute 0,02 € par paiement.")])
+    faq=[("Y a-t-il des frais fixes par paiement sur les petits montants ?", "Pas chez SumUp, Qonto, PayPal POS, myPOS, Flatpay ni Square en présentiel : seule la commission en pourcentage s'applique. Revolut Business ajoute 0,02 € par paiement.")])
 
 M["boucherie"] = dict(nom="boucherie", sujet="une boucherie", lieu="en boucherie", v=12000, p=25, cols=["tr", "mob"], autres=None, src=["tr", "mob"],
     cle="À ce volume, l'écart entre deux commissions dépasse vite le prix du terminal.",
@@ -66,18 +66,18 @@ M["food-truck"] = dict(nom="food truck", sujet="un food truck", lieu="dans un fo
     cle="Il faut surtout un terminal qui a sa propre connexion et qui tient la journée.",
     besoins=[
         ("Encaisser sans Wi-Fi", "Sur un emplacement ou un festival, le terminal doit avoir sa propre connexion. Le SumUp Solo intègre la 4G, le Wi-Fi et un mode hors ligne en cas de coupure ; le Qonto Pocket la 3G/4G ; les terminaux myPOS une carte SIM 4G gratuite. Les lecteurs d'entrée de gamme dépendent du téléphone."),
-        ("Activité saisonnière : attention à l'engagement", "Un abonnement court toute l'année. Les formules SumUp Plus et Max engagent 12 ou 24 mois : un mois creux à 1 000 € encaissés coûte {creux_plus} avec Plus, contre {creux_sans} sans abonnement. Flatpay demande 1 300 € encaissés par mois, faute de quoi une redevance de 50 € s'applique."),
+        ("Activité saisonnière : attention à l'engagement", "Un abonnement court toute l'année. Les formules SumUp Plus et Max engagent 12 ou 24 mois : un mois creux à 1 000 € encaissés coûte {creux_plus} avec Plus, contre {creux_sans} sans abonnement. Flatpay engage pour 36 mois et demande 1 300 € encaissés par mois, faute de quoi une redevance de 50 € HT s'applique."),
         ("Titres-restaurant", "Un food truck relève de la restauration : après agrément de la CNTR, SumUp, Qonto, myPOS et Flatpay encaissent les cartes titres-restaurant via Conecs."),
         ("Reçu sans imprimante", "Le reçu peut partir par SMS ou par e-mail : c'est le fonctionnement du Qonto Pocket, et SumUp propose aussi le code QR."),
     ],
-    faq=[("Quel TPE fonctionne sans Wi-Fi dans un food truck ?", "Le SumUp Solo (4G intégrée et mode hors ligne), le Qonto Pocket (3G/4G) et les terminaux myPOS (carte SIM 4G gratuite) ont leur propre connexion. Les lecteurs Zettle et Square Reader passent par le téléphone.")])
+    faq=[("Quel TPE fonctionne sans Wi-Fi dans un food truck ?", "Le SumUp Solo (4G intégrée et mode hors ligne), le Qonto Pocket (3G/4G) et les terminaux myPOS (carte SIM 4G gratuite) ont leur propre connexion. Les lecteurs PayPal POS et Square Reader passent par le téléphone.")])
 
 M["marche"] = dict(nom="marché", sujet="un commerçant de marché", lieu="sur un marché", v=3000, p=15, cols=["mob"], autres=None, src=["mob"],
     cle="Sur un marché, il faut une connexion autonome et aucun frais les semaines sans vente.",
     besoins=[
         ("Une connexion qui ne dépend pas du lieu", "Le SumUp Solo intègre la 4G, le Wi-Fi et un mode hors ligne ; le Qonto Pocket la 3G/4G ; les terminaux myPOS une carte SIM 4G gratuite. Avec un lecteur relié au téléphone, c'est le réseau de votre mobile qui compte."),
         ("Démarrer sans acheter de terminal", "Avec Tap to Pay, le téléphone sert de terminal sans contact : 0 € de matériel chez SumUp, et la fonction est comprise dans les comptes Qonto, sur iPhone et Android."),
-        ("Ventes irrégulières", "Sans abonnement, vous ne payez rien les semaines sans marché. Flatpay demande au moins 1 300 € encaissés par mois (sinon 50 € de redevance), et les formules SumUp Plus et Max engagent 12 ou 24 mois."),
+        ("Ventes irrégulières", "Sans abonnement, vous ne payez rien les semaines sans marché. Flatpay engage pour 36 mois et demande au moins 1 300 € encaissés par mois (sinon 50 € HT de redevance), et les formules SumUp Plus et Max engagent 12 ou 24 mois."),
         ("Petits montants", "Sur un ticket de {p} €, la commission est de {t175} à 1,75 % et de {t07} à 0,7 %."),
     ],
     faq=[("Peut-on encaisser la carte sur un marché sans terminal ?", "Oui, avec Tap to Pay : le téléphone sert de terminal sans contact. SumUp le propose sans achat de matériel, Qonto sur iPhone et Android.")])
@@ -141,17 +141,17 @@ M["fleuriste"] = dict(nom="fleuriste", sujet="un fleuriste", lieu="chez un fleur
         ("Commandes par téléphone", "Un paiement à distance (lien de paiement) est facturé plus cher que le présentiel et n'entre pas dans la simulation."),
         ("Sur un bouquet à {p} €", "La commission est de {t175} à 1,75 %, {t089} à 0,89 % et {t07} à 0,7 %."),
     ],
-    faq=[("Faut-il un abonnement TPE quand l'activité est saisonnière ?", "Seulement si les mois creux restent au-dessus du seuil de rentabilité : 2 209 € encaissés par mois chez SumUp, 2 375 € chez myPOS. En dessous, le sans-abonnement coûte moins cher.")])
+    faq=[("Faut-il un abonnement TPE quand l'activité est saisonnière ?", "Seulement si les mois creux restent au-dessus du seuil de rentabilité : 2 209 € encaissés par mois chez SumUp, 1 875 € chez myPOS (4 virements par mois vers votre banque compris). En dessous, le sans-abonnement coûte moins cher.")])
 
 M["boutique"] = dict(nom="boutique", sujet="une boutique", lieu="en boutique", v=8000, p=45, cols=[], autres=0.1, src=[],
     cle="En boutique, comparez la commission à votre volume réel, puis le lien avec la caisse.",
     besoins=[
-        ("Le lien avec la caisse", "Zettle et Square fournissent leur propre logiciel de caisse. Si vous avez déjà une caisse, vérifiez quels terminaux elle pilote avant d'acheter."),
+        ("Le lien avec la caisse", "PayPal POS et Square fournissent leur propre logiciel de caisse. Si vous avez déjà une caisse, vérifiez quels terminaux elle pilote avant d'acheter."),
         ("Volume régulier : choisir la bonne formule", "À {v} € par mois, SumUp Plus ou myPOS Plus coûtent {c_plus}, contre {c_sans} sans abonnement à 1,75 %."),
         ("Clientèle de passage et cartes étrangères", "En zone touristique, une part des paiements vient de cartes étrangères, facturées plus cher par certains acteurs : Square ajoute 1,5 % sur les cartes hors France, Qonto passe à 2,6 % hors Union européenne. Le calcul figure sous la simulation."),
         ("Sur un panier de {p} €", "La commission est de {t175} à 1,75 %, {t089} à 0,89 % et {t07} à 0,7 %."),
     ],
-    faq=[("Quel TPE pour une petite boutique qui démarre ?", "Sous 2 209 € encaissés par mois, un lecteur sans abonnement suffit : Square à 1,65 %, myPOS à 1,69 %, SumUp ou Zettle à 1,75 %. Avec un compte pro Qonto, le terminal Qonto devient moins cher dès 950 € encaissés par mois environ.")])
+    faq=[("Quel TPE pour une petite boutique qui démarre ?", "Sous 2 209 € encaissés par mois, un lecteur sans abonnement suffit : Square à 1,65 %, SumUp ou PayPal POS à 1,75 %, myPOS à 1,69 % plus 1 € par virement vers votre banque. Avec un compte pro Qonto, le terminal Qonto devient moins cher dès 950 € encaissés par mois environ.")])
 
 M["hotel"] = dict(nom="hôtel", sujet="un hôtel", lieu="dans un hôtel", v=20000, p=150, cols=[], autres=0.3, src=[],
     cle="Avec une clientèle étrangère, le taux sur les cartes hors Union européenne change le classement des coûts.",
@@ -159,7 +159,7 @@ M["hotel"] = dict(nom="hôtel", sujet="un hôtel", lieu="dans un hôtel", v=2000
         ("Les cartes étrangères", "C'est le point qui change le plus la facture d'un hôtel. Qonto passe de 0,7 % à 2,6 % sur les cartes hors Union européenne et professionnelles, Square ajoute 1,5 % sur les cartes hors France, Flatpay applique le même taux à toutes les cartes (1,29 % au maximum). Le calcul figure sous la simulation."),
         ("La pré-autorisation", "L'empreinte de carte à l'arrivée (pré-autorisation) n'est pas proposée par tous les lecteurs mobiles : faites-vous confirmer la fonction avant de choisir."),
         ("Des montants élevés", "Sur une nuitée à {p} €, la commission est de {t175} à 1,75 %, {t089} à 0,89 % et {t07} à 0,7 %. Vérifiez le plafond par transaction."),
-        ("Au-delà de 20 000 € par mois", "Qonto annonce 0,5 % au-delà de 20 000 € encaissés par mois sur les cartes de l'Union européenne ; ce palier n'est pas simulé ici."),
+        ("Au-delà de 20 000 € par mois", "Qonto annonce 0,5 % à partir de 20 000 € encaissés par mois sur les cartes de l'Union européenne : la simulation applique ce taux dès ce montant."),
     ],
     faq=[("Quel TPE pour un hôtel avec beaucoup de clients étrangers ?", "Regardez le taux sur les cartes hors Union européenne. Flatpay applique un taux unique (1,29 % au maximum) quelle que soit la carte ; Qonto passe de 0,7 % à 2,6 % ; Square ajoute 1,5 % hors France.")])
 
@@ -171,7 +171,7 @@ M["profession-liberale"] = dict(nom="profession libérale", sujet="un profession
         ("Un reçu sans imprimante", "Le reçu peut partir par e-mail ou SMS, ce qui évite l'imprimante sur le bureau."),
         ("Si vous avez déjà un compte pro", "Le terminal Qonto est réservé aux titulaires d'un compte Qonto (dès 9 € HT par mois). Si ce compte vous sert déjà, seule la commission de 0,7 % s'ajoute."),
     ],
-    faq=[("Un TPE mobile peut-il lire la carte Vitale ?", "Non. SumUp, Qonto, Zettle, myPOS, Flatpay et Square encaissent la carte bancaire uniquement. La carte Vitale demande un lecteur agréé SESAM-Vitale.")])
+    faq=[("Un TPE mobile peut-il lire la carte Vitale ?", "Non. SumUp, Qonto, PayPal POS, myPOS, Flatpay et Square encaissent la carte bancaire uniquement. La carte Vitale demande un lecteur agréé SESAM-Vitale.")])
 
 M["kine-osteo"] = dict(nom="kiné ou ostéopathe", sujet="un kinésithérapeute ou un ostéopathe", lieu="en cabinet de kinésithérapie ou d'ostéopathie", v=2500, p=55, cols=["mob"], autres=None, src=["mob"],
     cle="À ce volume, l'abonnement et le sans-abonnement se valent : c'est la régularité des encaissements qui tranche.",
@@ -197,16 +197,16 @@ M["auto-entrepreneur"] = dict(nom="auto-entrepreneur", sujet="un auto-entreprene
     cle="En micro-entreprise, la commission ne se déduit pas : elle se compare au centime.",
     besoins=[
         ("Des frais qui ne se déduisent pas", "En micro-entreprise, les cotisations se calculent sur le chiffre d'affaires encaissé, commission comprise. Les frais de terminal ne se déduisent pas : sur {v} € encaissés, vous cotisez sur {v} €, même si {c_sans} sont partis en commission à 1,75 %."),
-        ("Démarrer à 0 €", "Avec Tap to Pay, le téléphone sert de terminal : aucun achat de matériel chez SumUp. Sinon, le lecteur Square coûte 19 €, le lecteur Zettle 29 €, le SumUp Solo Lite 34 €."),
+        ("Démarrer à 0 €", "Avec Tap to Pay, le téléphone sert de terminal : aucun achat de matériel chez SumUp. Sinon, le lecteur Square coûte 19 €, le PayPal Reader 29 €, le SumUp Solo Lite 34 €."),
         ("Compte pro : obligatoire ou non ?", "Un compte bancaire dédié à l'activité devient obligatoire lorsque le chiffre d'affaires dépasse 10 000 € deux années civiles de suite (article L613-10 du code de la sécurité sociale). Si vous ouvrez de toute façon un compte Qonto, son terminal à 0,7 % devient moins cher qu'un lecteur à 1,75 % dès 857 € encaissés par mois."),
-        ("Pas d'engagement", "Les formules sans abonnement de SumUp, Zettle, myPOS et Square ne coûtent rien les mois sans vente. Flatpay demande 1 300 € encaissés par mois au minimum."),
+        ("Pas d'engagement", "Les formules sans abonnement de SumUp, PayPal POS, myPOS et Square ne coûtent rien les mois sans vente (myPOS facture 20 € après dix mois sans transaction). Flatpay engage pour 36 mois et demande 1 300 € encaissés par mois au minimum."),
     ],
-    faq=[("Quel TPE sans abonnement pour un auto-entrepreneur ?", "Square à 1,65 %, myPOS à 1,69 %, SumUp et PayPal Zettle à 1,75 % : aucun abonnement, aucun engagement. Pour 1 000 € encaissés, comptez 16,50 € à 17,50 € de commission.")])
+    faq=[("Quel TPE sans abonnement pour un auto-entrepreneur ?", "Square à 1,65 %, SumUp et PayPal POS à 1,75 %, myPOS à 1,69 % plus 1 € par virement vers votre banque : aucun abonnement, aucun engagement. Pour 1 000 € encaissés, comptez 16,50 € à 17,50 € de commission.")])
 
 M["association"] = dict(nom="association", sujet="une association", lieu="dans une association", v=800, p=10, cols=["mob"], autres=None, src=["mob", "asso"],
     cle="Pour des encaissements ponctuels, il ne faut ni abonnement ni minimum mensuel.",
     besoins=[
-        ("Aucun frais les mois sans événement", "Une association encaisse par à-coups : buvette, kermesse, cotisations de rentrée. Les formules sans abonnement de SumUp, Zettle, myPOS et Square ne coûtent rien entre deux événements. Flatpay demande 1 300 € encaissés par mois, faute de quoi une redevance de 50 € s'applique."),
+        ("Aucun frais les mois sans événement", "Une association encaisse par à-coups : buvette, kermesse, cotisations de rentrée. Les formules sans abonnement de SumUp, PayPal POS, myPOS et Square ne coûtent rien entre deux événements (myPOS facture 20 € après dix mois sans transaction). Flatpay engage pour 36 mois et demande 1 300 € encaissés par mois, faute de quoi une redevance de 50 € HT s'applique."),
         ("Ouvrir un compte au nom de l'association", "SumUp a une offre dédiée aux organisations associatives. Le terminal Qonto suppose un compte pro Qonto (dès 9 € HT par mois), facturé aussi les mois sans encaissement."),
         ("Encaisser à plusieurs", "Avec Tap to Pay, le téléphone d'un bénévole sert de terminal sans contact, sans achat de matériel chez SumUp."),
         ("Petits montants", "Sur une consommation à {p} €, la commission est de {t175} à 1,75 % et de {t165} à 1,65 %."),

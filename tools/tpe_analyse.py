@@ -41,7 +41,7 @@ CLAUSES = [
 QONTO_PARTS = [0, 5, 10, 25, 50, 55, 75]
 AUTRES = ('Ailleurs, SumUp arrive aussi en tête : ' + a("https://www.detective-banque.fr/terminal-de-paiement/terminal-de-paiement-mobile/", "Détective Banque") + ' le classe premier devant Flatpay et myPOS, '
           + a("https://selectra.info/finance/guides/banque-pro/tpe-sans-frais", "Selectra") + ' retient le SumUp Solo Lite pour son équilibre global, et ' + a("https://hackceleration.com/fr/labs/meilleur/terminal-de-paiement", "Hackceleration")
-          + ' le recommande à la plupart des indépendants. ' + a("https://qonto.com/fr/blog/methodes-de-paiement/terminal-tpe/tpe-comparatif", "Qonto, sur son propre blog") + ', se place premier devant SumUp et Zettle. '
+          + ' le recommande à la plupart des indépendants. ' + a("https://qonto.com/fr/blog/methodes-de-paiement/terminal-tpe/tpe-comparatif", "Qonto, sur son propre blog") + ', se place premier devant SumUp et PayPal POS. '
           'Notre classement met SumUp devant pour les petits volumes et l\'absence de compte imposé, et Qonto deuxième parce qu\'il devient le moins cher dès que les encaissements sont réguliers (voir <a href="#seuils">les seuils</a>). '
           'Là où nous allons plus loin que ces classements : les frais de virement de myPOS, le poids des cartes professionnelles chez Qonto et le coût de sortie d\'un contrat Flatpay, calculés ci-dessus.')
 
