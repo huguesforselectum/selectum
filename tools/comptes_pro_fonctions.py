@@ -35,7 +35,7 @@ F = {
     factu="Factures, toutes formules", users="Membres illimités ; droits par compte dès Grow", compta="Intégrations aux logiciels comptables, toutes formules"),
  "L by LCL Pro": dict(remun="Non", cash="Non", sous="Non", cartes="1 Visa Platinum Business et 5 virtuelles", iban="Oui", dep="Plafonds : 10 000 € par mois sur la carte, 2 000 € par carte virtuelle ; gestion des achats (Kolecto)",
     inter="Paiement par carte en devise : 1,9 %", factu="Devis et facturation électronique (Kolecto)", users="1 utilisateur", compta="Pré-comptabilité (Kolecto)"),
- "Finom": dict(remun="5 % les 5 premiers mois, puis 0,5 % (Solo), 1,5 % (Basic), 1,75 % (Smart)", cash="Basic 1 % · Smart 3 %", sous="Portefeuilles avec IBAN (multi-comptes) dès Basic",
+ "Finom": dict(remun="5 % les 5 premiers mois, puis 0,5 % (Solo), 1,25 % (Basic), 1,5 % (Smart)", cash="Basic 1 % · Smart 3 %", sous="Portefeuilles avec IBAN (multi-comptes) dès Basic",
     cartes="Solo 1 virtuelle · Basic 1 physique et 3 virtuelles · Smart 3 et 10", iban="Oui",
     dep="Gestion des dépenses dès Basic ; rôles, paiements programmés et groupés", inter="Virements internationaux : 1 % (Solo), 0,5 % (Basic), 0,4 % (Smart) ; plus de 17 devises", factu="Outils de facturation inclus",
     users="Solo 1 · Basic 2 ; gestion des rôles", compta="Accès comptable ; plus de 30 intégrations comptables"),
