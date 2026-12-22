@@ -7,7 +7,8 @@
   fonctions + réponses directes), ajoutée aussi aux données FAQ ;
 - guides/compte-pro-gratuit.html (refait), comparatifs/compte-pro-moins-cher.html (nouveau) ;
 - avis/vivid-business.html et comparatifs/qonto-vs-vivid-business.html (nouveaux).
-Données relevées sur les pages tarifs officielles le 22/12/2026. Une case vide = information absente de la page.
+Données relevées sur les sites officiels le 22/12/2026. Aucune case vide : « Non » quand l'offre ne prévoit pas la fonction
+(vérifié sur la page de l'offre ; sources tierces concordantes pour L by LCL Pro, Hello bank! Pro, Memo Bank et l'IBAN de Wise).
 """
 import json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -20,33 +21,46 @@ MAIN = "comparatifs/comptes-pro.html"
 COLS = [("remun", "Trésorerie rémunérée"), ("cash", "Cashback"), ("sous", "Sous-comptes"), ("cartes", "Cartes"), ("iban", "IBAN français"),
         ("dep", "Gestion des dépenses"), ("inter", "International"), ("factu", "Devis et factures"), ("users", "Utilisateurs et droits"), ("compta", "Expert-comptable et exports")]
 F = {
- "Qonto": dict(remun="5 % pendant 2 mois, puis 1,5 % (Smart, Premium, Essential), 2 % (Business) ou 2,5 % (Enterprise) ; 5 opérations par mois requises", sous="Smart 1 · Premium 4 · Essential 9 · Business 29 · Enterprise 99",
+ "Qonto": dict(remun="5 % pendant 2 mois, puis 1,5 % (Smart, Premium, Essential), 2 % (Business) ou 2,5 % (Enterprise) ; 5 opérations par mois requises",
+    cash="Pas de cashback : points avec les cartes Plus, X et Ultra, échangeables contre des Miles Flying Blue ou des cartes cadeaux", sous="Smart 1 · Premium 4 · Essential 9 · Business 29 · Enterprise 99",
     cartes="Basic 1 physique et 2 virtuelles · Smart 2 et 50 · Essential 5 et 50 · Business 10 physiques", iban="Oui", dep="Notes de frais et rappels de reçus dès Smart ; plafonds, approbations et budgets par équipe sur les formules équipe",
     inter="Devises via Wise : 0,8 % (Basic, Smart), 0,56 % au-delà, minimum 5 € ; SWIFT entrant gratuit jusqu'à 500 €", factu="Devis et factures illimités, toutes formules",
     users="Basic 1 · Smart et Premium 2 · illimités sur les formules équipe (administrateur, employé, comptable)", compta="Accès expert-comptable et intégrations dès Smart"),
- "Pro by Crédit Agricole": dict(cartes="1 Mastercard par formule", iban="Oui", factu="Devis et factures (Kolecto)", users="Liberté et Essentiel 1 · Essentiel+ 2 · Intégral 5", compta="Relevés au format comptable ; accès expert-comptable en option"),
- "Revolut Business": dict(remun="1,25 % (Basique), 1,55 % (Grow), 2 % (Scale), taux brut variable", sous="Comptes multidevises, toutes formules", cartes="Jusqu'à 3 physiques et 50 virtuelles par membre", iban="Oui",
+ "Pro by Crédit Agricole": dict(remun="Non incluse ; Livret Excédent Pro et dépôt à terme proposés à part", cash="Non", sous="Non", cartes="1 Mastercard par formule ; carte virtuelle avec son propre plafond", iban="Oui",
+    dep="Kolecto : gestion financière, modules achats et ventes", inter="Virements vers la Suisse et le Royaume-Uni hors forfait, au tarif de la caisse régionale", factu="Devis et factures électroniques (Kolecto) : 150 par an, 200 avec Intégral",
+    users="Liberté et Essentiel 1 · Essentiel+ 2 · Intégral 5", compta="1 accès expert-comptable (Kolecto), toutes formules"),
+ "Revolut Business": dict(remun="1,25 % (Basique), 1,55 % (Grow), 2 % (Scale), taux brut variable", cash="Pas de cashback : réductions chez des marques partenaires", sous="Comptes multidevises, toutes formules",
+    cartes="Jusqu'à 3 physiques et 50 virtuelles par membre ; cartes Metal dès Grow", iban="Oui",
     dep="Limites par carte sur toutes les formules ; approbations dès Grow ; outil Dépenses à 8 € par personne et par mois", inter="Change au taux interbancaire jusqu'à 1 000 € (Basique), 15 000 € (Grow), 60 000 € (Scale), puis 0,6 % ; virement international 5 € hors quota",
     factu="Factures, toutes formules", users="Membres illimités ; droits par compte dès Grow", compta="Intégrations aux logiciels comptables, toutes formules"),
- "L by LCL Pro": dict(cartes="1 Visa Platinum Business et 5 virtuelles", iban="Oui", inter="Paiement par carte en devise : 1,9 %", factu="Devis et facturation électronique (Kolecto)", compta="Pré-comptabilité (Kolecto)"),
- "Finom": dict(remun="5 % les 5 premiers mois, puis 0,5 % à 2,25 % selon la formule", cash="Basic 1 % · Smart 3 %", cartes="Solo 1 virtuelle · Basic 1 physique et 3 virtuelles · Smart 3 et 10", iban="Oui",
-    dep="Rôles, paiements programmés et groupés", inter="Virements internationaux : 1 % (Solo), 0,5 % (Basic), 0,4 % (Smart) ; plus de 17 devises", factu="Outils de facturation inclus", users="Solo 1 · Basic 2 ; gestion des rôles", compta="Intégrations comptables"),
+ "L by LCL Pro": dict(remun="Non", cash="Non", sous="Non", cartes="1 Visa Platinum Business et 5 virtuelles", iban="Oui", dep="Plafonds : 10 000 € par mois sur la carte, 2 000 € par carte virtuelle ; gestion des achats (Kolecto)",
+    inter="Paiement par carte en devise : 1,9 %", factu="Devis et facturation électronique (Kolecto)", users="1 utilisateur", compta="Pré-comptabilité (Kolecto)"),
+ "Finom": dict(remun="5 % les 5 premiers mois, puis 0,5 % (Solo), 1,5 % (Basic), 1,75 % (Smart)", cash="Basic 1 % · Smart 3 %", sous="Portefeuilles avec IBAN (multi-comptes) dès Basic",
+    cartes="Solo 1 virtuelle · Basic 1 physique et 3 virtuelles · Smart 3 et 10", iban="Oui",
+    dep="Gestion des dépenses dès Basic ; rôles, paiements programmés et groupés", inter="Virements internationaux : 1 % (Solo), 0,5 % (Basic), 0,4 % (Smart) ; plus de 17 devises", factu="Outils de facturation inclus",
+    users="Solo 1 · Basic 2 ; gestion des rôles", compta="Accès comptable ; plus de 30 intégrations comptables"),
  "Vivid Business": dict(remun="5,5 % les 5 premiers mois, puis 0,5 % à 2,7 % selon la formule", cash="0,1 % à 1 % garanti selon la formule ; jusqu'à 10 % par catégorie", sous="Comptes avec IBAN illimités (comptes en euros seulement en Standard)",
     cartes="Physiques et virtuelles gratuites, toutes formules", iban="Oui", dep="Justificatifs illimités ; budgets et approbations sur Enterprise et Pro+", inter="SWIFT sortant : 5 à 35 gratuits par mois puis 5 € ; change hors euro 1 %",
     factu="Factures illimitées", users="Membres illimités sur les formules sociétés", compta="Export pour le comptable ; intégrations Agicap, Sage, Pennylane"),
- "Shine": dict(sous="Start 1 · Plus 5 · Business 9", cartes="Start 1 physique · Plus 3 · Business 5 ; virtuelles illimitées dès Plus", iban="Oui", dep="Notes de frais et cartes pour employés avec Business",
+ "Shine": dict(remun="Non sur le compte ; compte à terme via le partenaire Cashbee, jusqu'à 3,19 %", cash="Non", sous="Start 1 · Plus 5 · Business 9, avec IBAN", cartes="Start 1 physique · Plus 3 · Business 5 ; virtuelles illimitées dès Plus", iban="Oui",
+    dep="Notes de frais et cartes pour employés avec Business ; budgets par carte",
     inter="Virements en devises : 1,5 % à 0,5 % selon la formule ; carte hors zone euro : 2,5 % à 1 %", factu="Devis et factures illimités, toutes formules", users="Plus 2 accès · Business illimités ; 5 € HT par accès supplémentaire", compta="Exports comptables et intégrations aux logiciels comptables"),
- "Hello bank! Pro": dict(remun="Livret professionnel : 2,5 % brut jusqu'à 50 000 €, 1 % au-delà", cartes="1 carte Visa", iban="Oui", inter="Paiements et retraits par carte sans frais à l'étranger", factu="Devis et factures"),
- "Wise Business": dict(sous="Comptes multidevises", cartes="Première carte gratuite ; carte supplémentaire 4 €", iban="Non (IBAN belge)", inter="Envoi et conversion dès 0,2 % selon la devise", factu="Création de factures et liens de paiement",
+ "Hello bank! Pro": dict(remun="Livret professionnel : 2,5 % brut jusqu'à 50 000 €, 1 % au-delà", cash="Non", sous="Non", cartes="1 carte Visa", iban="Oui", dep="Suivi des opérations en temps réel ; pilotage de la carte dans l'application",
+    inter="Paiements et retraits par carte sans frais à l'étranger", factu="Devis et factures, avec base clients", users="1 utilisateur (offre réservée aux entreprises unipersonnelles)", compta="Pas d'accès dédié à l'expert-comptable"),
+ "Wise Business": dict(remun="Intérêts : placement en fonds monétaire, capital à risque", cash="Non en France (0,5 % réservé aux entreprises britanniques)", sous="Comptes multidevises ; réception dans 22 devises", cartes="Première carte gratuite ; carte supplémentaire 4 €",
+    iban="Non (IBAN belge)", dep="Cartes pour l'équipe et autorisations de dépenses par membre", inter="Envoi et conversion dès 0,2 % selon la devise", factu="Création de factures et liens de paiement",
     users="Accès d'équipe et autorisations de dépenses par membre", compta="Connexion à un logiciel de comptabilité"),
- "Manager.one": dict(sous="Compte supplémentaire avec IBAN : 9,99 € par mois", cartes="Visa Corporate et virtuelles sans frais mensuel", iban="Oui", dep="Justificatifs illimités avec lecture automatique ; plafonds par carte en temps réel",
+ "Manager.one": dict(remun="Non sur le compte ; compte à terme proposé à part", cash="Non", sous="Compte supplémentaire avec IBAN : 9,99 € par mois", cartes="Visa Corporate et virtuelles sans frais mensuel", iban="Oui",
+    dep="Justificatifs illimités avec lecture automatique ; plafonds par carte en temps réel",
     inter="Virement non SEPA 0,05 % (minimum 19 €) ; change 0,9 % ; carte hors zone euro 2,5 %", factu="Réception des factures électroniques", users="Utilisateurs illimités", compta="Export du journal ; formats CSV, XLS, QIF, OFX"),
- "Memo Bank": dict(remun="Valorisation de trésorerie en euros, dollars et livres (formule Scale)", sous="IBAN virtuels", iban="Oui", inter="Virements internationaux", compta="API"),
+ "Memo Bank": dict(remun="Compte Booster et fonds monétaires (formule Scale)", cash="Non", sous="Comptes multiples et IBAN virtuels", cartes="Cartes Visa physiques et virtuelles, à débit immédiat ou différé", iban="Oui",
+    dep="Cartes attribuées aux collaborateurs, chacune rattachée au compte de son choix", inter="Paiements dans plus de 100 devises ; comptes en EUR, USD, GBP, CHF et CAD", factu="Non",
+    users="Utilisateurs illimités, droits par utilisateur et circuits de validation", compta="API"),
 }
 QR = [
- ("Quel compte pro rémunère la trésorerie ?", "Six comptes du comparatif rémunèrent la trésorerie. Vivid Business : 5,5 % les 5 premiers mois, puis 0,5 % à 2,7 % selon la formule. Qonto : 5 % pendant 2 mois, puis 1,5 % à 2,5 %, avec 5 opérations par mois. Finom : 5 % pendant 5 mois, puis 0,5 % à 2,25 %. Revolut Business : 1,25 % à 2 % brut selon la formule. Hello bank! Pro : livret professionnel à 2,5 % brut jusqu'à 50 000 €. Memo Bank : valorisation de trésorerie avec la formule Scale."),
- ("Quelle carte pro avec cashback ?", "Deux comptes du comparatif affichent un cashback : Vivid Business (0,1 % à 1 % garanti selon la formule, jusqu'à 10 % sur certaines catégories) et Finom (1 % avec Basic, 3 % avec Smart)."),
- ("Quel compte pro avec plusieurs sous-comptes ?", "Vivid Business ouvre des comptes avec IBAN en nombre illimité. Qonto en inclut 1 (Smart), 4 (Premium), 9 (Essential), 29 (Business) ou 99 (Enterprise). Shine en inclut 1 (Start), 5 (Plus) ou 9 (Business). Manager.one facture 9,99 € par mois chaque compte supplémentaire. Revolut Business et Wise Business proposent des comptes multidevises, Memo Bank des IBAN virtuels."),
+ ("Quel compte pro rémunère la trésorerie ?", "Six comptes du comparatif rémunèrent la trésorerie. Vivid Business : 5,5 % les 5 premiers mois, puis 0,5 % à 2,7 % selon la formule. Qonto : 5 % pendant 2 mois, puis 1,5 % à 2,5 %, avec 5 opérations par mois. Finom : 5 % pendant 5 mois, puis 0,5 % à 2,5 % selon la formule. Revolut Business : 1,25 % à 2 % brut selon la formule. Hello bank! Pro : livret professionnel à 2,5 % brut jusqu'à 50 000 €. Memo Bank : compte Booster et fonds monétaires avec la formule Scale. Shine, Manager.one et Pro by Crédit Agricole ne rémunèrent pas le compte et proposent un placement à part (compte à terme, livret). L by LCL Pro ne rémunère pas la trésorerie."),
+ ("Quelle carte pro avec cashback ?", "Deux comptes du comparatif affichent un cashback : Vivid Business (0,1 % à 1 % garanti selon la formule, jusqu'à 10 % sur certaines catégories) et Finom (1 % avec Basic, 3 % avec Smart). Qonto donne des points avec ses cartes Plus, X et Ultra, échangeables contre des Miles Flying Blue ou des cartes cadeaux. Revolut Business donne des réductions chez des marques partenaires. Les autres comptes n'ont pas de cashback en France."),
+ ("Quel compte pro avec plusieurs sous-comptes ?", "Vivid Business ouvre des comptes avec IBAN en nombre illimité. Qonto en inclut 1 (Smart), 4 (Premium), 9 (Essential), 29 (Business) ou 99 (Enterprise). Shine en inclut 1 (Start), 5 (Plus) ou 9 (Business). Finom ouvre des portefeuilles avec IBAN dès la formule Basic. Manager.one facture 9,99 € par mois chaque compte supplémentaire. Revolut Business et Wise Business proposent des comptes multidevises, Memo Bank des comptes multiples et des IBAN virtuels. Pro by Crédit Agricole, L by LCL Pro et Hello bank! Pro n'en proposent pas."),
  ("Quel compte pro avec plusieurs cartes pour les salariés ?", "Qonto Essential (49 € HT par mois) inclut 5 cartes physiques et 50 virtuelles, Qonto Business 10 cartes physiques. Shine Business (45 € HT) inclut 5 cartes et les cartes pour employés. Revolut Business donne jusqu'à 3 cartes physiques et 50 virtuelles par membre, avec des membres illimités dès 10 € par mois. Chez Vivid Business, les cartes physiques et virtuelles sont gratuites sur toutes les formules."),
  ("Quel compte pro avec un IBAN français ?", "Qonto, Shine, Finom, Revolut Business, Vivid Business, Hello bank! Pro, L by LCL Pro, Pro by Crédit Agricole, Manager.one et Memo Bank fournissent un IBAN français. Wise Business fournit un IBAN belge."),
  ("Quel compte pro pour gérer les dépenses de l'entreprise ?", "Qonto : notes de frais et rappels de reçus dès Smart, plafonds, approbations et budgets par équipe sur les formules équipe. Revolut Business : limites par carte sur toutes les formules, approbations dès Grow, outil Dépenses à 8 € par personne et par mois. Vivid Business : justificatifs illimités, budgets et approbations sur Enterprise et Pro+. Manager.one : justificatifs avec lecture automatique et plafonds par carte en temps réel. Shine : notes de frais avec la formule Business."),
@@ -71,7 +85,7 @@ def section_fonctions(t):
     noms = [n for n in ordre_cartes(t) if n in F]
     lignes = [["<strong>%s</strong>" % n] + [F[n].get(k, "") for k, _ in COLS] for n in noms]
     bloc = ("<!--cp-fonctions-->\n      <h2 id=\"fonctions\">🧩 Quel compte pro pour quelle fonctionnalité ?</h2>\n"
-            "      <p>Trésorerie rémunérée, cashback, sous-comptes, cartes, international, facturation, utilisateurs, expert-comptable : ce que chaque compte indique sur sa page tarifs, relevé le %s.</p>\n      " % DATE
+            "      <p>Trésorerie rémunérée, cashback, sous-comptes, cartes, international, facturation, utilisateurs, expert-comptable : ce que prévoit chaque compte, relevé le %s. « Non » : l\'offre ne prévoit pas la fonction.</p>\n      " % DATE
             + tbl(["Compte"] + [x for _, x in COLS], lignes, ' style="font-size:.85rem;"')
             + "".join("      <h3>%s</h3>\n      <p>%s</p>\n" % x for x in QR) + "      <!--/cp-fonctions-->\n")
     if "<!--cp-fonctions-->" in t:
@@ -80,9 +94,16 @@ def section_fonctions(t):
         t = t.replace('      <h2 id="comparatif-detaille">', bloc + '      <h2 id="comparatif-detaille">', 1)
     if '<a href="#fonctions">' not in t:
         t = t.replace('<a href="#statuts">par statut</a> · ', '<a href="#statuts">par statut</a> · <a href="#fonctions">par fonctionnalité</a> · ', 1)
-    ajout = [x for x in QR if '"name": "%s"' % x[0] not in t and json.dumps(x[0], ensure_ascii=False) not in t]
-    if ajout:
-        t = C.faq_ld(t, ajout)
+    def ld(x):
+        try: d = json.loads(x.group(1))
+        except Exception: return x.group(0)
+        if not isinstance(d, dict) or d.get("@type") != "FAQPage": return x.group(0)
+        rep = dict(QR); vus = set()
+        for q in d["mainEntity"]:
+            if q["name"] in rep: q["acceptedAnswer"]["text"] = rep[q["name"]]; vus.add(q["name"])
+        d["mainEntity"] += [{"@type": "Question", "name": a, "acceptedAnswer": {"@type": "Answer", "text": b}} for a, b in QR if a not in vus]
+        return '<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False) + "</script>"
+    t = re.sub(r'<script type="application/ld\+json">(.*?)</script>', ld, t, flags=re.S)
     liens = ('<p data-cp-liens="1"><strong>Pages liées :</strong> <a href="/guides/compte-pro-gratuit.html">compte pro gratuit</a> · <a href="/comparatifs/compte-pro-moins-cher.html">compte pro le moins cher</a> · '
              '<a href="/avis/vivid-business.html">avis Vivid Business</a> · <a href="/comparatifs/qonto-vs-vivid-business.html">Vivid Business ou Qonto</a></p>\n      ')
     if 'data-cp-liens="1"' not in t:
@@ -113,15 +134,15 @@ def table_couts():
     lignes = []
     for n in noms:
         lignes.append(["<strong>%s</strong>" % n] + ["%s (%s)" % (C.eur(cout(n, k)[1]), cout(n, k)[0]) for k in OPS])
-    lignes.append(["<strong>Finom</strong>"] + ["0 € (Solo) jusqu'à 2 500 € de virements sortants par mois ; 17 € HT (Basic) jusqu'à 25 000 €"] + [""] * 4)
-    lignes.append(["<strong>Manager.one</strong>"] + ["29,99 €"] * 4 + [""])
-    lignes.append(["<strong>Wise Business</strong>", "0 € d'abonnement, 60 € à l'ouverture, frais par virement selon la devise", "", "", "", ""])
-    lignes.append(["<strong>Memo Bank</strong>", "Dès 449 € HT par mois, tarification selon les volumes", "", "", "", ""])
+    large = [("Finom", "0 € (Solo) jusqu'à 2 500 € de virements sortants par mois ; 17 € HT (Basic) jusqu'à 25 000 €"), ("Manager.one", "29,99 € par mois, 100 virements SEPA sortants inclus"),
+             ("Wise Business", "0 € d'abonnement, 60 € à l'ouverture, frais par virement selon la devise"), ("Memo Bank", "Dès 449 € HT par mois, tarification selon les volumes")]
     mini = []
     for k in OPS:
         autres = sorted([(cout(n, k)[1], ("%s %s" % (n, cout(n, k)[0])).replace(" offre unique", "")) for n in noms if n != "Vivid Business"] + [(6.90, "Vivid Business Basic")])
         mini.append("Vivid Business Standard à 0 € pour un indépendant ; ensuite %s à %s, puis %s à %s" % (autres[0][1], C.eur(autres[0][0]), autres[1][1], C.eur(autres[1][0])))
-    return tbl(["Compte"] + ["%d opérations par mois" % k for k in OPS], lignes), mini
+    t = tbl(["Compte"] + ["%d opérations par mois" % k for k in OPS], lignes)
+    t = t.replace("</tbody>", "".join('<tr><td><strong>%s</strong></td><td colspan="%d">%s</td></tr>' % (n, len(OPS), x) for n, x in large) + "</tbody>")
+    return t, mini
 
 
 def page_moins_cher():
@@ -220,7 +241,7 @@ def page_duel():
               ["Formules", "Standard, Prime, Pro, Pro+ · Basic, Pro, Enterprise, Enterprise+", "Basic, Smart, Premium · Essential, Business, Enterprise"],
               ["Virements SEPA", "Sortants gratuits", "30 (Basic), 100 (Smart), 200 (Premium) par mois, puis 0,20 € ou 0,10 €"],
               ["Essai gratuit", "2 mois sur les formules payantes", "1 mois"],
-              ["Trésorerie rémunérée", v["remun"], q["remun"]], ["Cashback", v["cash"], "Non"], ["Sous-comptes", v["sous"], q["sous"]], ["Cartes", v["cartes"], q["cartes"]],
+              ["Trésorerie rémunérée", v["remun"], q["remun"]], ["Cashback", v["cash"], q["cash"]], ["Sous-comptes", v["sous"], q["sous"]], ["Cartes", v["cartes"], q["cartes"]],
               ["IBAN français", "Oui", "Oui"], ["Dépôt de capital", "Non proposé en France", "69 €"], ["Espèces et chèques", "Non prévus dans la grille tarifaire", "Chèques : 2 € l'unité"],
               ["Devis et factures", v["factu"], q["factu"]], ["Gestion des dépenses", v["dep"], q["dep"]], ["Utilisateurs", v["users"], q["users"]],
               ["Expert-comptable", v["compta"], q["compta"]], ["International", v["inter"], q["inter"]]]

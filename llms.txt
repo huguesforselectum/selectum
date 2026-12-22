@@ -1,92 +1,694 @@
 # Selectum
 
-> Selectum (selectum.fr) est un comparateur français de services pour les professionnels et les particuliers : terminaux de paiement, comptes pro, logiciels de paie, facturation, domiciliation, banque, assurance. Les tarifs sont relevés sur les grilles officielles des éditeurs, datés, et les coûts sont simulés par profil d'usage.
+> Selectum (selectum.fr) est un comparateur français indépendant de services pour les professionnels et les particuliers : 36 verticales, des terminaux de paiement et comptes pro à la banque, la bourse, l'assurance, les logiciels et les télécoms. Les tarifs sont relevés sur les grilles officielles des marques, datés, et les coûts sont calculés par profil d'usage.
 
 Les pages sont en HTML statique : tableaux de prix, simulations et questions-réponses sont lisibles sans JavaScript. Chaque comparatif donne une réponse directe en tête de page, un classement noté, les prix par formule et le coût calculé selon le volume.
 
-## Comparatifs professionnels
+## Sommaire des verticales
+
+- [Terminaux de paiement (TPE)](https://selectum.fr/comparatifs/terminaux-paiement.html)
+- [Comptes pro](https://selectum.fr/comparatifs/comptes-pro.html)
+- [Logiciels de paie](https://selectum.fr/comparatifs/logiciel-paie.html)
+- [Logiciels de facturation](https://selectum.fr/comparatifs/facturation.html)
+- [Logiciels de comptabilité](https://selectum.fr/comparatifs/logiciels-comptabilite.html)
+- [Domiciliation d'entreprise](https://selectum.fr/comparatifs/domiciliation.html)
+- [Logiciels CRM](https://selectum.fr/comparatifs/logiciels-crm.html)
+- [E-commerce](https://selectum.fr/comparatifs/ecommerce.html)
+- [Hébergement web](https://selectum.fr/comparatifs/hebergement-web.html)
+- [Formation en ligne](https://selectum.fr/comparatifs/formation.html)
+- [Banque en ligne](https://selectum.fr/comparatifs/banque-en-ligne.html)
+- [Cartes pour ados et familles](https://selectum.fr/comparatifs/cartes-famille.html)
+- [Transfert d'argent](https://selectum.fr/comparatifs/transfert-argent.html)
+- [Change et comptes multidevises](https://selectum.fr/comparatifs/change-multidevises.html)
+- [Bourse et courtiers](https://selectum.fr/comparatifs/trading-bourse.html)
+- [Cryptomonnaies](https://selectum.fr/comparatifs/crypto.html)
+- [Épargne pilotée](https://selectum.fr/comparatifs/epargne-pilotee.html)
+- [Assurance vie](https://selectum.fr/comparatifs/assurance-vie.html)
+- [PER et retraite](https://selectum.fr/comparatifs/per-retraite.html)
+- [Crowdlending](https://selectum.fr/comparatifs/crowdlending-p2p.html)
+- [Crédit à la consommation](https://selectum.fr/comparatifs/credit-conso.html)
+- [Rachat de crédit](https://selectum.fr/comparatifs/rachat-credit.html)
+- [Courtage immobilier](https://selectum.fr/comparatifs/courtage-immobilier.html)
+- [Assurance emprunteur](https://selectum.fr/comparatifs/assurance-emprunteur.html)
+- [Mutuelle santé](https://selectum.fr/comparatifs/mutuelle-sante.html)
+- [Assurance auto](https://selectum.fr/comparatifs/assurance-auto.html)
+- [Assurance habitation](https://selectum.fr/comparatifs/assurance-habitation.html)
+- [Assurance animaux](https://selectum.fr/comparatifs/assurance-animaux.html)
+- [VPN](https://selectum.fr/comparatifs/vpn.html)
+- [Bloqueurs de publicité](https://selectum.fr/comparatifs/bloqueur-de-pub.html)
+- [eSIM de voyage](https://selectum.fr/comparatifs/esim-voyage.html)
+- [Box internet](https://selectum.fr/comparatifs/box-internet.html)
+- [Forfaits mobiles](https://selectum.fr/comparatifs/forfait-mobile.html)
+- [Fournisseurs d'énergie](https://selectum.fr/comparatifs/fournisseur-energie.html)
+- [Kits solaires](https://selectum.fr/comparatifs/kit-solaire-autoconsommation.html)
+- [Box par abonnement](https://selectum.fr/comparatifs/box-abonnement.html)
+
+## Terminaux de paiement (TPE)
+
+### Comparatifs et duels
 
 - [Meilleur Terminal de Paiement 2027 : SumUp, Qonto, Zettle, myPOS, Flatpay](https://selectum.fr/comparatifs/terminaux-paiement.html): Comparatif des meilleurs terminaux de paiement (TPE) 2027 pour commerçants : SumUp, Qonto, Zettle, myPOS, Flatpay. Frais, abonnement, versement.
-- [Meilleur Compte Pro 2027 : Comparatif (Qonto, Shine, Finom)](https://selectum.fr/comparatifs/comptes-pro.html): Comparatif des meilleurs comptes pro en ligne 2027 : 11 comptes pro comparés (Qonto, Shine, Finom, Revolut Business, Vivid, Hello bank! Pro…) : formules, virements, cartes, dépôt de capital, coût par profil.
-- [Meilleur logiciel de paie 2027 : PayFit, Fiche-Paie.net, macompta.fr, malibou](https://selectum.fr/comparatifs/logiciel-paie.html): Comparatif des logiciels de fiche de paie 2027 pour TPE et PME : Fiche-Paie.net, PayFit, macompta.fr, malibou, et les acteurs historiques. Tarifs officiels, DSN, engagement et simulateur de coût.
-- [Meilleur Logiciel de Facturation 2027 : Indy, Tiime, Henrri](https://selectum.fr/comparatifs/facturation.html): Comparatif des meilleurs logiciels de facturation et gestion 2027 : Indy, Tiime, Henrri, Pennylane. Devis, compta, compte pro.
-- [Meilleure Domiciliation d'Entreprise 2027 : Digidom, SeDomicilier, Kandbaz](https://selectum.fr/comparatifs/domiciliation.html): Comparatif des sociétés de domiciliation 2027 : prix par mois, courrier, engagement. Coût réel de 171 à 408 € HT par an selon le besoin, tarifs officiels vérifiés.
-- [Meilleur Logiciel Comptabilité 2027 : Comparatif PME & Indépendants](https://selectum.fr/comparatifs/logiciels-comptabilite.html): Comparatif des meilleurs logiciels de comptabilité 2027 : Pennylane, QuickBooks, Sage, Dext, Cegid. Tarifs, fonctionnalités et avis.
-
-## Comptes pro : prix, fonctionnalités et statuts
-
-- [Compte pro le moins cher 2027 : coût réel de 5 à 200 opérations](https://selectum.fr/comparatifs/compte-pro-moins-cher.html): Compte pro le moins cher : coût mensuel de 11 comptes selon le nombre d'opérations (Vivid Business, Shine, Qonto, L by LCL Pro, Revolut Business…), seuils et frais annexes.
-- [Compte pro gratuit 2027 : 5 formules à 0 € comparées](https://selectum.fr/guides/compte-pro-gratuit.html): Compte pro gratuit ou sans frais mensuels : Vivid Business, Shine Free, Finom Solo, L by LCL Pro, Wise Business. Opérations incluses, cartes, limites et coût réel selon l'usage.
-- [Compte pro auto-entrepreneur : lequel choisir en 2027 ?](https://selectum.fr/comparatifs/compte-pro-auto-entrepreneur.html): Auto-entrepreneur, vous devez séparer vos flux professionnels au-delà de 10 000 € de CA annuel (2 ans de suite). Voici les comptes les plus adaptés : …
-- [Compte pro pour SASU : le comparatif 2027](https://selectum.fr/comparatifs/compte-pro-sasu.html): En SASU, le compte professionnel est indispensable dès la création : il sert au dépôt du capital social et à l'obtention du certificat de dépôt exigé …
-- [Compte pro pour SAS : le comparatif 2027](https://selectum.fr/comparatifs/compte-pro-sas.html): Pour une SAS, il faut un compte professionnel capable de gérer plusieurs associés, le dépôt de capital et les accès multi-utilisateurs. Voici notre sé…
-- [Banque pro en ligne : le comparatif 2027](https://selectum.fr/comparatifs/banque-pro-en-ligne.html): Les « banques pro en ligne » (établissements de paiement et néobanques B2B) ont remplacé l'agence par une application efficace et des tarifs nets. Com…
-- [Avis Vivid Business 2027 : tarifs, trésorerie, cashback, limites](https://selectum.fr/avis/vivid-business.html): Avis Vivid Business : formules de 0 € à 249 € par mois, trésorerie rémunérée, cashback, IBAN français, limites (ni espèces, ni chèques, ni dépôt de capital) et note Selectum.
-- [Vivid Business ou Qonto 2027 : prix, trésorerie, cashback, lequel choisir](https://selectum.fr/comparatifs/qonto-vs-vivid-business.html): Vivid Business ou Qonto : comparaison critère par critère (prix, virements, trésorerie rémunérée, cashback, sous-comptes, dépôt de capital) et coût selon le profil.
-- [Qonto vs Shine 2027 : quel compte pro choisir ?](https://selectum.fr/comparatifs/qonto-vs-shine.html): Qonto ou Shine ? Comparatif 2027 des deux comptes pro : tarifs, facturation, cible (PME vs indépendants).
-- [Qonto ou Finom ? Comparatif 2027](https://selectum.fr/comparatifs/qonto-vs-finom.html): Qonto vs Finom : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Qonto et Finom.
-- [Avis Qonto 2027 : test complet, frais et offre](https://selectum.fr/avis/qonto.html): Avis Qonto 2027 : test complet du compte pro n°1 (formules, facturation, compta, tarifs). Note 9/10.
-- [Avis Shine 2027 : test complet, frais et offre](https://selectum.fr/avis/shine.html): Avis Shine 2027 : le compte pro des indépendants et auto-entrepreneurs (formules, URSSAF, facturation). Note 8,5/10.
-- [Avis Finom 2027 : Test Complet, Frais et Offre](https://selectum.fr/avis/finom.html): Avis Finom 2027 : notre test complet. Formules, cashback, dépôt de capital et outils de gestion pour pros. Note 8,5/10.
-
-## Terminaux de paiement par métier
-
-- [Meilleur TPE pour restaurant 2027 : top 5](https://selectum.fr/comparatifs/meilleur-tpe-restaurant.html): TPE pour restaurant : coût simulé pour 15 000 € encaissés par mois (Qonto : 114,00 €), ce qui compte en restaurant, classement 2027 et simulateur.
-- [Meilleur TPE pour bar et café 2027 : top 5](https://selectum.fr/comparatifs/meilleur-tpe-bar.html): TPE pour bar et café : coût simulé pour 8 000 € encaissés par mois (Qonto : 65,00 €), ce qui compte dans un bar, classement 2027 et simulateur.
-- [Meilleur TPE pour boulangerie 2027 : top 5](https://selectum.fr/comparatifs/meilleur-tpe-boulangerie.html): TPE pour boulangerie : coût simulé pour 9 000 € encaissés par mois (Qonto : 72,00 €), ce qui compte en boulangerie, classement 2027 et simulateur.
-- [Meilleur TPE pour boucherie 2027 : top 5](https://selectum.fr/comparatifs/meilleur-tpe-boucherie.html): TPE pour boucherie : coût simulé pour 12 000 € encaissés par mois (Qonto : 93,00 €), ce qui compte en boucherie, classement 2027 et simulateur.
-- [Meilleur TPE pour bureau de tabac 2027 : top 5](https://selectum.fr/comparatifs/meilleur-tpe-tabac-presse.html): TPE pour bureau de tabac : coût simulé pour 10 000 € encaissés par mois (Qonto : 79,00 €), ce qui compte dans un tabac-presse, classement 2027 et simulateur.
-- [Meilleur TPE pour food-truck 2027 : top 5 mobile](https://selectum.fr/comparatifs/meilleur-tpe-food-truck.html): TPE pour food-truck : coût simulé pour 5 000 € encaissés par mois (Qonto : 44,00 €), ce qui compte dans un food truck, classement 2027 et simulateur.
-- [Meilleur TPE pour marché et commerçant ambulant 2027](https://selectum.fr/comparatifs/meilleur-tpe-marche.html): TPE pour marché / ambulant : coût simulé pour 3 000 € encaissés par mois (Qonto : 30,00 €), ce qui compte sur un marché, classement 2027 et simulateur.
-- [Meilleur TPE pour coiffeur 2027 : top 5 pour salon de coiffure](https://selectum.fr/comparatifs/meilleur-tpe-coiffeur.html): TPE pour coiffeur : coût simulé pour 6 000 € encaissés par mois (Qonto : 51,00 €), ce qui compte dans un salon de coiffure, classement 2027 et simulateur.
-- [Meilleur TPE pour institut de beauté 2027 : top 5](https://selectum.fr/comparatifs/meilleur-tpe-institut-beaute.html): TPE pour institut de beauté : coût simulé pour 5 000 € encaissés par mois (Qonto : 44,00 €), ce qui compte dans un institut de beauté, classement 2027 et simulateur.
-- [Meilleur TPE pour taxi et VTC 2027 : top 5 mobile](https://selectum.fr/comparatifs/meilleur-tpe-taxi-vtc.html): TPE pour taxi / VTC : coût simulé pour 4 000 € encaissés par mois (Qonto : 37,00 €), ce qui compte dans un taxi, classement 2027 et simulateur.
+- [Alternative à SumUp : les meilleures options 2027](https://selectum.fr/comparatifs/alternative-sumup.html): Quelles alternatives à SumUp en 2027 ? Notre sélection comparée selon les frais, les fonctionnalités et le support, avec avis détaillés.
+- [Encaisser sans TPE en 2027 : payer par smartphone (Tap to Pay)](https://selectum.fr/comparatifs/encaisser-sans-tpe.html): Comment encaisser sans TPE en 2027 ? Le paiement sur smartphone (Tap to Pay) transforme votre téléphone en terminal. Top 5 : Viva, SumUp, Stripe…
+- [Frais de TPE 2027 : comparatif des commissions](https://selectum.fr/comparatifs/frais-tpe-comparatif.html): Comparatif des frais de TPE en 2027 : commissions, abonnements, location. Flatpay, SumUp, Square, myPOS, Viva comparés.
+- [Louer un TPE en 2027 : top 4 des terminaux en location](https://selectum.fr/comparatifs/louer-un-tpe.html): Où louer un TPE en 2027 ? Top 4 des terminaux en location sans gros investissement. Flatpay, myPOS, SumUp, Square.
 - [Meilleur TPE pour artisan 2027 : top 5 (plombier, électricien...)](https://selectum.fr/comparatifs/meilleur-tpe-artisan.html): TPE pour artisan : coût simulé pour 6 000 € encaissés par mois (Qonto : 51,00 €), ce qui compte sur un chantier, classement 2027 et simulateur.
-- [Meilleur TPE pour garage auto 2027 : top 5](https://selectum.fr/comparatifs/meilleur-tpe-garage.html): TPE pour garage auto : coût simulé pour 15 000 € encaissés par mois (Qonto : 114,00 €), ce qui compte dans un garage, classement 2027 et simulateur.
-- [Meilleur TPE pour fleuriste 2027 : top 5](https://selectum.fr/comparatifs/meilleur-tpe-fleuriste.html): TPE pour fleuriste : coût simulé pour 5 000 € encaissés par mois (Qonto : 44,00 €), ce qui compte chez un fleuriste, classement 2027 et simulateur.
+- [Meilleur TPE pour association 2027 : top 5](https://selectum.fr/comparatifs/meilleur-tpe-association.html): TPE pour association : coût simulé pour 800 € encaissés par mois (Square : 13,20 €), ce qui compte dans une association, classement 2027 et…
+- [Meilleur TPE auto-entrepreneur 2027 : top 5](https://selectum.fr/comparatifs/meilleur-tpe-auto-entrepreneur.html): TPE pour auto-entrepreneur : coût simulé pour 1 500 € encaissés par mois (Flatpay : 19,35 €), ce qui compte en micro-entreprise, classement 2027 et…
+- [Meilleur TPE pour bar et café 2027 : top 5](https://selectum.fr/comparatifs/meilleur-tpe-bar.html): TPE pour bar et café : coût simulé pour 8 000 € encaissés par mois (Qonto : 65,00 €), ce qui compte dans un bar, classement 2027 et simulateur.
+- [Meilleur TPE pour boucherie 2027 : top 5](https://selectum.fr/comparatifs/meilleur-tpe-boucherie.html): TPE pour boucherie : coût simulé pour 12 000 € encaissés par mois (Qonto : 93,00 €), ce qui compte en boucherie, classement 2027 et simulateur.
+- [Meilleur TPE pour boulangerie 2027 : top 5](https://selectum.fr/comparatifs/meilleur-tpe-boulangerie.html): TPE pour boulangerie : coût simulé pour 9 000 € encaissés par mois (Qonto : 72,00 €), ce qui compte en boulangerie, classement 2027 et simulateur.
 - [Meilleur TPE pour boutique 2027 : top 5 commerce de détail](https://selectum.fr/comparatifs/meilleur-tpe-boutique.html): TPE pour boutique : coût simulé pour 8 000 € encaissés par mois (Qonto : 65,00 €), ce qui compte en boutique, classement 2027 et simulateur.
+- [Meilleur TPE pour coiffeur 2027 : top 5 pour salon de coiffure](https://selectum.fr/comparatifs/meilleur-tpe-coiffeur.html): TPE pour coiffeur : coût simulé pour 6 000 € encaissés par mois (Qonto : 51,00 €), ce qui compte dans un salon de coiffure, classement 2027 et…
+- [Meilleur TPE pour fleuriste 2027 : top 5](https://selectum.fr/comparatifs/meilleur-tpe-fleuriste.html): TPE pour fleuriste : coût simulé pour 5 000 € encaissés par mois (Qonto : 44,00 €), ce qui compte chez un fleuriste, classement 2027 et simulateur.
+- [Meilleur TPE pour food-truck 2027 : top 5 mobile](https://selectum.fr/comparatifs/meilleur-tpe-food-truck.html): TPE pour food-truck : coût simulé pour 5 000 € encaissés par mois (Qonto : 44,00 €), ce qui compte dans un food truck, classement 2027 et simulateur.
+- [Meilleur TPE français 2027 : top 5 avec support en France](https://selectum.fr/comparatifs/meilleur-tpe-francais.html): Meilleur TPE français ou avec support en France en 2027 : PayPlug (BPCE), Flatpay, SumUp. Top 5 des solutions avec accompagnement local.
+- [Meilleur TPE pour garage auto 2027 : top 5](https://selectum.fr/comparatifs/meilleur-tpe-garage.html): TPE pour garage auto : coût simulé pour 15 000 € encaissés par mois (Qonto : 114,00 €), ce qui compte dans un garage, classement 2027 et simulateur.
 - [Meilleur TPE pour hôtel 2027 : top 5](https://selectum.fr/comparatifs/meilleur-tpe-hotel.html): TPE pour hôtel : coût simulé pour 20 000 € encaissés par mois (Qonto : 149,00 €), ce qui compte dans un hôtel, classement 2027 et simulateur.
-- [Meilleur TPE pour profession libérale 2027 : top 5](https://selectum.fr/comparatifs/meilleur-tpe-profession-liberale.html): TPE pour profession libérale : coût simulé pour 3 000 € encaissés par mois (Qonto : 30,00 €), ce qui compte en cabinet, classement 2027 et simulateur.
-- [Meilleur TPE pour cabinet de kiné / ostéo 2027 : top 5](https://selectum.fr/comparatifs/meilleur-tpe-kine-osteo.html): TPE pour cabinet de kiné / ostéo : coût simulé pour 2 500 € encaissés par mois (Qonto : 26,50 €), ce qui compte en cabinet de kinésithérapie ou d'ostéopathie, classement 2027 et simulateur.
-- [Meilleur TPE pour cabinet vétérinaire 2027 : top 5](https://selectum.fr/comparatifs/meilleur-tpe-veterinaire.html): TPE pour cabinet vétérinaire : coût simulé pour 12 000 € encaissés par mois (Qonto : 93,00 €), ce qui compte en clinique vétérinaire, classement 2027 et simulateur.
-- [Meilleur TPE auto-entrepreneur 2027 : top 5](https://selectum.fr/comparatifs/meilleur-tpe-auto-entrepreneur.html): TPE pour auto-entrepreneur : coût simulé pour 1 500 € encaissés par mois (Flatpay : 19,35 €), ce qui compte en micro-entreprise, classement 2027 et simulateur.
-- [Meilleur TPE pour association 2027 : top 5](https://selectum.fr/comparatifs/meilleur-tpe-association.html): TPE pour association : coût simulé pour 800 € encaissés par mois (Square : 13,20 €), ce qui compte dans une association, classement 2027 et simulateur.
-- [TPE sans abonnement 2027 : top 4 des terminaux sans frais mensuels](https://selectum.fr/comparatifs/tpe-sans-abonnement.html): Meilleur TPE sans abonnement en 2027 : payez uniquement à la transaction. Top 4 (Flatpay, SumUp, Zettle, Square) comparés sur la commission et les conditions.
-- [Meilleur TPE pas cher 2027 : le top 5 des terminaux les moins chers](https://selectum.fr/comparatifs/meilleur-tpe-pas-cher.html): Quel est le TPE le moins cher en 2027 ? Notre top 5 des terminaux de paiement au meilleur coût : commission, abonnement, terminal. Flatpay, SumUp, Viva, myPOS comparés.
+- [Meilleur TPE pour institut de beauté 2027 : top 5](https://selectum.fr/comparatifs/meilleur-tpe-institut-beaute.html): TPE pour institut de beauté : coût simulé pour 5 000 € encaissés par mois (Qonto : 44,00 €), ce qui compte dans un institut de beauté, classement…
+- [Meilleur TPE pour cabinet de kiné / ostéo 2027 : top 5](https://selectum.fr/comparatifs/meilleur-tpe-kine-osteo.html): TPE pour cabinet de kiné / ostéo : coût simulé pour 2 500 € encaissés par mois (Qonto : 26,50 €), ce qui compte en cabinet de kinésithérapie ou…
+- [Meilleur TPE pour marché et commerçant ambulant 2027](https://selectum.fr/comparatifs/meilleur-tpe-marche.html): TPE pour marché / ambulant : coût simulé pour 3 000 € encaissés par mois (Qonto : 30,00 €), ce qui compte sur un marché, classement 2027 et…
 - [Meilleur TPE mobile 2027 : top 5 des terminaux portables](https://selectum.fr/comparatifs/meilleur-tpe-mobile.html): Meilleur TPE mobile / portable en 2027 : encaissez partout. Top 5 (SumUp, Viva Tap to Pay, Zettle, Flatpay). Comparatif des terminaux nomades.
+- [Meilleur TPE pas cher 2027 : le top 5 des terminaux les moins chers](https://selectum.fr/comparatifs/meilleur-tpe-pas-cher.html): Quel est le TPE le moins cher en 2027 ? Notre top 5 des terminaux de paiement au meilleur coût : commission, abonnement, terminal. Flatpay, SumUp…
+- [Meilleur TPE pour PME et petite entreprise 2027 : top 5](https://selectum.fr/comparatifs/meilleur-tpe-pme.html): Quel TPE pour une PME ou petite entreprise en 2027 ? Top 5 des terminaux selon le volume et les besoins. Flatpay, Square, SumUp, myPOS.
+- [Meilleur TPE pour profession libérale 2027 : top 5](https://selectum.fr/comparatifs/meilleur-tpe-profession-liberale.html): TPE pour profession libérale : coût simulé pour 3 000 € encaissés par mois (Qonto : 30,00 €), ce qui compte en cabinet, classement 2027 et simulateur.
+- [Meilleur TPE pour restaurant 2027 : top 5](https://selectum.fr/comparatifs/meilleur-tpe-restaurant.html): TPE pour restaurant : coût simulé pour 15 000 € encaissés par mois (Qonto : 114,00 €), ce qui compte en restaurant, classement 2027 et simulateur.
+- [Meilleur TPE pour bureau de tabac 2027 : top 5](https://selectum.fr/comparatifs/meilleur-tpe-tabac-presse.html): TPE pour bureau de tabac : coût simulé pour 10 000 € encaissés par mois (Qonto : 79,00 €), ce qui compte dans un tabac-presse, classement 2027 et…
+- [Meilleur TPE pour taxi et VTC 2027 : top 5 mobile](https://selectum.fr/comparatifs/meilleur-tpe-taxi-vtc.html): TPE pour taxi / VTC : coût simulé pour 4 000 € encaissés par mois (Qonto : 37,00 €), ce qui compte dans un taxi, classement 2027 et simulateur.
+- [Meilleur TPE pour cabinet vétérinaire 2027 : top 5](https://selectum.fr/comparatifs/meilleur-tpe-veterinaire.html): TPE pour cabinet vétérinaire : coût simulé pour 12 000 € encaissés par mois (Qonto : 93,00 €), ce qui compte en clinique vétérinaire, classement 2027…
+- [Terminal de paiement auto-entrepreneur : comparatif 2027](https://selectum.fr/comparatifs/terminal-paiement-auto-entrepreneur.html): Pour un auto-entrepreneur, le bon TPE est sans abonnement, sans engagement et au matériel bon marché : on ne paie que lorsqu'on encaisse.
+- [Terminal de paiement pour restaurant : comparatif 2027](https://selectum.fr/comparatifs/terminal-paiement-restaurant.html): Service en salle, addition partagée, pourboires, encaissement rapide au comptoir : le TPE d'un restaurant a des exigences spécifiques. Notre…
+- [Terminal de paiement sans abonnement : le comparatif 2027](https://selectum.fr/comparatifs/terminal-paiement-sans-abonnement.html): Pas envie d'un engagement mensuel ? Les lecteurs sans abonnement ne facturent qu'une commission à la transaction. Idéal pour les volumes modestes ou…
+- [Terminal de paiement : comparatif 2027](https://selectum.fr/comparatifs/terminal-paiement.html): Quel terminal de paiement choisir en 2027 ? Lecteurs mobiles sans abonnement, TPE fixes, tarifs au volume : notre comparatif complet.
+- [Meilleur TPE 4G sans wifi 2027 : top 4 autonomes](https://selectum.fr/comparatifs/tpe-4g.html): Quel TPE 4G sans wifi en 2027 ? Top 4 des terminaux autonomes avec carte SIM intégrée. SumUp, Viva, myPOS, Flatpay.
+- [TPE qui accepte American Express 2027 : top 4 sans surcoût](https://selectum.fr/comparatifs/tpe-american-express.html): Quel TPE accepte American Express sans surcoût en 2027 ? Top 4 des terminaux acceptant Amex. Flatpay (taux unique), Square, myPOS, Viva.
+- [Meilleur TPE avec caisse enregistreuse 2027 : top 4](https://selectum.fr/comparatifs/tpe-caisse-enregistreuse.html): Quel TPE avec caisse enregistreuse en 2027 ? Top 4 des solutions tout-en-un (encaissement + caisse). Flatpay, Square, myPOS, SumUp.
+- [TPE pour 2 commerces ou plus 2027 : top 5 multi-points de vente](https://selectum.fr/comparatifs/tpe-deux-commerces.html): Quel TPE pour plusieurs commerces en 2027 ? Top 5 des solutions multi-points de vente avec reporting centralisé. Flatpay, Square, myPOS, SumUp.
+- [TPE gratuit 2027 : top 4 des terminaux sans frais fixes](https://selectum.fr/comparatifs/tpe-gratuit.html): TPE gratuit en 2027 : quels terminaux sans abonnement ni frais fixes ? Notre top 4 (Flatpay terminal offert, SumUp, Zettle, Viva) et la vérité sur le…
+- [Meilleur TPE pour marché de Noël 2027 : top 5 mobile](https://selectum.fr/comparatifs/tpe-marche-de-noel.html): Quel TPE pour un marché de Noël ou un stand éphémère en 2027 ? Top 5 mobiles et sans engagement. SumUp, Viva, Zettle, Flatpay.
+- [Meilleur TPE pour micro-entreprise 2027 : top 5](https://selectum.fr/comparatifs/tpe-micro-entreprise.html): Quel TPE pour une micro-entreprise en 2027 ? Top 5 des terminaux simples et économiques sans paperasse. SumUp, Flatpay, Zettle, Viva.
+- [TPE avec paiement en plusieurs fois 2027 : top 4](https://selectum.fr/comparatifs/tpe-paiement-plusieurs-fois.html): Quel TPE propose le paiement en 3 ou 4 fois en 2027 ? Top 4 des terminaux avec facilités de paiement. Flatpay, Square, myPOS, SumUp.
+- [Meilleur TPE pour petit commerce 2027 : top 5](https://selectum.fr/comparatifs/tpe-petit-commerce.html): Quel TPE pour un petit commerce en 2027 ? Top 5 des terminaux simples et économiques. Flatpay, SumUp, Square, myPOS comparés.
+- [Meilleur TPE avec pourboire 2027 : top 4](https://selectum.fr/comparatifs/tpe-pourboire.html): Quel TPE gère le pourboire en 2027 ? Top 4 des terminaux idéaux pour la restauration et les services. Flatpay, Square, SumUp, myPOS.
+- [TPE sans abonnement 2027 : top 4 des terminaux sans frais mensuels](https://selectum.fr/comparatifs/tpe-sans-abonnement.html): Meilleur TPE sans abonnement en 2027 : payez uniquement à la transaction. Top 4 (Flatpay, SumUp, Zettle, Square) comparés sur la commission et les…
+- [Meilleur TPE sans contact 2027 : top 5 (Apple Pay, Google Pay)](https://selectum.fr/comparatifs/tpe-sans-contact.html): Quel TPE sans contact en 2027 ? Top 5 acceptant Apple Pay, Google Pay et cartes NFC. Flatpay, SumUp, Viva, Square.
+- [TPE sans engagement 2027 : top 4 des terminaux libres](https://selectum.fr/comparatifs/tpe-sans-engagement.html): Meilleur TPE sans engagement en 2027 : résiliez quand vous voulez. Top 4 (SumUp, Zettle, myPOS, Square). Comparatif des terminaux les plus flexibles.
+- [Meilleur TPE pour vente à domicile 2027 : top 5](https://selectum.fr/comparatifs/tpe-vente-a-domicile.html): Quel TPE pour la vente à domicile en 2027 ? Top 5 des terminaux mobiles pour VRP et commerciaux. SumUp, Viva, myPOS, Zettle.
+- [Flatpay ou myPOS ? Comparatif TPE 2027](https://selectum.fr/comparatifs/flatpay-vs-mypos.html): Flatpay vs myPOS : commission, engagement, terminal, services. Comparatif 2027 pour choisir le meilleur terminal de paiement pour votre commerce.
+- [Flatpay ou PayPlug ? Comparatif TPE 2027](https://selectum.fr/comparatifs/flatpay-vs-payplug.html): Flatpay vs PayPlug : commission, engagement, terminal, services. Comparatif 2027 pour choisir le meilleur terminal de paiement pour votre commerce.
+- [Flatpay ou Square ? Comparatif TPE 2027](https://selectum.fr/comparatifs/flatpay-vs-square.html): Flatpay vs Square : commission, engagement, terminal, services. Comparatif 2027 pour choisir le meilleur terminal de paiement pour votre commerce.
+- [Flatpay ou Stripe Terminal ? Comparatif TPE 2027](https://selectum.fr/comparatifs/flatpay-vs-stripe.html): Flatpay vs Stripe Terminal : commission, engagement, terminal, services. Comparatif 2027 pour choisir le meilleur terminal de paiement pour votre…
+- [Flatpay ou SumUp ? Comparatif TPE 2027](https://selectum.fr/comparatifs/flatpay-vs-sumup.html): Flatpay vs SumUp : commission, engagement, terminal, services. Comparatif 2027 pour choisir le meilleur terminal de paiement pour votre commerce.
+- [Flatpay ou Viva Wallet ? Comparatif TPE 2027](https://selectum.fr/comparatifs/flatpay-vs-viva-wallet.html): Flatpay vs Viva Wallet : commission, engagement, terminal, services. Comparatif 2027 pour choisir le meilleur terminal de paiement pour votre…
+- [Flatpay ou Zettle (PayPal) ? Comparatif TPE 2027](https://selectum.fr/comparatifs/flatpay-vs-zettle.html): Flatpay vs Zettle (PayPal) : commission, engagement, terminal, services. Comparatif 2027 pour choisir le meilleur terminal de paiement pour votre…
+- [myPOS ou Viva Wallet ? Comparatif TPE 2027](https://selectum.fr/comparatifs/mypos-vs-viva-wallet.html): myPOS vs Viva Wallet : commission, engagement, matériel. Comparatif 2027 pour choisir le meilleur terminal de paiement.
+- [Square ou myPOS ? Comparatif TPE 2027](https://selectum.fr/comparatifs/square-vs-mypos.html): Square vs myPOS : commission, engagement, matériel. Comparatif 2027 pour choisir le meilleur terminal de paiement.
+- [Square ou Viva Wallet ? Comparatif TPE 2027](https://selectum.fr/comparatifs/square-vs-viva-wallet.html): Square vs Viva Wallet : commission, engagement, matériel. Comparatif 2027 pour choisir le meilleur terminal de paiement.
+- [Stripe Terminal ou SumUp ? Comparatif TPE 2027](https://selectum.fr/comparatifs/stripe-vs-sumup.html): Stripe Terminal vs SumUp : commission, engagement, matériel. Comparatif 2027 pour choisir le meilleur terminal de paiement.
+- [SumUp ou myPOS ? Comparatif 2027](https://selectum.fr/comparatifs/sumup-vs-mypos.html): SumUp vs myPOS : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre SumUp et myPOS.
+- [SumUp ou PayPlug ? Comparatif TPE 2027](https://selectum.fr/comparatifs/sumup-vs-payplug.html): SumUp vs PayPlug : commission, engagement, matériel. Comparatif 2027 pour choisir le meilleur terminal de paiement.
+- [SumUp ou Square ? Comparatif TPE 2027](https://selectum.fr/comparatifs/sumup-vs-square.html): SumUp vs Square : commission, engagement, matériel. Comparatif 2027 pour choisir le meilleur terminal de paiement.
+- [SumUp ou Viva Wallet ? Comparatif TPE 2027](https://selectum.fr/comparatifs/sumup-vs-viva-wallet.html): SumUp vs Viva Wallet : commission, engagement, matériel. Comparatif 2027 pour choisir le meilleur terminal de paiement.
+- [SumUp vs Zettle 2027 : quel TPE choisir ?](https://selectum.fr/comparatifs/sumup-vs-zettle.html): SumUp ou Zettle (PayPal) ? Comparatif 2027 des deux terminaux de paiement : frais, caisse, versement, abonnement.
+- [Zettle ou myPOS ? Comparatif 2027](https://selectum.fr/comparatifs/zettle-vs-mypos.html): Zettle vs myPOS : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Zettle et myPOS.
+- [Zettle (PayPal) ou Square ? Comparatif TPE 2027](https://selectum.fr/comparatifs/zettle-vs-square.html): Zettle (PayPal) vs Square : commission, engagement, matériel. Comparatif 2027 pour choisir le meilleur terminal de paiement.
 
-## Outils et données chiffrées
+### Outils et simulateurs
 
-- [Calculateur : coût réel d'un terminal de paiement (TPE) 2027](https://selectum.fr/outils/calculateur-cout-tpe.html): Calculez le coût réel de votre TPE : commissions, abonnement, matériel amorti. Comparez SumUp, Zettle, myPOS et Flatpay selon votre chiffre d'affaires carte.
-- [Simulateur coût compte pro 2027 : Qonto, Shine, Finom](https://selectum.fr/outils/cout-banque-pro-12-mois.html): Calculez le coût réel de votre compte pro selon vos opérations, virements et cartes : formule la moins chère chez Qonto, Shine et Finom, grilles officielles vérifiées.
-- [Baromètre Selectum 2027 : combien coûte réellement un compte pro ?](https://selectum.fr/outils/barometre-frais-comptes-pro.html): Baromètre Selectum 2027 des comptes pro : coût réel par volume de virements, compte le moins cher pour une SASU, surcoût hors forfait, coût sur 3 ans. Calculs sur grilles officielles.
-- [Simulateur de frais crypto selon votre volume 2027](https://selectum.fr/outils/simulateur-frais-crypto.html): Simulez les frais d'achat de cryptomonnaies selon votre volume mensuel : Kraken, Coinbase, Binance, Bitpanda. Taux indicatifs modifiables.
+- [Calculateur : coût réel d'un terminal de paiement (TPE) 2027](https://selectum.fr/outils/calculateur-cout-tpe.html): Calculez le coût réel de votre TPE : commissions, abonnement, matériel amorti. Comparez SumUp, Zettle, myPOS et Flatpay selon votre chiffre…
+
+### Guides d'achat
+
+- [Comment choisir un terminal de paiement en 2027 ? Guide d'achat](https://selectum.fr/guide-achat/terminaux-paiement.html): Comment choisir un terminal de paiement en 2027 : les critères à comparer, les pièges à éviter et notre sélection. Guide d'achat indépendant Selectum.
+
+## Comptes pro
+
+### Comparatifs et duels
+
+- [Meilleur Compte Pro 2027 : Comparatif (Qonto, Shine, Finom)](https://selectum.fr/comparatifs/comptes-pro.html): Comparatif des meilleurs comptes pro en ligne 2027 : 11 comptes pro comparés (Qonto, Shine, Finom, Revolut Business, Vivid, Hello bank! Pro…)…
+- [Alternative à Qonto : les meilleures options 2027](https://selectum.fr/comparatifs/alternative-qonto.html): Quelles alternatives à Qonto en 2027 ? Notre sélection comparée selon les frais, les fonctionnalités et le support, avec avis détaillés.
+- [Alternative à Revolut Business : les meilleures options 2027](https://selectum.fr/comparatifs/alternative-revolut-business.html): Quelles alternatives à Revolut Business en 2027 ? Notre sélection comparée selon les frais, les fonctionnalités et le support, avec avis détaillés.
+- [Alternative à Shine : les meilleures options 2027](https://selectum.fr/comparatifs/alternative-shine.html): Quelles alternatives à Shine en 2027 ? Notre sélection comparée selon les frais, les fonctionnalités et le support, avec avis détaillés.
+- [Banque pro en ligne : le comparatif 2027](https://selectum.fr/comparatifs/banque-pro-en-ligne.html): Les « banques pro en ligne » (établissements de paiement et néobanques B2B) ont remplacé l'agence par une application efficace et des tarifs nets.…
+- [Compte pro auto-entrepreneur : lequel choisir en 2027 ?](https://selectum.fr/comparatifs/compte-pro-auto-entrepreneur.html): Auto-entrepreneur, vous devez séparer vos flux professionnels au-delà de 10 000 € de CA annuel (2 ans de suite). Voici les comptes les plus adaptés…
+- [Compte pro le moins cher 2027 : coût réel de 5 à 200 opérations](https://selectum.fr/comparatifs/compte-pro-moins-cher.html): Compte pro le moins cher : coût mensuel de 11 comptes selon le nombre d'opérations (Vivid Business, Shine, Qonto, L by LCL Pro, Revolut Business…)…
+- [Compte pro pour SAS : le comparatif 2027](https://selectum.fr/comparatifs/compte-pro-sas.html): Pour une SAS, il faut un compte professionnel capable de gérer plusieurs associés, le dépôt de capital et les accès multi-utilisateurs. Voici notre…
+- [Compte pro pour SASU : le comparatif 2027](https://selectum.fr/comparatifs/compte-pro-sasu.html): En SASU, le compte professionnel est indispensable dès la création : il sert au dépôt du capital social et à l'obtention du certificat de dépôt exigé…
+- [Meilleur compte pro 2027 : le classement](https://selectum.fr/comparatifs/meilleur-compte-pro.html): Quel est le meilleur compte professionnel en 2027 ? Nous avons classé les acteurs selon les tarifs, l'application, les outils de gestion et le…
+- [Blank ou Finom ? Comparatif 2027](https://selectum.fr/comparatifs/blank-vs-finom.html): Blank vs Finom : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Blank et Finom.
+- [Indy vs Tiime 2027 : quel logiciel de gestion choisir ?](https://selectum.fr/comparatifs/indy-vs-tiime.html): Indy ou Tiime ? Comparatif 2027 : facturation, comptabilité, compte pro et lien avec l'expert-comptable.
+- [Qonto ou Blank ? Comparatif 2027](https://selectum.fr/comparatifs/qonto-vs-blank.html): Qonto vs Blank : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Qonto et Blank.
+- [Qonto ou Finom ? Comparatif 2027](https://selectum.fr/comparatifs/qonto-vs-finom.html): Qonto vs Finom : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Qonto et Finom.
+- [Qonto vs Shine 2027 : quel compte pro choisir ?](https://selectum.fr/comparatifs/qonto-vs-shine.html): Qonto ou Shine ? Comparatif 2027 des deux comptes pro : tarifs, facturation, cible (PME vs indépendants).
+- [Vivid Business ou Qonto 2027 : prix, trésorerie, cashback, lequel choisir](https://selectum.fr/comparatifs/qonto-vs-vivid-business.html): Vivid Business ou Qonto : comparaison critère par critère (prix, virements, trésorerie rémunérée, cashback, sous-comptes, dépôt de capital) et coût…
+- [Shine ou Blank ? Comparatif 2027](https://selectum.fr/comparatifs/shine-vs-blank.html): Shine vs Blank : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Shine et Blank.
+- [Shine ou Finom ? Comparatif 2027](https://selectum.fr/comparatifs/shine-vs-finom.html): Shine vs Finom : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Shine et Finom.
+- [Wise ou N26 ? Comparatif 2027](https://selectum.fr/comparatifs/wise-vs-n26.html): Wise vs N26 : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Wise et N26.
+- [Wise ou Remitly ? Comparatif 2027](https://selectum.fr/comparatifs/wise-vs-remitly.html): Wise vs Remitly : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Wise et Remitly.
+- [Wise vs Revolut 2027 : transfert et multi-devises](https://selectum.fr/comparatifs/wise-vs-revolut.html): Wise ou Revolut ? Comparatif 2027 : transfert international, change multi-devises, frais et fonctionnalités.
+
+### Outils et simulateurs
+
+- [Baromètre Selectum 2027 : combien coûte réellement un compte pro ?](https://selectum.fr/outils/barometre-frais-comptes-pro.html): Baromètre Selectum 2027 des comptes pro : coût réel par volume de virements, compte le moins cher pour une SASU, surcoût hors forfait, coût sur 3…
+- [Checklist gratuite 2027 : ouvrir et gérer son activité d'indépendant](https://selectum.fr/outils/checklist-independant.html): Checklist gratuite et interactive pour lancer son activité d'indépendant : statut, immatriculation INPI, compte pro, assurances, facturation, Urssaf.…
+- [Simulateur coût compte pro 2027 : Qonto, Shine, Finom](https://selectum.fr/outils/cout-banque-pro-12-mois.html): Calculez le coût réel de votre compte pro selon vos opérations, virements et cartes : formule la moins chère chez Qonto, Shine et Finom, grilles…
+
+### Guides d'achat
+
+- [Comment choisir un compte pro en 2027 ? Guide d'achat](https://selectum.fr/guide-achat/comptes-pro.html): Comment choisir un compte pro en 2027 : les critères à comparer, les pièges à éviter et notre sélection. Guide d'achat indépendant Selectum.
+
+## Logiciels de paie
+
+### Comparatifs et duels
+
+- [Meilleur logiciel de paie 2027 : PayFit, Fiche-Paie.net, macompta.fr, malibou](https://selectum.fr/comparatifs/logiciel-paie.html): Comparatif des logiciels de fiche de paie 2027 pour TPE et PME : Fiche-Paie.net, PayFit, macompta.fr, malibou, et les acteurs historiques. Tarifs…
+- [Fiche-Paie.net vs macompta.fr Paie 2027 : quel logiciel de paie choisir ?](https://selectum.fr/comparatifs/fiche-paie-net-vs-macompta-paie.html): Fiche-Paie.net ou macompta.fr Paie : coûts de 1 à 10 salariés, DSN, engagement. Tarifs officiels relevés le 21 décembre 2026.
+- [Fiche-Paie.net vs malibou 2027 : quel logiciel de paie choisir ?](https://selectum.fr/comparatifs/fiche-paie-net-vs-malibou.html): Fiche-Paie.net ou malibou : coûts de 1 à 10 salariés, DSN, engagement. Tarifs officiels relevés le 21 décembre 2026.
+- [Fiche-Paie.net vs PayFit 2027 : quel logiciel de paie choisir ?](https://selectum.fr/comparatifs/fiche-paie-net-vs-payfit.html): Fiche-Paie.net ou PayFit : coûts de 1 à 10 salariés, DSN, engagement. Tarifs officiels relevés le 21 décembre 2026.
+- [macompta.fr Paie vs malibou 2027 : quel logiciel de paie choisir ?](https://selectum.fr/comparatifs/macompta-paie-vs-malibou.html): macompta.fr Paie ou malibou : coûts de 1 à 10 salariés, DSN, engagement. Tarifs officiels relevés le 21 décembre 2026.
+- [PayFit vs macompta.fr Paie 2027 : quel logiciel de paie choisir ?](https://selectum.fr/comparatifs/payfit-vs-macompta-paie.html): PayFit ou macompta.fr Paie : coûts de 1 à 10 salariés, DSN, engagement. Tarifs officiels relevés le 21 décembre 2026.
+- [PayFit vs malibou 2027 : quel logiciel de paie choisir ?](https://selectum.fr/comparatifs/payfit-vs-malibou.html): PayFit ou malibou : coûts de 1 à 10 salariés, DSN, engagement. Tarifs officiels relevés le 21 décembre 2026.
+
+## Logiciels de facturation
+
+### Comparatifs et duels
+
+- [Meilleur Logiciel de Facturation 2027 : Indy, Tiime, Henrri](https://selectum.fr/comparatifs/facturation.html): Comparatif des meilleurs logiciels de facturation et gestion 2027 : Indy, Tiime, Henrri, Pennylane. Devis, compta, compte pro.
+- [Logiciel de facturation pour auto-entrepreneur : comparatif 2027](https://selectum.fr/comparatifs/logiciel-facturation-auto-entrepreneur.html): Factures conformes (mentions obligatoires), devis, suivi des paiements et déclaration Urssaf simplifiée : voici les logiciels de facturation les plus…
+- [Henrri ou Pennylane ? Comparatif 2027](https://selectum.fr/comparatifs/henrri-vs-pennylane.html): Henrri vs Pennylane : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Henrri et Pennylane.
+- [Indy ou Henrri ? Comparatif 2027](https://selectum.fr/comparatifs/indy-vs-henrri.html): Indy vs Henrri : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Indy et Henrri.
+- [Tiime ou Henrri ? Comparatif 2027](https://selectum.fr/comparatifs/tiime-vs-henrri.html): Tiime vs Henrri : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Tiime et Henrri.
+
+### Guides d'achat
+
+- [Comment choisir un logiciel de facturation en 2027 ? Guide d'achat](https://selectum.fr/guide-achat/facturation.html): Comment choisir un logiciel de facturation en 2027 : les critères à comparer, les pièges à éviter et notre sélection. Guide d'achat indépendant…
+
+## Logiciels de comptabilité
+
+### Comparatifs et duels
+
+- [Meilleur Logiciel Comptabilité 2027 : Comparatif PME & Indépendants](https://selectum.fr/comparatifs/logiciels-comptabilite.html): Comparatif des meilleurs logiciels de comptabilité 2027 : Pennylane, QuickBooks, Sage, Dext, Cegid. Tarifs, fonctionnalités et avis.
+- [Dext ou Cegid Loop ? Comparatif 2027](https://selectum.fr/comparatifs/dext-vs-cegid.html): Dext vs Cegid Loop : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Dext et Cegid Loop.
+- [Indy ou Pennylane ? Comparatif 2027](https://selectum.fr/comparatifs/indy-vs-pennylane.html): Indy vs Pennylane : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Indy et Pennylane.
+- [Pennylane ou Cegid Loop ? Comparatif 2027](https://selectum.fr/comparatifs/pennylane-vs-cegid.html): Pennylane vs Cegid Loop : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Pennylane et Cegid Loop.
+- [Pennylane ou Dext ? Comparatif 2027](https://selectum.fr/comparatifs/pennylane-vs-dext.html): Pennylane vs Dext : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Pennylane et Dext.
+- [Pennylane ou QuickBooks ? Comparatif 2027](https://selectum.fr/comparatifs/pennylane-vs-quickbooks.html): Pennylane vs QuickBooks : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Pennylane et QuickBooks.
+- [Pennylane ou Sage 50cloud ? Comparatif 2027](https://selectum.fr/comparatifs/pennylane-vs-sage.html): Pennylane vs Sage 50cloud : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Pennylane et Sage…
+- [QuickBooks ou Cegid Loop ? Comparatif 2027](https://selectum.fr/comparatifs/quickbooks-vs-cegid.html): QuickBooks vs Cegid Loop : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre QuickBooks et Cegid Loop.
+- [QuickBooks ou Dext ? Comparatif 2027](https://selectum.fr/comparatifs/quickbooks-vs-dext.html): QuickBooks vs Dext : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre QuickBooks et Dext.
+- [QuickBooks ou Sage 50cloud ? Comparatif 2027](https://selectum.fr/comparatifs/quickbooks-vs-sage.html): QuickBooks vs Sage 50cloud : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre QuickBooks et Sage…
+- [Sage 50cloud ou Cegid Loop ? Comparatif 2027](https://selectum.fr/comparatifs/sage-vs-cegid.html): Sage 50cloud vs Cegid Loop : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Sage 50cloud et Cegid…
+- [Sage 50cloud ou Dext ? Comparatif 2027](https://selectum.fr/comparatifs/sage-vs-dext.html): Sage 50cloud vs Dext : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Sage 50cloud et Dext.
+- [Tiime ou Pennylane ? Comparatif 2027](https://selectum.fr/comparatifs/tiime-vs-pennylane.html): Tiime vs Pennylane : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Tiime et Pennylane.
+
+### Guides d'achat
+
+- [Comment choisir un logiciel de comptabilité en 2027 ? Guide d'achat](https://selectum.fr/guide-achat/logiciels-comptabilite.html): Comment choisir un logiciel de comptabilité en 2027 : les critères à comparer, les pièges à éviter et notre sélection. Guide d'achat indépendant…
+
+## Domiciliation d'entreprise
+
+### Comparatifs et duels
+
+- [Meilleure Domiciliation d'Entreprise 2027 : Digidom, SeDomicilier, Kandbaz](https://selectum.fr/comparatifs/domiciliation.html): Comparatif des sociétés de domiciliation 2027 : prix par mois, courrier, engagement. Coût réel de 171 à 408 € HT par an selon le besoin, tarifs…
+- [Digidom vs Kandbaz 2027 : comparatif domiciliation](https://selectum.fr/comparatifs/digidom-vs-kandbaz.html): Digidom ou Kandbaz ? Coût réel selon le besoin, courrier, adresses, engagement. Tarifs officiels vérifiés.
+- [Digidom vs Les Tricolores 2027 : comparatif domiciliation](https://selectum.fr/comparatifs/digidom-vs-les-tricolores.html): Digidom ou Les Tricolores ? Coût réel selon le besoin, courrier, adresses, engagement. Tarifs officiels vérifiés.
+- [Digidom vs SeDomicilier 2027 : comparatif domiciliation](https://selectum.fr/comparatifs/digidom-vs-sedomicilier.html): Digidom ou SeDomicilier ? Coût réel selon le besoin, courrier, adresses, engagement. Tarifs officiels vérifiés.
+- [Kandbaz vs LegalPlace 2027 : comparatif domiciliation](https://selectum.fr/comparatifs/kandbaz-vs-legalplace-domiciliation.html): Kandbaz ou LegalPlace ? Coût réel selon le besoin, courrier, adresses, engagement. Tarifs officiels vérifiés.
+- [Les Tricolores vs SeDomicilier 2027 : comparatif domiciliation](https://selectum.fr/comparatifs/les-tricolores-vs-sedomicilier.html): Les Tricolores ou SeDomicilier ? Coût réel selon le besoin, courrier, adresses, engagement. Tarifs officiels vérifiés.
+- [SeDomicilier vs Kandbaz 2027 : comparatif domiciliation](https://selectum.fr/comparatifs/sedomicilier-vs-kandbaz.html): SeDomicilier ou Kandbaz ? Coût réel selon le besoin, courrier, adresses, engagement. Tarifs officiels vérifiés.
+- [SeDomicilier vs LegalPlace 2027 : comparatif domiciliation](https://selectum.fr/comparatifs/sedomicilier-vs-legalplace-domiciliation.html): SeDomicilier ou LegalPlace ? Coût réel selon le besoin, courrier, adresses, engagement. Tarifs officiels vérifiés.
+
+## Logiciels CRM
+
+### Comparatifs et duels
+
+- [Meilleur CRM 2027 : Comparatif Logiciels CRM PME](https://selectum.fr/comparatifs/logiciels-crm.html): Comparatif des meilleurs logiciels CRM 2027 : HubSpot, Salesforce, Pipedrive, Monday CRM, Sellsy. Fonctionnalités, prix et avis pour PME françaises.
+- [HubSpot CRM ou Monday CRM ? Comparatif 2027](https://selectum.fr/comparatifs/hubspot-vs-monday.html): HubSpot CRM vs Monday CRM : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre HubSpot CRM et Monday…
+- [HubSpot CRM ou Pipedrive ? Comparatif 2027](https://selectum.fr/comparatifs/hubspot-vs-pipedrive.html): HubSpot CRM vs Pipedrive : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre HubSpot CRM et Pipedrive.
+- [HubSpot CRM ou Salesforce Starter ? Comparatif 2027](https://selectum.fr/comparatifs/hubspot-vs-salesforce.html): HubSpot CRM vs Salesforce Starter : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre HubSpot CRM et…
+- [HubSpot CRM ou Sellsy ? Comparatif 2027](https://selectum.fr/comparatifs/hubspot-vs-sellsy.html): HubSpot CRM vs Sellsy : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre HubSpot CRM et Sellsy.
+- [Monday CRM ou Salesforce Starter ? Comparatif 2027](https://selectum.fr/comparatifs/monday-vs-salesforce.html): Monday CRM vs Salesforce Starter : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Monday CRM et…
+- [Pipedrive ou Monday CRM ? Comparatif 2027](https://selectum.fr/comparatifs/pipedrive-vs-monday.html): Pipedrive vs Monday CRM : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Pipedrive et Monday CRM.
+- [Pipedrive ou Salesforce Starter ? Comparatif 2027](https://selectum.fr/comparatifs/pipedrive-vs-salesforce.html): Pipedrive vs Salesforce Starter : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Pipedrive et…
+- [Pipedrive ou Sellsy ? Comparatif 2027](https://selectum.fr/comparatifs/pipedrive-vs-sellsy.html): Pipedrive vs Sellsy : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Pipedrive et Sellsy.
+- [Sellsy ou Monday CRM ? Comparatif 2027](https://selectum.fr/comparatifs/sellsy-vs-monday.html): Sellsy vs Monday CRM : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Sellsy et Monday CRM.
+- [Sellsy ou Salesforce Starter ? Comparatif 2027](https://selectum.fr/comparatifs/sellsy-vs-salesforce.html): Sellsy vs Salesforce Starter : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Sellsy et Salesforce…
+
+### Guides d'achat
+
+- [Comment choisir un logiciel CRM en 2027 ? Guide d'achat](https://selectum.fr/guide-achat/logiciels-crm.html): Comment choisir un logiciel CRM en 2027 : les critères à comparer, les pièges à éviter et notre sélection. Guide d'achat indépendant Selectum.
+
+## E-commerce
+
+### Comparatifs et duels
+
+- [Meilleure plateforme e-commerce 2027 : le comparatif pour créer sa boutique](https://selectum.fr/comparatifs/ecommerce.html): Quelle plateforme e-commerce choisir en 2027 ? Comparatif Shopify, WooCommerce, Wix, PrestaShop, Squarespace. Prix, simplicité, SEO et évolutivité.
+- [Créer une boutique en ligne 2027 : top 4 des meilleures solutions](https://selectum.fr/comparatifs/creer-boutique-en-ligne.html): Comment créer une boutique en ligne en 2027 ? Top 4 des plateformes les plus simples et complètes. Shopify, Wix, WooCommerce, Squarespace.
+- [Plateforme e-commerce pour débuter 2027 : top 4](https://selectum.fr/comparatifs/plateforme-ecommerce-debutant.html): Quelle plateforme e-commerce pour débuter en 2027 ? Top 4 des plus simples pour se lancer sans technique. Shopify, Wix, Squarespace, WooCommerce.
+- [Plateforme e-commerce pas cher 2027 : top 4](https://selectum.fr/comparatifs/plateforme-ecommerce-pas-cher.html): Quelle plateforme e-commerce pas cher en 2027 ? Top 4 des solutions au meilleur coût. WooCommerce, Wix, PrestaShop, Shopify.
+- [Meilleur site pour vendre en ligne 2027 : top 4](https://selectum.fr/comparatifs/vendre-en-ligne.html): Quel est le meilleur site pour vendre en ligne en 2027 ? Top 4 des plateformes pour vendre ses produits. Shopify, WooCommerce, Wix, BigCommerce.
+- [PrestaShop ou Squarespace ? Comparatif 2027](https://selectum.fr/comparatifs/prestashop-vs-squarespace.html): PrestaShop vs Squarespace : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre PrestaShop et…
+- [Shopify ou BigCommerce ? Comparatif e-commerce 2027](https://selectum.fr/comparatifs/shopify-vs-bigcommerce.html): Shopify vs BigCommerce : prix, simplicité, SEO, évolutivité. Comparatif 2027 pour choisir la meilleure plateforme pour créer votre boutique en ligne.
+- [Shopify ou PrestaShop ? Comparatif e-commerce 2027](https://selectum.fr/comparatifs/shopify-vs-prestashop.html): Shopify vs PrestaShop : prix, simplicité, SEO, évolutivité. Comparatif 2027 pour choisir la meilleure plateforme pour créer votre boutique en ligne.
+- [Shopify ou Squarespace ? Comparatif e-commerce 2027](https://selectum.fr/comparatifs/shopify-vs-squarespace.html): Shopify vs Squarespace : prix, simplicité, SEO, évolutivité. Comparatif 2027 pour choisir la meilleure plateforme pour créer votre boutique en ligne.
+- [Shopify ou Wix ? Comparatif e-commerce 2027](https://selectum.fr/comparatifs/shopify-vs-wix.html): Shopify vs Wix : prix, simplicité, SEO, évolutivité. Comparatif 2027 pour choisir la meilleure plateforme pour créer votre boutique en ligne.
+- [Shopify ou WooCommerce ? Comparatif e-commerce 2027](https://selectum.fr/comparatifs/shopify-vs-woocommerce.html): Shopify vs WooCommerce : prix, simplicité, SEO, évolutivité. Comparatif 2027 pour choisir la meilleure plateforme pour créer votre boutique en ligne.
+- [Squarespace ou WooCommerce ? Comparatif 2027](https://selectum.fr/comparatifs/squarespace-vs-woocommerce.html): Squarespace vs WooCommerce : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Squarespace et…
+- [Wix ou BigCommerce ? Comparatif 2027](https://selectum.fr/comparatifs/wix-vs-bigcommerce.html): Wix vs BigCommerce : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Wix et BigCommerce.
+- [Wix ou PrestaShop ? Comparatif 2027](https://selectum.fr/comparatifs/wix-vs-prestashop.html): Wix vs PrestaShop : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Wix et PrestaShop.
+- [Wix ou Squarespace ? Comparatif 2027](https://selectum.fr/comparatifs/wix-vs-squarespace.html): Wix vs Squarespace : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Wix et Squarespace.
+- [Wix ou WooCommerce ? Comparatif 2027](https://selectum.fr/comparatifs/wix-vs-woocommerce.html): Wix vs WooCommerce : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Wix et WooCommerce.
+- [WooCommerce ou BigCommerce ? Comparatif 2027](https://selectum.fr/comparatifs/woocommerce-vs-bigcommerce.html): WooCommerce vs BigCommerce : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre WooCommerce et…
+- [WooCommerce ou PrestaShop ? Comparatif 2027](https://selectum.fr/comparatifs/woocommerce-vs-prestashop.html): WooCommerce vs PrestaShop : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre WooCommerce et…
+
+## Hébergement web
+
+### Comparatifs et duels
+
+- [Meilleur Hébergement Web 2027 : Comparatif Complet](https://selectum.fr/comparatifs/hebergement-web.html): Comparatif des meilleurs hébergeurs web 2027 : o2switch, OVH, Infomaniak, Hostinger, PlanetHoster. Performances, prix et avis.
+- [Alternative à Hostinger : les meilleures options 2027](https://selectum.fr/comparatifs/alternative-hostinger.html): Quelles alternatives à Hostinger en 2027 ? Notre sélection comparée selon les frais, les fonctionnalités et le support, avec avis détaillés.
+- [Alternative à IONOS : les meilleures options 2027](https://selectum.fr/comparatifs/alternative-ionos.html): Quelles alternatives à IONOS en 2027 ? Notre sélection comparée selon les frais, les fonctionnalités et le support, avec avis détaillés.
+- [Hébergement web pas cher : comparatif 2027](https://selectum.fr/comparatifs/hebergement-pas-cher.html): Héberger un site pour quelques euros par mois sans sacrifier la fiabilité : les meilleures offres économiques, prix de renouvellement inclus.
+- [Meilleur hébergement WordPress : comparatif 2027](https://selectum.fr/comparatifs/hebergement-wordpress.html): WordPress propulse plus de 40 % du web : voici les hébergeurs les plus rapides et les plus simples pour un site WordPress en 2027.
+- [Meilleur hébergement web 2027 : le classement](https://selectum.fr/comparatifs/meilleur-hebergement-web.html): Performances, prix au renouvellement, support en français : notre classement des meilleurs hébergeurs web en 2027.
+- [Hostinger ou IONOS ? Comparatif 2027](https://selectum.fr/comparatifs/hostinger-vs-ionos.html): Hostinger vs IONOS : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Hostinger et IONOS.
+- [Hostinger ou OVHcloud ? Comparatif 2027](https://selectum.fr/comparatifs/hostinger-vs-ovhcloud.html): Hostinger vs OVHcloud : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Hostinger et OVHcloud.
+- [Infomaniak ou Hostinger ? Comparatif 2027](https://selectum.fr/comparatifs/infomaniak-vs-hostinger.html): Infomaniak vs Hostinger : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Infomaniak et Hostinger.
+- [Infomaniak ou IONOS ? Comparatif 2027](https://selectum.fr/comparatifs/infomaniak-vs-ionos.html): Infomaniak vs IONOS : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Infomaniak et IONOS.
+- [Infomaniak ou OVHcloud ? Comparatif 2027](https://selectum.fr/comparatifs/infomaniak-vs-ovhcloud.html): Infomaniak vs OVHcloud : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Infomaniak et OVHcloud.
+- [o2switch ou Hostinger ? Comparatif 2027](https://selectum.fr/comparatifs/o2switch-vs-hostinger.html): o2switch vs Hostinger : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre o2switch et Hostinger.
+- [o2switch ou Infomaniak ? Comparatif 2027](https://selectum.fr/comparatifs/o2switch-vs-infomaniak.html): o2switch vs Infomaniak : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre o2switch et Infomaniak.
+- [o2switch ou IONOS ? Comparatif 2027](https://selectum.fr/comparatifs/o2switch-vs-ionos.html): o2switch vs IONOS : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre o2switch et IONOS.
+- [o2switch ou OVHcloud ? Comparatif 2027](https://selectum.fr/comparatifs/o2switch-vs-ovhcloud.html): o2switch vs OVHcloud : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre o2switch et OVHcloud.
+- [OVHcloud ou IONOS ? Comparatif 2027](https://selectum.fr/comparatifs/ovhcloud-vs-ionos.html): OVHcloud vs IONOS : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre OVHcloud et IONOS.
+
+### Outils et simulateurs
+
 - [Calculateur : coût d'un hébergement web sur 3 ans (2027)](https://selectum.fr/outils/calculateur-hebergement-3-ans.html): Comparez le vrai coût d'un hébergement web sur 3 ans, renouvellement inclus : o2switch, Hostinger, IONOS, Infomaniak, OVHcloud.
 
-## Guides
+### Études
 
-- [Compte pro : 18 questions, 18 réponses chiffrées (2027)](https://selectum.fr/guides/questions-compte-pro.html): Quelle banque pour une SASU ? Quel compte pro gratuit ? Qonto ou Shine ? Les réponses directes et chiffrées, calculées sur les grilles officielles.
-- [Compte pro avec terminal de paiement : le coût réel de l'offre Qonto (2027)](https://selectum.fr/guides/compte-pro-avec-terminal-de-paiement.html): Compte pro + TPE : avec Qonto, 9 € HT par mois et 0,7 % par paiement carte. Coût tout compris de 500 à 20 000 € encaissés, comparé à SumUp, myPOS et Zettle.
-- [Qonto Basic, Smart ou Premium : quelle formule choisir en 2027 ?](https://selectum.fr/guides/qonto-quelle-formule.html): Quelle formule Qonto choisir ? Seuils calculés : Basic jusqu'à 80 opérations par mois, Smart jusqu'à 200, Premium au-delà. Tableau des prix et coût réel par volume.
-- [Frais Qonto 2027 : le détail complet, vérifié](https://selectum.fr/guides/frais-qonto.html): Frais Qonto 2027 : abonnement, cartes, virements… Le détail vérifié à la source et nos conseils pour payer moins.
+- [Classement 2026 des hébergeurs web les moins chers](https://selectum.fr/etudes/classement-hebergeurs-moins-chers.html): Classement 2026 des hébergeurs web les moins chers : prix d'appel mensuels indicatifs de Hostinger, IONOS, OVHcloud, o2switch, PlanetHoster…
 
-## Autres comparatifs
+### Guides d'achat
+
+- [Comment choisir un hébergeur web en 2027 ? Guide d'achat](https://selectum.fr/guide-achat/hebergement-web.html): Comment choisir un hébergeur web en 2027 : les critères à comparer, les pièges à éviter et notre sélection. Guide d'achat indépendant Selectum.
+
+## Formation en ligne
+
+### Comparatifs et duels
+
+- [Meilleure Formation en Ligne 2027 : OpenClassrooms, Udemy](https://selectum.fr/comparatifs/formation.html): Comparatif des meilleures plateformes de formation en ligne 2027 : OpenClassrooms, Udemy. Diplômes, CPF, prix, accompagnement.
+- [OpenClassrooms ou Udemy ? Comparatif 2027](https://selectum.fr/comparatifs/openclassrooms-vs-udemy.html): OpenClassrooms vs Udemy : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre OpenClassrooms et Udemy.
+
+### Guides d'achat
+
+- [Comment choisir une plateforme de formation en 2027 ? Guide d'achat](https://selectum.fr/guide-achat/formation.html): Comment choisir une plateforme de formation en 2027 : les critères à comparer, les pièges à éviter et notre sélection. Guide d'achat indépendant…
+
+## Banque en ligne
+
+### Comparatifs et duels
 
 - [Meilleure Banque en Ligne 2027 : Comparatif Complet](https://selectum.fr/comparatifs/banque-en-ligne.html): Comparatif des meilleures banques en ligne en 2027 : Boursorama, Hello Bank, Fortuneo et Monabanq. Frais, services, offres de bienvenue analysés.
-- [Meilleure Plateforme Crypto 2027 : Comparatif Complet](https://selectum.fr/comparatifs/crypto.html): Comparatif des meilleures plateformes crypto 2027 : Bitpanda, Kraken, Binance, Coinbase, Coinhouse. Frais, sécurité, actifs et bonus comparés.
+- [Meilleure banque en ligne gratuite 2027 : top 4](https://selectum.fr/comparatifs/banque-en-ligne-gratuite.html): Quelle banque en ligne gratuite en 2027 ? Top 4 des comptes sans frais avec carte gratuite. BoursoBank, Fortuneo, Hello bank!, Monabanq.
+- [Banque en ligne sans frais : le comparatif 2027](https://selectum.fr/comparatifs/banque-en-ligne-sans-frais.html): Zéro frais de tenue de compte, carte gratuite, paiements à l'étranger sans surcoût : voici les banques en ligne réellement gratuites au quotidien.
+- [Meilleure banque pour voyager : comparatif 2027](https://selectum.fr/comparatifs/banque-en-ligne-voyage.html): Paiements hors zone euro, retraits à l'étranger, taux de change réel : les néobanques ont changé la donne pour les voyageurs. Notre sélection.
+- [Banque en ligne sans condition de revenus 2027 : top 4](https://selectum.fr/comparatifs/banque-sans-condition-de-revenus.html): Quelle banque en ligne sans condition de revenus en 2027 ? Top 4 des comptes accessibles à tous. BoursoBank, Monabanq, Hello bank!.
+- [Meilleure banque en ligne 2027 : le classement](https://selectum.fr/comparatifs/meilleure-banque-en-ligne.html): Cartes gratuites, applications soignées, frais réduits à l'étranger : notre classement des meilleures banques en ligne et néobanques en 2027.
+- [Boursorama Banque ou Fortuneo ? Comparatif 2027](https://selectum.fr/comparatifs/boursobank-vs-fortuneo.html): Boursorama Banque vs Fortuneo : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Boursorama Banque…
+- [Boursorama Banque ou Hello Bank! ? Comparatif 2027](https://selectum.fr/comparatifs/boursobank-vs-hellobank.html): Boursorama Banque vs Hello Bank! : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Boursorama…
+- [Boursorama Banque ou Monabanq ? Comparatif 2027](https://selectum.fr/comparatifs/boursobank-vs-monabanq.html): Boursorama Banque vs Monabanq : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Boursorama Banque…
+- [Fortuneo ou Hello Bank! ? Comparatif 2027](https://selectum.fr/comparatifs/fortuneo-vs-hellobank.html): Fortuneo vs Hello Bank! : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Fortuneo et Hello Bank!.
+- [Fortuneo ou Monabanq ? Comparatif 2027](https://selectum.fr/comparatifs/fortuneo-vs-monabanq.html): Fortuneo vs Monabanq : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Fortuneo et Monabanq.
+- [Hello Bank! ou Monabanq ? Comparatif 2027](https://selectum.fr/comparatifs/hellobank-vs-monabanq.html): Hello Bank! vs Monabanq : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Hello Bank! et Monabanq.
+- [Revolut vs N26 2027 : quelle néobanque choisir ?](https://selectum.fr/comparatifs/revolut-vs-n26.html): Revolut ou N26 ? Comparatif 2027 des deux néobanques : change, fonctionnalités, tarifs, voyage.
+
+### Guides d'achat
+
+- [Comment choisir une banque en ligne en 2027 ? Guide d'achat](https://selectum.fr/guide-achat/banque-en-ligne.html): Comment choisir une banque en ligne en 2027 : les critères à comparer, les pièges à éviter et notre sélection. Guide d'achat indépendant Selectum.
+
+## Cartes pour ados et familles
+
+### Comparatifs et duels
+
+- [Meilleure Carte Ado 2027 : Comparatif Pixpay, Kard…](https://selectum.fr/comparatifs/cartes-famille.html): Comparatif des meilleures cartes de paiement pour ados et familles 2027 : Pixpay, Kard. Contrôle parental, plafonds, tarifs.
+- [Pixpay vs Kard 2027 : quelle carte ado choisir ?](https://selectum.fr/comparatifs/pixpay-vs-kard.html): Pixpay ou Kard ? Comparatif 2027 des cartes pour ados : contrôle parental, application, tarifs.
+
+### Guides d'achat
+
+- [Comment choisir une carte pour ado/famille en 2027 ? Guide d'achat](https://selectum.fr/guide-achat/cartes-famille.html): Comment choisir une carte pour ado/famille en 2027 : les critères à comparer, les pièges à éviter et notre sélection. Guide d'achat indépendant…
+
+## Transfert d'argent
+
+### Comparatifs et duels
+
+- [Meilleur Transfert d'Argent 2027 : Wise, Remitly…](https://selectum.fr/comparatifs/transfert-argent.html): Comparatif des meilleurs services de transfert d'argent international 2027 : Wise, Remitly. Taux de change, frais, délais.
+
+### Guides d'achat
+
+- [Comment choisir un service de transfert d'argent en 2027 ? Guide d'achat](https://selectum.fr/guide-achat/transfert-argent.html): Comment choisir un service de transfert d'argent en 2027 : les critères à comparer, les pièges à éviter et notre sélection. Guide d'achat indépendant…
+
+## Change et comptes multidevises
+
+### Comparatifs et duels
+
+- [Meilleur Compte Multi-Devises 2027 : Revolut, Wise, N26](https://selectum.fr/comparatifs/change-multidevises.html): Comparatif des meilleurs comptes multi-devises 2027 : Revolut, Wise, N26. Change, paiements à l'étranger, frais.
+
+### Guides d'achat
+
+- [Comment choisir un compte multi-devises en 2027 ? Guide d'achat](https://selectum.fr/guide-achat/change-multidevises.html): Comment choisir un compte multi-devises en 2027 : les critères à comparer, les pièges à éviter et notre sélection. Guide d'achat indépendant Selectum.
+
+## Bourse et courtiers
+
+### Comparatifs et duels
+
 - [Meilleur Courtier Bourse 2027 : Trade Republic, XTB, DEGIRO](https://selectum.fr/comparatifs/trading-bourse.html): Comparatif des meilleurs courtiers en bourse 2027 : Trade Republic, XTB, eToro, DEGIRO. Frais, ETF, plans d'épargne.
-- [Meilleur VPN 2027 : Comparatif & Avis](https://selectum.fr/comparatifs/vpn.html): Comparatif des meilleurs VPN 2027 : NordVPN, ExpressVPN, Surfshark, CyberGhost, ProtonVPN. Sécurité, vitesse et prix analysés.
-- [Meilleur Hébergement Web 2027 : Comparatif Complet](https://selectum.fr/comparatifs/hebergement-web.html): Comparatif des meilleurs hébergeurs web 2027 : o2switch, OVH, Infomaniak, Hostinger, PlanetHoster. Performances, prix et avis.
-- [Meilleur CRM 2027 : Comparatif Logiciels CRM PME](https://selectum.fr/comparatifs/logiciels-crm.html): Comparatif des meilleurs logiciels CRM 2027 : HubSpot, Salesforce, Pipedrive, Monday CRM, Sellsy. Fonctionnalités, prix et avis pour PME françaises.
+- [Alternative à eToro : les meilleures options 2027](https://selectum.fr/comparatifs/alternative-etoro.html): Quelles alternatives à eToro en 2027 ? Notre sélection comparée selon les frais, les fonctionnalités et le support, avec avis détaillés.
+- [Meilleur courtier en bourse pour débutant : comparatif 2027](https://selectum.fr/comparatifs/courtier-bourse-debutant.html): Pour débuter en bourse : une interface claire, des montants minimums faibles, des frais lisibles et de la pédagogie. Notre sélection pour bien…
+- [Meilleur courtier pour ETF : comparatif 2027](https://selectum.fr/comparatifs/courtier-etf.html): Investir en ETF à moindre coût : courtiers avec ETF sans commission, plans d'investissement programmés et large choix de trackers.
+- [Meilleur courtier en bourse 2027 : le classement](https://selectum.fr/comparatifs/meilleur-courtier-bourse.html): Frais d'ordre, choix de marchés, PEA ou CTO, qualité de la plateforme : notre classement des meilleurs courtiers pour investir en bourse en 2027.
+- [DEGIRO ou eToro ? Comparatif 2027](https://selectum.fr/comparatifs/degiro-vs-etoro.html): DEGIRO vs eToro : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre DEGIRO et eToro.
+- [Trade Republic ou DEGIRO ? Comparatif 2027](https://selectum.fr/comparatifs/trade-republic-vs-degiro.html): Trade Republic vs DEGIRO : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Trade Republic et DEGIRO.
+- [Trade Republic ou eToro ? Comparatif 2027](https://selectum.fr/comparatifs/trade-republic-vs-etoro.html): Trade Republic vs eToro : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Trade Republic et eToro.
+- [Trade Republic vs XTB 2027 : quel courtier choisir ?](https://selectum.fr/comparatifs/trade-republic-vs-xtb.html): Trade Republic ou XTB ? Comparatif 2027 des deux courtiers : frais, ETF, plans d'épargne, expérience. Risque de perte en capital.
+- [XTB ou DEGIRO ? Comparatif 2027](https://selectum.fr/comparatifs/xtb-vs-degiro.html): XTB vs DEGIRO : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre XTB et DEGIRO.
+- [XTB ou eToro ? Comparatif 2027](https://selectum.fr/comparatifs/xtb-vs-etoro.html): XTB vs eToro : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre XTB et eToro.
+
+### Guides d'achat
+
+- [Comment choisir un courtier en bourse en 2027 ? Guide d'achat](https://selectum.fr/guide-achat/trading-bourse.html): Comment choisir un courtier en bourse en 2027 : les critères à comparer, les pièges à éviter et notre sélection. Guide d'achat indépendant Selectum.
+
+## Cryptomonnaies
+
+### Comparatifs et duels
+
+- [Meilleure Plateforme Crypto 2027 : Comparatif Complet](https://selectum.fr/comparatifs/crypto.html): Comparatif des meilleures plateformes crypto 2027 : Bitpanda, Kraken, Binance, Coinbase, Coinhouse. Frais, sécurité, actifs et bonus comparés.
+- [Où acheter du Bitcoin en 2027 ? Top 4 des plateformes](https://selectum.fr/comparatifs/acheter-bitcoin.html): Où acheter du Bitcoin en France en 2027 ? Top 4 des meilleures plateformes sûres et simples. Bitpanda, Kraken, Coinbase, Binance.
+- [Acheter des cryptos par carte bancaire : comparatif 2027](https://selectum.fr/comparatifs/acheter-crypto-carte-bancaire.html): L'achat par carte est immédiat mais plus cher que le virement. Voici les plateformes qui l'acceptent et comment limiter les frais.
+- [Alternative à Bitpanda : les meilleures options 2027](https://selectum.fr/comparatifs/alternative-bitpanda.html): Quelles alternatives à Bitpanda en 2027 ? Notre sélection comparée selon les frais, les fonctionnalités et le support, avec avis détaillés.
+- [Meilleure plateforme crypto pour débuter 2027 : top 4](https://selectum.fr/comparatifs/crypto-debutant.html): Quelle plateforme crypto pour débuter en 2027 ? Top 4 des plus simples et sûres. Bitpanda, Coinhouse, Kraken, Coinbase.
+- [Plateforme crypto frais bas 2027 : top 4 des moins chères](https://selectum.fr/comparatifs/crypto-frais-bas.html): Quelle plateforme crypto avec les frais les plus bas en 2027 ? Top 4. Binance, Kraken, Bitpanda, Coinbase comparés.
+- [Meilleure plateforme crypto 2027 : le classement](https://selectum.fr/comparatifs/meilleure-plateforme-crypto.html): Frais, régulation PSAN, sécurité, simplicité : notre classement des meilleures plateformes pour acheter des cryptomonnaies en 2027.
+- [Plateforme crypto la plus sécurisée : comparatif 2027](https://selectum.fr/comparatifs/plateforme-crypto-securisee.html): Cold storage, preuve de réserves, 2FA, historique sans piratage majeur : la sécurité doit primer dans le choix d'une plateforme crypto.
+- [Binance ou Coinhouse ? Comparatif 2027](https://selectum.fr/comparatifs/binance-vs-coinhouse.html): Binance vs Coinhouse : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Binance et Coinhouse.
+- [Bitpanda ou Binance ? Comparatif 2027](https://selectum.fr/comparatifs/bitpanda-vs-binance.html): Bitpanda vs Binance : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Bitpanda et Binance.
+- [Bitpanda ou Coinhouse ? Comparatif 2027](https://selectum.fr/comparatifs/bitpanda-vs-coinhouse.html): Bitpanda vs Coinhouse : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Bitpanda et Coinhouse.
+- [Bitpanda ou Kraken ? Comparatif 2027](https://selectum.fr/comparatifs/bitpanda-vs-kraken.html): Bitpanda vs Kraken : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Bitpanda et Kraken.
+- [Coinbase ou Binance ? Comparatif crypto 2027](https://selectum.fr/comparatifs/coinbase-vs-binance.html): Coinbase vs Binance : frais, simplicité, sécurité et régulation. Comparatif 2027 pour choisir la meilleure application crypto. Investir comporte un…
+- [Coinbase ou Bitpanda ? Comparatif crypto 2027](https://selectum.fr/comparatifs/coinbase-vs-bitpanda.html): Coinbase vs Bitpanda : frais, simplicité, sécurité et régulation. Comparatif 2027 pour choisir la meilleure application crypto. Investir comporte un…
+- [Coinbase ou Coinhouse ? Comparatif crypto 2027](https://selectum.fr/comparatifs/coinbase-vs-coinhouse.html): Coinbase vs Coinhouse : frais, simplicité, sécurité et régulation. Comparatif 2027 pour choisir la meilleure application crypto. Investir comporte un…
+- [Coinbase ou Crypto.com ? Comparatif crypto 2027](https://selectum.fr/comparatifs/coinbase-vs-crypto-com.html): Coinbase vs Crypto.com : frais, simplicité, sécurité et régulation. Comparatif 2027 pour choisir la meilleure application crypto. Investir comporte…
+- [Coinbase ou Kraken ? Comparatif crypto 2027](https://selectum.fr/comparatifs/coinbase-vs-kraken.html): Coinbase vs Kraken : frais, simplicité, sécurité et régulation. Comparatif 2027 pour choisir la meilleure application crypto. Investir comporte un…
+- [Kraken ou Binance ? Comparatif 2027](https://selectum.fr/comparatifs/kraken-vs-binance.html): Kraken vs Binance : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Kraken et Binance.
+- [Kraken ou Coinhouse ? Comparatif 2027](https://selectum.fr/comparatifs/kraken-vs-coinhouse.html): Kraken vs Coinhouse : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Kraken et Coinhouse.
+
+### Outils et simulateurs
+
+- [Simulateur de frais crypto selon votre volume 2027](https://selectum.fr/outils/simulateur-frais-crypto.html): Simulez les frais d'achat de cryptomonnaies selon votre volume mensuel : Kraken, Coinbase, Binance, Bitpanda. Taux indicatifs modifiables.
+
+### Études
+
+- [Baromètre 2026 des frais des applications crypto](https://selectum.fr/etudes/barometre-frais-crypto.html): Baromètre 2026 des frais de trading des applications crypto (Binance, Kraken, Coinbase, Bitpanda…) : frais maker/taker indicatifs, dépôt et retrait…
+
+### Guides d'achat
+
+- [Comment choisir une plateforme crypto en 2027 ? Guide d'achat](https://selectum.fr/guide-achat/crypto.html): Comment choisir une plateforme crypto en 2027 : les critères à comparer, les pièges à éviter et notre sélection. Guide d'achat indépendant Selectum.
+
+## Épargne pilotée
+
+### Comparatifs et duels
+
+- [Meilleure Épargne Pilotée 2027 : Yomoni, Nalo, Ramify, Goodvest](https://selectum.fr/comparatifs/epargne-pilotee.html): Comparatif de la meilleure gestion pilotée 2027 : Yomoni, Nalo, Ramify, Goodvest. Frais, performance, assurance-vie et PER. Risque de perte en…
+- [Yomoni vs Nalo 2027 : quelle gestion pilotée choisir ?](https://selectum.fr/comparatifs/yomoni-vs-nalo.html): Yomoni ou Nalo ? Comparatif 2027 de la gestion pilotée : frais, personnalisation, enveloppes. Risque de perte en capital.
+
+### Guides d'achat
+
+- [Comment choisir une épargne pilotée en 2027 ? Guide d'achat](https://selectum.fr/guide-achat/epargne-pilotee.html): Comment choisir une épargne pilotée en 2027 : les critères à comparer, les pièges à éviter et notre sélection. Guide d'achat indépendant Selectum.
+
+## Assurance vie
+
+### Comparatifs et duels
+
+- [Meilleure Assurance-Vie en Ligne 2027 : Linxea, Placement-direct, Yomoni](https://selectum.fr/comparatifs/assurance-vie.html): Comparatif des meilleures assurances-vie en ligne 2027 : Linxea, Placement-direct, Yomoni, Nalo. Frais, supports, gestion libre ou pilotée. Risque de…
+- [Assurance-vie pour investir en ETF : comparatif 2027](https://selectum.fr/comparatifs/assurance-vie-etf.html): Loger des ETF dans une assurance-vie combine frais bas et fiscalité douce après 8 ans. Voici les contrats avec les meilleures gammes de trackers.
+- [Assurance-vie pour investir en SCPI : comparatif 2027](https://selectum.fr/comparatifs/assurance-vie-scpi.html): Accéder à l'immobilier via des SCPI logées en assurance-vie : frais d'entrée réduits et fiscalité avantageuse. Les meilleurs contrats pour le faire.
+- [Meilleure assurance-vie 2027 : le classement](https://selectum.fr/comparatifs/meilleure-assurance-vie.html): 0 % de frais d'entrée, fonds euros performants, ETF et SCPI accessibles : notre classement des meilleures assurances-vie en ligne en 2027.
+- [Caravel ou Ramify ? Comparatif 2027](https://selectum.fr/comparatifs/caravel-vs-ramify.html): Caravel vs Ramify : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Caravel et Ramify.
+- [Linxea ou Nalo ? Comparatif 2027](https://selectum.fr/comparatifs/linxea-vs-nalo.html): Linxea vs Nalo : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Linxea et Nalo.
+- [Linxea ou Placement-direct ? Comparatif 2027](https://selectum.fr/comparatifs/linxea-vs-placement-direct.html): Linxea vs Placement-direct : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Linxea et…
+- [Linxea ou Yomoni ? Comparatif 2027](https://selectum.fr/comparatifs/linxea-vs-yomoni.html): Linxea vs Yomoni : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Linxea et Yomoni.
+- [Nalo ou Goodvest ? Comparatif 2027](https://selectum.fr/comparatifs/nalo-vs-goodvest.html): Nalo vs Goodvest : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Nalo et Goodvest.
+- [Nalo ou Ramify ? Comparatif 2027](https://selectum.fr/comparatifs/nalo-vs-ramify.html): Nalo vs Ramify : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Nalo et Ramify.
+- [Placement-direct ou Nalo ? Comparatif 2027](https://selectum.fr/comparatifs/placement-direct-vs-nalo.html): Placement-direct vs Nalo : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Placement-direct et Nalo.
+- [Placement-direct ou Yomoni ? Comparatif 2027](https://selectum.fr/comparatifs/placement-direct-vs-yomoni.html): Placement-direct vs Yomoni : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Placement-direct et…
+- [Ramify ou Goodvest ? Comparatif 2027](https://selectum.fr/comparatifs/ramify-vs-goodvest.html): Ramify vs Goodvest : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Ramify et Goodvest.
+- [Yomoni ou Caravel ? Comparatif 2027](https://selectum.fr/comparatifs/yomoni-vs-caravel.html): Yomoni vs Caravel : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Yomoni et Caravel.
+- [Yomoni ou Goodvest ? Comparatif 2027](https://selectum.fr/comparatifs/yomoni-vs-goodvest.html): Yomoni vs Goodvest : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Yomoni et Goodvest.
+- [Yomoni ou Ramify ? Comparatif 2027](https://selectum.fr/comparatifs/yomoni-vs-ramify.html): Yomoni vs Ramify : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Yomoni et Ramify.
+
+### Guides d'achat
+
+- [Comment choisir une assurance-vie en 2027 ? Guide d'achat](https://selectum.fr/guide-achat/assurance-vie.html): Comment choisir une assurance-vie en 2027 : les critères à comparer, les pièges à éviter et notre sélection. Guide d'achat indépendant Selectum.
+
+## PER et retraite
+
+### Comparatifs et duels
+
+- [Meilleur PER 2027 : Comparatif Plan Épargne Retraite (Yomoni, Ramify, Caravel)](https://selectum.fr/comparatifs/per-retraite.html): Comparatif des meilleurs PER 2027 : Yomoni, Ramify, Caravel. Avantage fiscal, frais, gestion pilotée. Risque de perte en capital.
+
+### Guides d'achat
+
+- [Comment choisir un PER en 2027 ? Guide d'achat](https://selectum.fr/guide-achat/per-retraite.html): Comment choisir un PER en 2027 : les critères à comparer, les pièges à éviter et notre sélection. Guide d'achat indépendant Selectum.
+
+## Crowdlending
+
+### Comparatifs et duels
+
+- [Meilleures plateformes de crowdlending / P2P 2027](https://selectum.fr/comparatifs/crowdlending-p2p.html): Le crowdlending (prêt participatif) permet de viser un rendement supérieur aux livrets en prêtant aux entreprises ou en finançant l'immobilier. Voici…
+
+## Crédit à la consommation
+
+### Comparatifs et duels
+
+- [Meilleur Crédit Conso 2027 : Younited, Cofidis, FLOA](https://selectum.fr/comparatifs/credit-conso.html): Comparatif des meilleurs crédits à la consommation 2027 : Younited, Cofidis, FLOA. Taux, montants, délais. Un crédit vous engage.
+- [Cofidis ou FLOA ? Comparatif 2027](https://selectum.fr/comparatifs/cofidis-vs-floa.html): Cofidis vs FLOA : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Cofidis et FLOA.
+- [Solutis ou Younited ? Comparatif 2027](https://selectum.fr/comparatifs/solutis-vs-younited.html): Solutis vs Younited : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Solutis et Younited.
+- [Younited vs Cofidis 2027 : quel crédit conso choisir ?](https://selectum.fr/comparatifs/younited-vs-cofidis.html): Younited ou Cofidis ? Comparatif 2027 du crédit conso : transparence, taux, souscription. Un crédit vous engage.
+- [Younited ou FLOA ? Comparatif 2027](https://selectum.fr/comparatifs/younited-vs-floa.html): Younited vs FLOA : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Younited et FLOA.
+
+### Guides d'achat
+
+- [Comment choisir un crédit conso en 2027 ? Guide d'achat](https://selectum.fr/guide-achat/credit-conso.html): Comment choisir un crédit conso en 2027 : les critères à comparer, les pièges à éviter et notre sélection. Guide d'achat indépendant Selectum.
+
+## Rachat de crédit
+
+### Comparatifs et duels
+
+- [Meilleur Rachat de Crédit 2027 : regroupement de crédits](https://selectum.fr/comparatifs/rachat-credit.html): Comparatif rachat et regroupement de crédits 2027 : Solutis, Younited. Réduire ses mensualités, courtiers, conditions. Un crédit vous engage.
+
+### Guides d'achat
+
+- [Comment choisir un rachat de crédit en 2027 ? Guide d'achat](https://selectum.fr/guide-achat/rachat-credit.html): Comment choisir un rachat de crédit en 2027 : les critères à comparer, les pièges à éviter et notre sélection. Guide d'achat indépendant Selectum.
+
+## Courtage immobilier
+
+### Comparatifs et duels
+
+- [Meilleur Courtier Immobilier 2027 : Pretto, Meilleurtaux](https://selectum.fr/comparatifs/courtage-immobilier.html): Comparatif des meilleurs courtiers en crédit immobilier 2027 : Pretto, Meilleurtaux. Négocier son taux, frais, accompagnement. Un crédit vous engage.
+- [Pretto vs Meilleurtaux 2027 : quel courtier immobilier ?](https://selectum.fr/comparatifs/pretto-vs-meilleurtaux.html): Pretto ou Meilleurtaux ? Comparatif 2027 des courtiers en crédit immobilier : en ligne vs agences, négociation, services.
+
+### Guides d'achat
+
+- [Comment choisir un courtier immobilier en 2027 ? Guide d'achat](https://selectum.fr/guide-achat/courtage-immobilier.html): Comment choisir un courtier immobilier en 2027 : les critères à comparer, les pièges à éviter et notre sélection. Guide d'achat indépendant Selectum.
+
+## Assurance emprunteur
+
+### Comparatifs et duels
+
+- [Meilleure Assurance Emprunteur 2027 : Assurly, Magnolia](https://selectum.fr/comparatifs/assurance-emprunteur.html): Comparatif des meilleures assurances emprunteur 2027 : Assurly, Magnolia.fr. Économies, loi Lemoine, garanties. Changez à tout moment.
+- [Assurly vs Magnolia 2027 : quelle assurance emprunteur ?](https://selectum.fr/comparatifs/assurly-vs-magnolia.html): Assurly ou Magnolia.fr ? Comparatif 2027 de l'assurance emprunteur : en ligne vs courtier, économies, loi Lemoine.
+
+### Guides d'achat
+
+- [Comment choisir une assurance emprunteur en 2027 ? Guide d'achat](https://selectum.fr/guide-achat/assurance-emprunteur.html): Comment choisir une assurance emprunteur en 2027 : les critères à comparer, les pièges à éviter et notre sélection. Guide d'achat indépendant…
+
+## Mutuelle santé
+
+### Comparatifs et duels
+
 - [Meilleure Mutuelle Santé 2027 : Comparatif Complet](https://selectum.fr/comparatifs/mutuelle-sante.html): Comparatif des meilleures mutuelles santé 2027 : Alan, Malakoff Humanis, Harmonie Mutuelle, Allianz. Remboursements, tarifs et avis.
+- [Mutuelle pas cher 2027 : top 4 des complémentaires santé](https://selectum.fr/comparatifs/mutuelle-pas-cher.html): Quelle mutuelle pas cher en 2027 ? Top 4 des complémentaires santé au meilleur rapport garanties/prix. Alan, Malakoff Humanis, Harmonie.
+- [Mutuelle senior 2027 : top 4 pour les retraités](https://selectum.fr/comparatifs/mutuelle-senior.html): Quelle mutuelle senior en 2027 ? Top 4 des complémentaires adaptées aux plus de 60 ans (optique, dentaire, hospitalisation). Malakoff, Harmonie.
+- [Mutuelle TNS / indépendant 2027 : top 3 (loi Madelin)](https://selectum.fr/comparatifs/mutuelle-tns-independant.html): Quelle mutuelle pour TNS ou indépendant en 2027 ? Top 3 des complémentaires éligibles loi Madelin. Alan, Malakoff Humanis, Harmonie.
+- [Alan ou Allianz Santé ? Comparatif 2027](https://selectum.fr/comparatifs/alan-vs-allianz.html): Alan vs Allianz Santé : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Alan et Allianz Santé.
+- [Alan ou Harmonie Mutuelle ? Comparatif 2027](https://selectum.fr/comparatifs/alan-vs-harmonie-mutuelle.html): Alan vs Harmonie Mutuelle : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Alan et Harmonie…
+- [Alan ou Malakoff Humanis ? Comparatif 2027](https://selectum.fr/comparatifs/alan-vs-malakoffhumanis.html): Alan vs Malakoff Humanis : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Alan et Malakoff Humanis.
+- [Harmonie Mutuelle ou Allianz Santé ? Comparatif 2027](https://selectum.fr/comparatifs/harmonie-mutuelle-vs-allianz.html): Harmonie Mutuelle vs Allianz Santé : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Harmonie…
+- [Malakoff Humanis ou Allianz Santé ? Comparatif 2027](https://selectum.fr/comparatifs/malakoffhumanis-vs-allianz.html): Malakoff Humanis vs Allianz Santé : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Malakoff…
+- [Malakoff Humanis ou Harmonie Mutuelle ? Comparatif 2027](https://selectum.fr/comparatifs/malakoffhumanis-vs-harmonie-mutuelle.html): Malakoff Humanis vs Harmonie Mutuelle : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Malakoff…
+
+### Guides d'achat
+
+- [Comment choisir une mutuelle santé en 2027 ? Guide d'achat](https://selectum.fr/guide-achat/mutuelle-sante.html): Comment choisir une mutuelle santé en 2027 : les critères à comparer, les pièges à éviter et notre sélection. Guide d'achat indépendant Selectum.
+
+## Assurance auto
+
+### Comparatifs et duels
+
 - [Meilleure Assurance Auto 2027 : Comparatif & Avis](https://selectum.fr/comparatifs/assurance-auto.html): Comparatif des meilleures assurances auto 2027 : MAIF, Direct Assurance, AXA, Macif, Groupama. Tarifs, garanties et avis détaillés.
+- [Assurance auto jeune conducteur 2027 : top 4](https://selectum.fr/comparatifs/assurance-auto-jeune-conducteur.html): Quelle assurance auto pour jeune conducteur en 2027 ? Top 4 pour limiter la surprime. Direct Assurance, MAIF, Macif.
+- [Assurance auto pas cher 2027 : top 4 des moins chères](https://selectum.fr/comparatifs/assurance-auto-pas-cher.html): Quelle assurance auto pas cher en 2027 ? Top 4 pour payer moins cher sans sacrifier les garanties. Direct Assurance, Macif, MAIF.
+- [Assurance auto résilié / malus 2027 : top 4](https://selectum.fr/comparatifs/assurance-auto-resilie-malus.html): Assurance auto pour résilié ou malussé en 2027 : top 4 des assureurs qui acceptent les profils à risque. Direct Assurance, MAIF.
+- [AXA ou Macif ? Comparatif 2027](https://selectum.fr/comparatifs/axa-vs-macif.html): AXA vs Macif : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre AXA et Macif.
 
-## À propos
+### Guides d'achat
 
-- [Méthodologie : comment Selectum note et compare les marques](https://selectum.fr/methodologie.html): Notre méthodologie de notation : critères par verticale, pondération, vérification des prix, rôle de l'affiliation, fréquence de mise à jour et signalement d'erreur.
-- [À propos de Selectum : qui sommes-nous ? (HALBC SAS)](https://selectum.fr/a-propos.html): Qui est derrière Selectum ? Notre mission, notre indépendance éditoriale, notre équipe, notre modèle économique et nos contacts presse & partenaires. Édité par HALBC SAS.
+- [Comment choisir une assurance auto en 2027 ? Guide d'achat](https://selectum.fr/guide-achat/assurance-auto.html): Comment choisir une assurance auto en 2027 : les critères à comparer, les pièges à éviter et notre sélection. Guide d'achat indépendant Selectum.
+
+## Assurance habitation
+
+### Comparatifs et duels
+
+- [Meilleure Assurance Habitation 2027 : Comparatif & Avis](https://selectum.fr/comparatifs/assurance-habitation.html): Comparatif des meilleures assurances habitation 2027 : Luko, MAIF, AXA, Allianz, Direct Assurance. Garanties, tarifs et avis.
+- [Direct Assurance ou Allianz ? Comparatif 2027](https://selectum.fr/comparatifs/direct-assurance-vs-allianz.html): Direct Assurance vs Allianz : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Direct Assurance et…
+- [Direct Assurance ou AXA ? Comparatif 2027](https://selectum.fr/comparatifs/direct-assurance-vs-axa.html): Direct Assurance vs AXA : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Direct Assurance et AXA.
+- [Direct Assurance ou Macif ? Comparatif 2027](https://selectum.fr/comparatifs/direct-assurance-vs-macif.html): Direct Assurance vs Macif : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Direct Assurance et…
+- [Luko by Allianz Direct ou Allianz ? Comparatif 2027](https://selectum.fr/comparatifs/luko-vs-allianz.html): Luko vs Allianz : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Luko et Allianz.
+- [Luko by Allianz Direct ou Direct Assurance ? Comparatif 2027](https://selectum.fr/comparatifs/luko-vs-direct-assurance.html): Luko vs Direct Assurance : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Luko et Direct Assurance.
+- [Luko by Allianz Direct ou MAIF ? Comparatif 2027](https://selectum.fr/comparatifs/luko-vs-maif.html): Luko vs MAIF : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Luko et MAIF.
+- [MAIF ou Allianz ? Comparatif 2027](https://selectum.fr/comparatifs/maif-vs-allianz.html): MAIF vs Allianz : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre MAIF et Allianz.
+- [MAIF ou AXA ? Comparatif 2027](https://selectum.fr/comparatifs/maif-vs-axa.html): MAIF vs AXA : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre MAIF et AXA.
+- [MAIF ou Direct Assurance ? Comparatif 2027](https://selectum.fr/comparatifs/maif-vs-direct-assurance.html): MAIF vs Direct Assurance : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre MAIF et Direct Assurance.
+- [MAIF ou Macif ? Comparatif 2027](https://selectum.fr/comparatifs/maif-vs-macif.html): MAIF vs Macif : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre MAIF et Macif.
+
+### Guides d'achat
+
+- [Comment choisir une assurance habitation en 2027 ? Guide d'achat](https://selectum.fr/guide-achat/assurance-habitation.html): Comment choisir une assurance habitation en 2027 : les critères à comparer, les pièges à éviter et notre sélection. Guide d'achat indépendant…
+
+## Assurance animaux
+
+### Comparatifs et duels
+
+- [Meilleure assurance pour animaux (chien & chat) 2027](https://selectum.fr/comparatifs/assurance-animaux.html): Une mutuelle pour animaux rembourse une partie des frais vétérinaires (consultations, chirurgie, médicaments). Voici les principaux acteurs pour…
+
+## VPN
+
+### Comparatifs et duels
+
+- [Meilleur VPN 2027 : Comparatif & Avis](https://selectum.fr/comparatifs/vpn.html): Comparatif des meilleurs VPN 2027 : NordVPN, ExpressVPN, Surfshark, CyberGhost, ProtonVPN. Sécurité, vitesse et prix analysés.
+- [Meilleur VPN 2027 : le classement](https://selectum.fr/comparatifs/meilleur-vpn.html): Vitesse, confidentialité, streaming, prix : notre classement des meilleurs VPN en 2027, testés en conditions réelles.
+- [VPN gratuit 2027 : top 3 (et pourquoi se méfier)](https://selectum.fr/comparatifs/vpn-gratuit.html): Meilleur VPN gratuit en 2027 : Proton VPN offre un vrai forfait gratuit. Top 3 et les pièges des VPN 100% gratuits à éviter.
+- [Meilleur VPN pour Netflix 2027 : débloquer les catalogues](https://selectum.fr/comparatifs/vpn-netflix.html): Quel VPN pour Netflix en 2027 ? Top 4 des VPN qui débloquent les catalogues étrangers en streaming HD. NordVPN, ExpressVPN, CyberGhost.
+- [Meilleur VPN pas cher 2027 : top 4 des VPN les moins chers](https://selectum.fr/comparatifs/vpn-pas-cher.html): Quel VPN pas cher choisir en 2027 ? Top 4 des meilleurs VPN à petit prix sans sacrifier la sécurité. Surfshark, CyberGhost, NordVPN comparés.
+- [Meilleur VPN streaming 2027 : top 4](https://selectum.fr/comparatifs/vpn-streaming.html): Quel VPN pour le streaming en 2027 ? Top 4 pour Netflix, Disney+, Prime Video sans buffering. ExpressVPN, NordVPN, CyberGhost.
+- [ExpressVPN ou CyberGhost ? Comparatif 2027](https://selectum.fr/comparatifs/expressvpn-vs-cyberghost.html): ExpressVPN vs CyberGhost : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre ExpressVPN et CyberGhost.
+- [ExpressVPN ou ProtonVPN ? Comparatif 2027](https://selectum.fr/comparatifs/expressvpn-vs-protonvpn.html): ExpressVPN vs ProtonVPN : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre ExpressVPN et ProtonVPN.
+- [ExpressVPN ou Surfshark ? Comparatif 2027](https://selectum.fr/comparatifs/expressvpn-vs-surfshark.html): ExpressVPN vs Surfshark : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre ExpressVPN et Surfshark.
+- [ProtonVPN ou CyberGhost ? Comparatif 2027](https://selectum.fr/comparatifs/protonvpn-vs-cyberghost.html): ProtonVPN vs CyberGhost : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre ProtonVPN et CyberGhost.
+- [Surfshark ou CyberGhost ? Comparatif 2027](https://selectum.fr/comparatifs/surfshark-vs-cyberghost.html): Surfshark vs CyberGhost : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Surfshark et CyberGhost.
+- [Surfshark ou ProtonVPN ? Comparatif 2027](https://selectum.fr/comparatifs/surfshark-vs-protonvpn.html): Surfshark vs ProtonVPN : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Surfshark et ProtonVPN.
+
+### Guides d'achat
+
+- [Comment choisir un VPN en 2027 ? Guide d'achat](https://selectum.fr/guide-achat/vpn.html): Comment choisir un VPN en 2027 : les critères à comparer, les pièges à éviter et notre sélection. Guide d'achat indépendant Selectum.
+
+## Bloqueurs de publicité
+
+### Comparatifs et duels
+
+- [Meilleur bloqueur de pub 2027 : le comparatif (AdGuard, uBlock…)](https://selectum.fr/comparatifs/bloqueur-de-pub.html): Quel est le meilleur bloqueur de pub en 2027 ? Comparatif AdGuard, uBlock Origin, Brave, Ghostery. Efficacité, prix, navigateur vs système.
+- [Meilleur bloqueur de pub Chrome 2027 : top 4](https://selectum.fr/comparatifs/bloqueur-de-pub-chrome.html): Quel bloqueur de pub pour Chrome en 2027 (après Manifest V3) ? Top 4. AdGuard, uBlock Origin, Ghostery, AdBlock Plus.
+- [Meilleur bloqueur de pub gratuit 2027 : top 4](https://selectum.fr/comparatifs/bloqueur-de-pub-gratuit.html): Quel bloqueur de pub gratuit choisir en 2027 ? Top 4 des solutions gratuites et efficaces. uBlock Origin, Brave, AdBlock Plus, Ghostery.
+- [Meilleur bloqueur de pub iPhone 2027 : top 3](https://selectum.fr/comparatifs/bloqueur-de-pub-iphone.html): Quel bloqueur de pub pour iPhone en 2027 ? Top 3 des solutions iOS efficaces. AdGuard, Ghostery, Brave.
+- [Bloquer les pubs YouTube 2027 : top 4 des solutions](https://selectum.fr/comparatifs/bloqueur-de-pub-youtube.html): Comment bloquer les pubs YouTube en 2027 ? Top 4 des bloqueurs qui fonctionnent encore. AdGuard, uBlock Origin, Brave, Ghostery.
+- [AdGuard ou AdBlock Plus ? Comparatif bloqueur de pub 2027](https://selectum.fr/comparatifs/adguard-vs-adblockplus.html): AdGuard vs AdBlock Plus : efficacité, prix, navigateur ou système. Comparatif 2027 pour choisir le meilleur bloqueur de publicité.
+- [AdGuard ou Brave ? Comparatif bloqueur de pub 2027](https://selectum.fr/comparatifs/adguard-vs-brave.html): AdGuard vs Brave : efficacité, prix, navigateur ou système. Comparatif 2027 pour choisir le meilleur bloqueur de publicité.
+- [AdGuard ou Ghostery ? Comparatif bloqueur de pub 2027](https://selectum.fr/comparatifs/adguard-vs-ghostery.html): AdGuard vs Ghostery : efficacité, prix, navigateur ou système. Comparatif 2027 pour choisir le meilleur bloqueur de publicité.
+- [AdGuard ou uBlock Origin ? Comparatif bloqueur de pub 2027](https://selectum.fr/comparatifs/adguard-vs-ublock.html): AdGuard vs uBlock Origin : efficacité, prix, navigateur ou système. Comparatif 2027 pour choisir le meilleur bloqueur de publicité.
+
+## eSIM de voyage
+
+### Comparatifs et duels
+
+- [Meilleure eSIM voyage 2027 : rester connecté à l'étranger](https://selectum.fr/comparatifs/esim-voyage.html): Une eSIM de voyage permet d'avoir de la data à l'étranger sans changer de carte SIM ni subir les frais d'itinérance. Voici les meilleures…
+
+## Box internet
+
+### Comparatifs et duels
+
+- [Meilleure Box Internet Fibre 2027 : Comparatif Complet](https://selectum.fr/comparatifs/box-internet.html): Comparatif des meilleures box internet fibre 2027 : Freebox Ultra, SFR Fibre, Livebox 6, Bbox Must. Débits, prix et avis détaillés.
+- [Freebox Ultra ou Bbox Must ? Comparatif 2027](https://selectum.fr/comparatifs/free-vs-bouyguestelecom.html): Freebox Ultra vs Bbox Must : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Freebox Ultra et Bbox…
+- [Freebox Ultra ou Livebox 6 ? Comparatif 2027](https://selectum.fr/comparatifs/free-vs-orange.html): Freebox Ultra vs Livebox 6 : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Freebox Ultra et…
+- [Freebox Ultra ou SFR Fibre Box 8 ? Comparatif 2027](https://selectum.fr/comparatifs/free-vs-sfr.html): Freebox Ultra vs SFR Fibre Box 8 : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Freebox Ultra et…
+- [Livebox 6 ou Bbox Must ? Comparatif 2027](https://selectum.fr/comparatifs/orange-vs-bouyguestelecom.html): Livebox 6 vs Bbox Must : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Livebox 6 et Bbox Must.
+- [SFR Fibre Box 8 ou Bbox Must ? Comparatif 2027](https://selectum.fr/comparatifs/sfr-vs-bouyguestelecom.html): SFR Fibre Box 8 vs Bbox Must : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre SFR Fibre Box 8 et…
+- [SFR Fibre Box 8 ou Livebox 6 ? Comparatif 2027](https://selectum.fr/comparatifs/sfr-vs-orange.html): SFR Fibre Box 8 vs Livebox 6 : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre SFR Fibre Box 8 et…
+
+### Guides d'achat
+
+- [Comment choisir une box internet en 2027 ? Guide d'achat](https://selectum.fr/guide-achat/box-internet.html): Comment choisir une box internet en 2027 : les critères à comparer, les pièges à éviter et notre sélection. Guide d'achat indépendant Selectum.
+
+## Forfaits mobiles
+
+### Comparatifs et duels
+
+- [Meilleur forfait mobile pas cher 2027](https://selectum.fr/comparatifs/forfait-mobile.html): Forfaits sans engagement, grosses enveloppes de data à petit prix : les opérateurs et marques low-cost se livrent une vraie bataille. Voici les…
+
+## Fournisseurs d'énergie
+
+### Comparatifs et duels
+
+- [Meilleur fournisseur d'énergie (électricité & gaz) 2027](https://selectum.fr/comparatifs/fournisseur-energie.html): Depuis l'ouverture du marché, de nombreux fournisseurs proposent des offres d'électricité et de gaz souvent moins chères que le tarif réglementé…
+
+## Kits solaires
+
+### Comparatifs et duels
+
+- [Meilleur kit solaire en autoconsommation 2027](https://selectum.fr/comparatifs/kit-solaire-autoconsommation.html): Les kits solaires plug-and-play permettent de produire une partie de son électricité et de réduire sa facture, sans gros chantier. Voici les acteurs…
+
+## Box par abonnement
+
+### Comparatifs et duels
+
+- [Meilleure Box Repas & Abonnement 2027 : HelloFresh](https://selectum.fr/comparatifs/box-abonnement.html): Sélection des meilleures box et abonnements 2027 : HelloFresh (box repas). Offre de bienvenue, flexibilité, sans engagement.
+
+### Guides d'achat
+
+- [Comment choisir une box par abonnement en 2027 ? Guide d'achat](https://selectum.fr/guide-achat/box-abonnement.html): Comment choisir une box par abonnement en 2027 : les critères à comparer, les pièges à éviter et notre sélection. Guide d'achat indépendant Selectum.
+
+## Selectum : pages générales
+
+- [À propos de Selectum : qui sommes-nous ? (HALBC SAS)](https://selectum.fr/a-propos.html): Qui est derrière Selectum ? Notre mission, notre indépendance éditoriale, notre équipe, notre modèle économique et nos contacts presse & partenaires.…
+- [Actualités & promotions : meilleures offres 2026](https://selectum.fr/actualites.html): Toutes les promotions et offres du moment par catégorie : banque, crypto, bourse, VPN, hébergement, assurance, logiciels.
 - [Tous nos comparatifs — 25 catégories](https://selectum.fr/autres-comparatifs.html): Retrouvez l'ensemble des comparatifs Selectum : banque, bourse, épargne, crédit, assurance, outils pro et tech. 25 catégories indépendantes.
+- [Avis de marques 2027](https://selectum.fr/avis.html): Tous nos avis de marques 2027 : banque, bourse, crypto, assurance, comptes pro, terminaux de paiement et logiciels. Tarifs, notes et offres relevés…
+- [Codes promo assurance 2027 : auto, santé, animaux](https://selectum.fr/code-promo-assurance.html): Les assureurs en ligne proposent des offres de bienvenue et des réductions. Retrouvez les promotions vérifiées (assurance animaux, auto, habitation…)…
+- [Codes promo banque en ligne 2027 : primes de bienvenue](https://selectum.fr/code-promo-banque.html): Les banques en ligne et néobanques proposent régulièrement des primes de bienvenue à l'ouverture d'un compte. Retrouvez les offres vérifiées (N26…
+- [Codes promo courtiers en bourse 2027 : offres de bienvenue](https://selectum.fr/code-promo-bourse.html): Les courtiers en bourse offrent souvent un avantage à l'inscription ou des frais réduits. Comparez les offres (XTB, Trade Republic, DEGIRO…) avant…
+- [Codes promo comptes pro 2027 : offres pour entreprises](https://selectum.fr/code-promo-compte-pro.html): Ouvrir un compte professionnel avec une offre de bienvenue : retrouvez les promotions vérifiées des comptes pros (Qonto, Shine, Finom…) pour…
+- [Codes promo crypto 2027 : toutes les offres des applications crypto](https://selectum.fr/code-promo-crypto.html): Vous cherchez un code promo pour une application crypto ? Voici les offres de bienvenue vérifiées des principaux acteurs (Coinbase, Kraken…
+- [Codes promo création de site e-commerce 2027](https://selectum.fr/code-promo-ecommerce.html): Lancer une boutique en ligne avec un essai gratuit ou une offre de lancement : comparez Shopify et ses alternatives pour créer votre site e-commerce.
+- [Codes promo épargne & assurance-vie 2027](https://selectum.fr/code-promo-epargne.html): Assurance-vie, gestion pilotée, SCPI : retrouvez les avantages de souscription (souvent 0 % de frais d'entrée plutôt qu'un code) des acteurs de…
+- [Codes promo hébergement web 2027 : les meilleures offres](https://selectum.fr/code-promo-hebergement.html): L'hébergement web est l'un des secteurs où les prix d'appel sont les plus agressifs. Retrouvez les offres vérifiées (IONOS, Hostinger, OVHcloud…
+- [Codes promo terminaux de paiement 2027 : offres TPE](https://selectum.fr/code-promo-paiement.html): Vous équipez votre commerce d'un terminal de paiement ? Comparez les offres des solutions d'encaissement (SumUp, Zettle, Flatpay…) et leurs…
+- [Codes promo VPN 2027 : réductions et abonnements](https://selectum.fr/code-promo-vpn.html): Les VPN sont parmi les services qui proposent les plus grosses réductions à l'abonnement annuel. Comparez les offres (ExpressVPN, NordVPN…
+- [Code promo 2027 : toutes les offres vérifiées par catégorie](https://selectum.fr/code-promo.html): Tous les codes promo et offres de bienvenue 2027, vérifiés et classés par catégorie : banque, crypto, bourse, assurance, énergie, télécom, pro…
+- [Comparatifs face-à-face : toutes nos comparaisons](https://selectum.fr/comparaisons.html): Toutes nos comparaisons face-à-face : banque, crypto, assurance, VPN, hébergement… Comparez deux acteurs et choisissez le meilleur.
+- [Études & baromètres Selectum : données et classements 2026](https://selectum.fr/etudes.html): Nos études et baromètres indépendants : frais des applications crypto, classement des hébergeurs web les moins chers, et plus. Données vérifiées…
+- [Guides par marque : comment ça marche ?](https://selectum.fr/guides-marques.html): Tous nos guides par marque : comment fonctionne chaque service, comment ouvrir un compte, frais et sécurité.
+- [Guides Selectum : tous nos guides finance, crypto, banque & assurance](https://selectum.fr/guides.html): Tous les guides Selectum : comment investir, choisir une banque, acheter des cryptos, assurer son véhicule, réduire ses impôts… 266 guides pratiques…
+- [Selectum — Comparatifs & Avis de Qualité | Faites le bon choix](https://selectum.fr/index.html): Selectum compare pour vous les meilleures offres : banque, assurance, énergie, logiciels, high-tech. Des guides indépendants et des avis vérifiés…
+- [Meilleures offres banque en ligne 2027 : primes de bienvenue](https://selectum.fr/meilleures-offres-banque.html): Les meilleures primes de bienvenue des banques en ligne et néobanques en 2027 : notre sélection des offres à l'ouverture d'un compte, vérifiée ce…
+- [Meilleures offres bourse 2027 : courtiers et bonus](https://selectum.fr/meilleures-offres-bourse.html): Les meilleures offres des courtiers en bourse en 2027 : bonus de bienvenue, 0 % de commission et frais réduits (XTB, Trade Republic, DEGIRO, eToro)…
+- [Meilleures offres compte pro 2027 : bonus pour entreprises](https://selectum.fr/meilleures-offres-compte-pro.html): Les meilleures offres de bienvenue des comptes professionnels en 2027 pour indépendants, TPE et sociétés : notre sélection vérifiée ce mois-ci.
+- [Meilleures offres crypto 2027 : bonus et codes promo](https://selectum.fr/meilleures-offres-crypto.html): Quelles sont les meilleures offres de bienvenue crypto en 2027 ? Notre sélection des bonus et avantages à l'inscription sur les applications crypto…
+- [Meilleures offres hébergement web 2027 : promos et réductions](https://selectum.fr/meilleures-offres-hebergement.html): Les meilleures offres d'hébergement web en 2027 : notre sélection des promotions et prix d'appel les plus agressifs (IONOS, Hostinger, OVHcloud…
+- [Méthodologie : comment Selectum note et compare les marques](https://selectum.fr/methodologie.html): Notre méthodologie de notation : critères par verticale, pondération, vérification des prix, rôle de l'affiliation, fréquence de mise à jour et…
+- [Outils gratuits : calculateurs et checklists](https://selectum.fr/outils.html): Nos outils gratuits pour pros et indépendants : calculateur de coût de TPE, baromètre des frais des comptes pro, checklist pour lancer son activité.
+- [Code parrainage BoursoBank 2027 : jusqu'à 240 € offerts (HUBE5515)](https://selectum.fr/parrainage-boursobank.html): Profitez du code parrainage BoursoBank HUBE5515 : jusqu'à 240 € offerts à l'ouverture d'un compte. Passez par ce lien pour que la prime soit prise en…
+- [Parrainage 2027 : tous les programmes et primes par catégorie](https://selectum.fr/parrainage.html): Tous les programmes de parrainage 2027 et primes de bienvenue, classés par catégorie : banque, crypto, bourse, assurance, énergie, télécom, pro…
 
 ## Index complet
 
+- [Toutes les pages, avec description (llms-full.txt)](https://selectum.fr/llms-full.txt)
 - [Plan du site (XML)](https://selectum.fr/sitemap.xml)
