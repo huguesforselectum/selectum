@@ -118,43 +118,43 @@ def faq_ld(t, ajout):
 DATE_NOTES = "22 décembre 2026"
 POIDS = (("t", "Tarifs", 30), ("p", "Produit", 30), ("s", "Service client", 20), ("c", "Transparence et conformité", 20))
 AUTRES = [
-    dict(nom="Wise Business", logo="wise.png", go="/go/wise-business", url="https://wise.com/fr/pricing/business", tags=["Multidevise", "Sans abonnement"], prix="0 € par mois · 60 € à l'ouverture",
+    dict(nom="Wise Business", offre="Wise Business ne facture pas d'abonnement : l'ouverture du compte coûte 60 € une seule fois. Aucune offre de bienvenue n'est affichée sur sa page tarifs.", src='https://wise.com/fr/pricing/business', logo="wise.png", go="/go/wise-business", url="https://wise.com/fr/pricing/business", tags=["Multidevise", "Sans abonnement"], prix="0 € par mois · 60 € à l'ouverture",
          desc="Compte multidevise sans abonnement : virements dès 0,2 % selon la devise, conversion dès 0,2 %.",
          t=(8.5, "0 € d'abonnement, 60 € à l'ouverture (5 € par mois sur un an), frais de virement variables selon la devise"),
          p=(7.5, "5 fonctions sur 10 : carte, connexion comptable, encaissement par carte, accès équipe, comptes en devises"),
          s=(8, "chat, e-mail et téléphone ; horaires non indiqués"),
          c=(7.5, "grille publique, établissement de paiement agréé en Belgique (fonds cantonnés, pas de garantie des dépôts), IBAN belge, sans abonnement")),
-    dict(nom="Vivid Business", logo="vivid.png", go="/go/vivid-business", url="https://vivid.money/fr-fr/business/plans/", tags=["Indépendants", "Facturation"], prix="Standard 0 € · Prime 6,90 €",
+    dict(nom="Vivid Business", offre="Vivid Business offre 2 mois d'essai gratuit sur ses formules payantes ; la formule Standard reste à 0 € par mois.", src='https://vivid.money/fr-fr/business/plans/', logo="vivid.png", go="/go/vivid-business", url="https://vivid.money/fr-fr/business/plans/", tags=["Indépendants", "Facturation"], prix="Standard 0 € · Prime 6,90 €",
          desc="Virements SEPA sortants gratuits, cartes virtuelles et physiques gratuites, facturation incluse.",
          t=(10, "formule Standard à 0 €, virements SEPA sortants et cartes gratuits"),
          p=(8.5, "7 sur 10 : cartes physiques et virtuelles, facturation, export comptable, liens de paiement, accès équipe, comptes en devises"),
          s=(8, "chat et e-mail, 24 h/24 et 7 j/7 ; pas de téléphone indiqué"),
          c=(9, "grille publique, établissement de monnaie électronique (fonds cantonnés), IBAN français, 2 mois d'essai")),
-    dict(nom="Revolut Business", logo="revolut.png", go="/go/revolut-business", url=None, tags=["International", "Équipe"], prix="Basique 10 € par mois",
+    dict(nom="Revolut Business", offre="Aucune offre de bienvenue n'est affichée sur la page des formules Revolut Business. L'abonnement est mensuel et se modifie à tout moment.", src='https://www.revolut.com/fr-FR/business/business-account-plans/', logo="revolut.png", go="/go/revolut-business", url=None, tags=["International", "Équipe"], prix="Basique 10 € par mois",
          desc="10 virements domestiques par mois puis 0,20 €, change au taux interbancaire jusqu'à 1&nbsp;000&nbsp;€ par mois.",
          t=(8.5, "Basique 10 € + 10 virements hors forfait à 0,20 € = 12 €"),
          p=(8.5, "7 sur 10 : cartes physiques et virtuelles, facturation, connexion comptable, terminal et liens de paiement, accès équipe, comptes en devises"),
          s=(8, "chat dans l'application et e-mail, en français 24 h/24 et 7 j/7 ; pas de téléphone indiqué"),
          c=(10, "grille publique, banque (Revolut Bank S.A., garantie des dépôts), IBAN français, abonnement mensuel modifiable à tout moment")),
-    dict(nom="Pro by Crédit Agricole", logo=None, go="/go/pro-credit-agricole", url="https://pro.credit-agricole.fr/tarifs", tags=["Agences", "Dépôt de capital"], prix="Liberté 10 € · Essentiel 25 €",
+    dict(nom="Pro by Crédit Agricole", offre="Aucune offre de bienvenue n'est affichée sur la page tarifs de Pro by Crédit Agricole. Les offres sont sans engagement.", src='https://pro.credit-agricole.fr/tarifs', logo="pro-by-ca.png", go="/go/pro-credit-agricole", url="https://pro.credit-agricole.fr/tarifs", tags=["Agences", "Dépôt de capital"], prix="Liberté 10 € · Essentiel 25 €",
          desc="Compte en ligne adossé aux agences : dépôt de capital gratuit, chèques et espèces en agence.",
          t=(8.5, "Liberté 10 € + 10 opérations hors forfait à 0,50 € = 15 €"),
          p=(9, "8 sur 10 : carte, facturation (Kolecto), relevés au format comptable, solutions d'encaissement, dépôt de capital, accès multiples, chèques, espèces"),
          s=(8, "e-mail et tchat, conseiller dédié dès Essentiel, plus de 6 000 agences ; horaires non indiqués"),
          c=(10, "grille publique, banque, IBAN français, sans engagement")),
-    dict(nom="Hello bank! Pro", logo="hellobank.png", go="/go/hello-bank-pro", url="https://www.hellobankpro.fr/", tags=["Indépendants", "Chèques et espèces"], prix="Offre unique 10,90 € HT",
+    dict(nom="Hello bank! Pro", offre='Hello bank! Pro est à 0 € par mois pendant les 3 premiers mois, pour une souscription signée en ligne au plus tard le 31 décembre 2026, sous conditions.', src='https://www.hellobankpro.fr/', logo="hellobank.png", go="/go/hello-bank-pro", url="https://www.hellobankpro.fr/", tags=["Indépendants", "Chèques et espèces"], prix="Offre unique 10,90 € HT",
          desc="Virements et prélèvements illimités en France, chèques et espèces dans les automates BNP Paribas.",
          t=(8.5, "offre unique à 10,90 € HT, virements et prélèvements illimités"),
          p=(7.5, "5 sur 10 : carte, devis et factures, terminal, chèques, espèces"),
          s=(9, "téléphone et chat, conseillers du lundi au samedi de 8 h à 20 h"),
          c=(8.5, "prix public, banque (BNP Paribas), IBAN français ; engagement non indiqué")),
-    dict(nom="Manager.one", logo=None, go="/go/manager-one", url="https://www.manager.one/fr/tarifs/", tags=["Forfait unique", "Cartes illimitées"], prix="29,99 € par mois",
+    dict(nom="Manager.one", offre="Aucune offre de bienvenue n'est affichée sur la page tarifs de Manager.one. Le forfait unique est à 29,99 € par mois.", src='https://www.manager.one/fr/tarifs/', logo="manager-one.png", go="/go/manager-one", url="https://www.manager.one/fr/tarifs/", tags=["Forfait unique", "Cartes illimitées"], prix="29,99 € par mois",
          desc="100 virements SEPA sortants par mois, cartes illimitées, compte de dépôt de capital inclus.",
          t=(6.5, "29,99 € par mois, prix absent du corps de la page tarifs"),
          p=(8.5, "7 sur 10 : cartes physiques et virtuelles, exports comptables, terminal, dépôt de capital, utilisateurs illimités, chèques"),
          s=(6, "canaux et horaires non indiqués sur la page tarifs"),
          c=(7, "grille partielle, banque (Banque Wormser Frères), IBAN français ; engagement non indiqué")),
-    dict(nom="Memo Bank", logo=None, go="/go/memo-bank", url="https://memo.bank/tarifs", tags=["PME et ETI"], prix="Dès 449 € HT par mois",
+    dict(nom="Memo Bank", offre="Memo Bank n'affiche pas d'offre de bienvenue. Le tarif démarre à 449 € HT par mois, et la formule Core est sans engagement.", src='https://memo.bank/tarifs', logo="memo-bank.png", go="/go/memo-bank", url="https://memo.bank/tarifs", tags=["PME et ETI"], prix="Dès 449 € HT par mois",
          desc="Banque pour PME et ETI, tarification selon les volumes.",
          t=(3, "dès 449 € HT par mois : compte conçu pour les PME et ETI, hors du profil de référence"),
          p=(6.5, "3 sur 10 : API, module d'encaissement, trésorerie en devises"),
@@ -176,11 +176,6 @@ def fr(x):
 for _a in AUTRES:
     _a["note"] = note(_a)
 AUTRES.sort(key=lambda a: -a["note"])
-NOTE_RANG = ('<p class="rank-note" data-cp="1" style="font-size:.85rem;color:var(--gray-500);margin-top:12px;">Qonto, Shine et Finom gardent leur note Selectum. '
-             'Les comptes 4 à 10 sont notés <strong>sur documentation</strong> : même pondération, mais à partir des seuls sites officiels, sans ouverture de compte ni test du support. '
-             'Ils sont classés entre eux par note. <a href="/comparatifs/comptes-pro.html#notes">Détail des notes et barème</a>.</p>')
-
-
 def section_notes():
     lig = "".join("<tr><td><strong>%s</strong></td>%s<td><strong>%s/10</strong></td></tr>"
                   % (a["nom"], "".join("<td><strong>%s</strong><br><span style=\"color:var(--gray-600);font-size:.85em;\">%s</span></td>" % (fr(a[k][0]), a[k][1]) for k, _, _ in POIDS), ("%.1f" % a["note"]).replace(".", ",")) for a in AUTRES)
@@ -195,20 +190,40 @@ def section_notes():
 
 
 def cartes_autres(t):
-    """Ajoute les cartes 4 à 10 dans le classement de la page principale, et leurs liens /go/."""
-    cartes = "<!--cp-cartes-->"
-    for i, a in enumerate(AUTRES, 4):
-        nom = a["nom"]
-        img = ('<img width="104" height="60" src="/assets/logos/%s" alt="%s" loading="lazy">' % (a["logo"], nom)) if a["logo"] else ('<span style="font-weight:800;font-size:.95rem;color:var(--gray-900);text-align:center;line-height:1.2;">%s</span>' % nom)
-        cartes += ('<div class="offer-card">\n          <div class="offer-rank">%d</div>\n          <div class="offer-logo brand">%s</div>\n          <div class="offer-info">\n            <div class="offer-name">%s</div>\n            <div class="offer-desc">%s</div>\n'
-                   '            <div class="offer-tags">%s<span class="offer-tag price-tag">💶 %s</span><span class="offer-tag" style="background:#f1f5f9;color:#475569;">Note sur documentation</span></div>\n          </div>\n'
-                   '          <div class="offer-score-mini"><b>%s</b><span>/10</span></div><div class="offer-buy"><a href="%s" class="btn-green" target="_blank" rel="sponsored nofollow noopener">Voir l\'offre →</a></div>\n        </div>'
-                   % (i, img, nom, a["desc"], "".join('<span class="offer-tag">%s</span>' % x for x in a["tags"]), a["prix"], ("%.1f" % a["note"]).replace(".", ","), a["go"]))
-    cartes += "<!--/cp-cartes-->"
-    t = re.sub(r"<!--cp-cartes-->.*?<!--/cp-cartes-->", "", t, flags=re.S)
-    t = re.sub(r'\s*<p class="rank-note" data-cp="1".*?</p>', "", t, flags=re.S)
-    m = re.search(r'(</div>)(</div>)(\s*)(?=<h2 id="tableau">)', t)
-    t = t[:m.start(2)] + cartes + m.group(2) + "\n      " + NOTE_RANG + m.group(3) + t[m.end():]
+    """Classement unique par note : la carte n°1 reste en tête, les autres cartes (existantes et ajoutées) sont triées
+    par note décroissante et renumérotées. Chaque carte a son encart « Offre de bienvenue ». Idempotent."""
+    i = t.index('<div class="offers-list">'); j = t.index('<h2 id="tableau">')
+    seg = re.sub(r"<!--/?cp-cartes-->", "", t[i:j])
+    seg = re.sub(r'\s*<p class="rank-note" data-cp="1".*?</p>', "", seg, flags=re.S)
+    m = re.match(r'(<div class="offers-list">)(.*)</div>(\s*)$', seg, re.S)
+    parts = re.split(r'(?=<div class="offer-card">)', m.group(2))
+    top, autres_noms = parts[0].rstrip(), {a["nom"] for a in AUTRES}
+    cartes = []
+    for k, c in enumerate(parts[1:]):
+        nom = re.search(r'class="offer-name">([^<]+)', c).group(1).strip()
+        if nom in autres_noms: continue
+        cartes.append((-float(re.search(r'offer-score-mini"><b>([\d,]+)', c).group(1).replace(",", ".")), k, c.rstrip()))
+    for k, a in enumerate(AUTRES, 100):
+        nom, slug = a["nom"], a["go"].split("/")[-1]
+        img = '<img width="104" height="60" src="/assets/logos/%s" alt="%s" loading="lazy">' % (a["logo"], nom)
+        c = ('<div class="offer-card">\n          <div class="offer-rank">0</div>\n          <div class="offer-logo brand">%s</div>\n          <div class="offer-info">\n            <div class="offer-name">%s</div>\n            <div class="offer-desc">%s</div>\n'
+             '            <div class="offer-tags">%s<span class="offer-tag price-tag">💶 %s</span></div>\n          </div>\n'
+             '          <div class="offer-score-mini"><b>%s</b><span>/10</span></div><div class="offer-buy"><a href="%s" class="btn-green" target="_blank" rel="sponsored nofollow noopener">Voir l\'offre →</a>'
+             '<a class="card-bonus" href="/code-promo/%s.html" title="Offre de bienvenue %s">🎁 Offre de bienvenue</a></div>\n        </div>'
+             % (img, nom, a["desc"], "".join('<span class="offer-tag">%s</span>' % x for x in a["tags"]), a["prix"], ("%.1f" % a["note"]).replace(".", ","), a["go"], slug, nom))
+        cartes.append((-a["note"], k, c))
+    cartes.sort(key=lambda x: (x[0], x[1]))
+    corps = "".join(re.sub(r'<div class="offer-rank">\d+</div>', '<div class="offer-rank">%d</div>' % r, c, count=1) for r, (_, _, c) in enumerate(cartes, 2))
+    t = t[:i] + m.group(1) + top + corps + "</div>" + m.group(3) + t[j:]
+    # « En bref » et introduction : même ordre que les cartes
+    bloc = t[t.index('<div class="offers-list">'):t.index('<h2 id="tableau">')]
+    rangs = [(re.search(r'class="tp-name">([^<]+)', top).group(1).strip().split(" — ")[0], re.search(r'class="tp-score"><b>([\d,]+)', top).group(1), None)]
+    rangs += [(re.search(r'class="offer-name">([^<]+)', c).group(1).strip(), re.search(r'offer-score-mini"><b>([\d,]+)', c).group(1), re.search(r'class="offer-desc">(.*?)</div>', c, re.S).group(1).strip()) for _, _, c in cartes]
+    eb = re.search(r'(<div id="en-bref".*?<tbody>)(.*?)(</tbody>)', t, re.S)
+    premier = re.search(r"<tr>.*?</tr>", eb.group(2), re.S).group(0)
+    lignes = premier + "".join("<tr><td><strong>%d</strong></td><td><strong>%s</strong></td><td>%s/10</td><td>%s</td></tr>" % (r, n, note, d) for r, (n, note, d) in enumerate(rangs[1:], 2))
+    t = t[:eb.start(2)] + lignes + t[eb.end(2):]
+    t = re.sub(r"(<strong>Notre verdict : Qonto reste la référence</strong>, devant )[^.]*?( pour les indépendants\.)", lambda x: x.group(1) + "%s et %s" % (rangs[1][0], rangs[2][0]) + ".", t, count=1) if "devant %s et %s." % (rangs[1][0], rangs[2][0]) not in t else t
     noms = [x.strip() for x in re.findall(r'class="(?:tp-name|offer-name)">([^<]+)', t[t.index('<div class="offers-list">'):t.index('<h2 id="tableau">')])]
     def ld(x):
         try: d = json.loads(x.group(1))
@@ -228,10 +243,41 @@ def cartes_autres(t):
     return t
 
 
+def pages_offres():
+    """Une page code-promo par compte ajouté : l'offre réellement affichée par la marque, relevée le 22/12/2026."""
+    import sys
+    sys.path.insert(0, "tools")
+    import gen_paie as g
+    g.DATE, g.ISO = DATE_NOTES, "2026-12-22"
+    hub = open("code-promo.html", encoding="utf-8").read(); smap = open("sitemap.xml", encoding="utf-8").read()
+    modele = re.search(r"[ \t]*<url><loc>https://selectum\.fr/code-promo/finom\.html</loc>.*?</url>\n", smap, re.S)
+    for a in AUTRES:
+        n, slug = a["nom"], a["go"].split("/")[-1]
+        faq = [("Existe-t-il une offre de bienvenue %s ?" % n, a["offre"] + " Relevé le %s." % DATE_NOTES),
+               ("Combien coûte %s ?" % n, a["prix"] + ". Détail des formules dans le comparatif des comptes pro."),
+               ("Faut-il un code promo pour ouvrir un compte %s ?" % n, "Non : aucune saisie de code n'est demandée. Les conditions affichées sur le site officiel s'appliquent à l'ouverture.")]
+        corps = ('<p class="intro" style="font-size:1.12rem;color:var(--gray-700);"><strong>En bref :</strong> %s</p>\n' % a["offre"]
+                 + '<h2 id="offre">L\'offre %s du moment</h2><p>%s Relevé sur le site officiel le %s ; une offre peut être retirée sans préavis.</p>\n' % (n, a["offre"], DATE_NOTES)
+                 + '<p style="text-align:center;margin:22px 0;"><a href="%s" class="btn-green" target="_blank" rel="sponsored nofollow noopener" style="display:inline-block;padding:12px 24px;">Voir l\'offre %s →</a></p>\n' % (a["go"], n)
+                 + '<h2 id="tarifs">Les tarifs hors offre</h2><p><strong>%s</strong> — %s</p>\n' % (a["prix"], a["desc"])
+                 + '<p>Note Selectum : <strong>%s/10</strong>. Classement, coût selon le nombre d\'opérations et comparaison sur huit critères dans le <a href="/comparatifs/comptes-pro.html">comparatif des comptes pro</a>.</p>\n' % ("%.1f" % a["note"]).replace(".", ",")
+                 + '<div class="rel-links"><h2>Pour aller plus loin</h2><div class="rel-list"><a href="/comparatifs/comptes-pro.html" class="rel-chip">Comparatif des comptes pro →</a><a href="/code-promo/qonto.html" class="rel-chip">Code promo Qonto →</a><a href="/code-promo/shine.html" class="rel-chip">Code promo Shine →</a><a href="/code-promo/finom.html" class="rel-chip">Code promo Finom →</a></div></div>\n'
+                 + '<p style="color:var(--gray-600);font-size:.9rem;">Source : <a href="%s" target="_blank" rel="nofollow noopener">site officiel %s</a>, relevé le %s.</p>' % (a["src"], n, DATE_NOTES))
+        g.annexe("code-promo/%s.html" % slug, [("Accueil", "/"), ("Codes promo", "/code-promo.html")], "Offre de bienvenue %s : ce qui existe vraiment" % n,
+                 "Offre de bienvenue %s : l'offre vérifiée de décembre 2026" % n, ("Offre de bienvenue %s : %s" % (n, a["offre"]))[:158], corps, faq)
+        if 'href="/code-promo/%s.html"' % slug not in hub:
+            mm = re.search(r'<a href="/code-promo/finom\.html" class="hub-item">.*?</a>\n?', hub, re.S)
+            if mm: hub = hub[:mm.end()] + '<a href="/code-promo/%s.html" class="hub-item">Offre %s</a>\n' % (slug, n) + hub[mm.end():]
+        if modele and "/code-promo/%s.html</loc>" % slug not in smap:
+            ligne = re.sub(r"<lastmod>[^<]*", "<lastmod>2026-12-22", modele.group(0).replace("/code-promo/finom.html", "/code-promo/%s.html" % slug))
+            smap = smap.replace(modele.group(0), modele.group(0) + ligne, 1)
+    open("code-promo.html", "w", encoding="utf-8").write(hub); open("sitemap.xml", "w", encoding="utf-8").write(smap)
+
+
 def methodologie():
     f = "methodologie.html"; t = open(f, encoding="utf-8").read()
     bloc = ('<!--notes-doc--><h2 id="notes-documentation">Notes sur documentation</h2>\n<p>Quand une marque n\'a pas encore fait l\'objet d\'un parcours réel, sa note est établie <strong>sur documentation</strong> : même pondération, mais à partir des seules informations publiées sur son site officiel (grille tarifaire, fonctions, canaux du service client, statut réglementaire). '
-            'L\'application, l\'ergonomie et la réactivité du support ne sont alors pas évaluées. Ces notes sont signalées par la mention « Note sur documentation », et leur barème est publié sur la page concernée, par exemple pour les <a href="/comparatifs/comptes-pro.html#notes">comptes pro</a>.</p><!--/notes-doc-->\n\n')
+            'L\'application, l\'ergonomie et la réactivité du support ne sont alors pas évaluées. Leur barème est publié sur la page concernée, par exemple pour les <a href="/comparatifs/comptes-pro.html#notes">comptes pro</a>.</p><!--/notes-doc-->\n\n')
     t = re.sub(r"<!--notes-doc-->.*?<!--/notes-doc-->\n\n", "", t, flags=re.S)
     t = t.replace('<h2 id="affiliation">', bloc + '<h2 id="affiliation">', 1)
     open(f, "w", encoding="utf-8").write(t)
@@ -297,6 +343,7 @@ def filles(t_main):
 
 
 if __name__ == "__main__":
+    pages_offres()
     filles(principale())
     methodologie()
     print("comptes pro : page principale étoffée, %d pages filles mises à jour" % len(FILLES))
