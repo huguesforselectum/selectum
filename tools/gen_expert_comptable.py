@@ -73,7 +73,7 @@ CABINETS = [
          limites=["Pas de comptable dédié avant le pack Exclusivité (dès 129 € HT).", "Avec Liberté, la télédéclaration en un clic n'est pas comprise et les formalités annuelles coûtent 300 € HT.", "Prix affichés « dès » : le tarif dépend de l'activité.", "Fiches de paie facturées en plus, avec un abonnement de gestion sociale."],
          t=(9, "1 188 € par an avec Sérénité, formalités et frais de greffe compris"), p=(9.5, "9 points sur 10 : il manque le comptable dédié dès la première formule"),
          s=(9, "téléphone, tchat, Trustpilot 4,7 ; pas d'interlocuteur dédié avant Exclusivité"), c=(10, "grille par statut, Ordre, sans engagement, 30 jours d'essai")),
-    dict(nom="L-Expert-Comptable.com", slug="l-expert-comptable", go="/go/l-expert-comptable", url="https://www.l-expert-comptable.com/", logo=None, source="https://www.l-expert-comptable.com/tarifs.html",
+    dict(nom="L-Expert-Comptable.com", slug="l-expert-comptable", go="/go/l-expert-comptable", url="https://www.l-expert-comptable.com/", logo="l-expert-comptable.png", source="https://www.l-expert-comptable.com/tarifs.html",
          accroche="Conseiller dédié et déclarations de TVA comprises dès 39 € HT par mois, sans engagement ; l'application Tiime est facturée à part.",
          pilule="Dès 39 € HT par mois", atouts=["Sans engagement", "Conseiller dédié", "Réponse sous 24 h"],
          societe=[("Professions médicales", "dès 39 €", "Conseiller dédié, tenue comptable, TVA, compte de résultat, bilan et liasse fiscale 2035. Tiime : 107,88 € par an après 6 mois offerts."),
@@ -94,7 +94,7 @@ CABINETS = [
          limites=["L'application Tiime est facturée à part : 215,88 € par an après 6 mois offerts (107,88 € pour les professions médicales).", "Dossier juridique annuel en option (149 € HT, prix affiché pour l'offre Commerçants).", "Paie sur demande, sans prix public.", "Pas d'offre affichée pour la location meublée ou les SCI."],
          t=(9, "828 € + 215,88 € de Tiime = 1 043,88 € par an ; dossier juridique annuel non chiffré pour cette offre"), p=(7.5, "5 points sur 10 : bilan, TVA, conseiller dédié, facturation électronique, création"),
          s=(9, "téléphone, conseiller dédié, Trustpilot 4,8 ; pas de tchat indiqué"), c=(9, "trois offres publiques, Ordre, sans engagement, 6 mois de Tiime offerts")),
-    dict(nom="Ça Compte Pour Moi", slug="ca-compte-pour-moi", go="/go/ca-compte-pour-moi", url="https://www.cacomptepourmoi.fr/", logo=None, source="https://www.cacomptepourmoi.fr/tarifs/comptabilite/",
+    dict(nom="Ça Compte Pour Moi", slug="ca-compte-pour-moi", go="/go/ca-compte-pour-moi", url="https://www.cacomptepourmoi.fr/", logo="ca-compte-pour-moi.png", source="https://www.cacomptepourmoi.fr/tarifs/comptabilite/",
          accroche="Cabinet du Groupe CF : Pennylane compris, sans engagement, 3 mois satisfait ou remboursé ; formalités annuelles en option à 35 € HT par mois.",
          pilule="Dès 79 € HT par mois", atouts=["Sans engagement", "Satisfait ou remboursé 3 mois", "Pennylane compris"],
          societe=[("Basique", "dès 79 €", "Comptes annuels, déclarations fiscales (TVA trimestrielle comprise), Pennylane, conseil et accompagnement, édition et réception des factures électroniques."),
@@ -135,7 +135,7 @@ CABINETS = [
          limites=["Contrat conclu pour un exercice fiscal, résiliable 3 mois avant la clôture.", "Assemblée annuelle à partir de Confort, dépôt des comptes à partir de Plus (dès 139 € HT).", "Conseil de niveaux 2 et 3 sur demande.", "Prix affichés « dès » : le tarif dépend du volume de pièces et du régime de TVA."],
          t=(7, "1 668 € par an avec Plus, assemblée, dépôt et frais de greffe compris"), p=(9.5, "9 points sur 10 : il manque le conseil illimité affiché"),
          s=(8.5, "téléphone, chargé de mission dédié, Trustpilot 4,4 ; pas de tchat indiqué"), c=(7, "grille par statut, Ordre, durée et préavis indiqués ; ni essai ni remboursement")),
-    dict(nom="Clementine", slug="clementine", go="/go/clementine", url="https://www.clementine.fr/", logo=None, source="https://www.clementine.fr/tarifs/",
+    dict(nom="Clementine", slug="clementine", go="/go/clementine", url="https://www.clementine.fr/", logo="clementine.png", source="https://www.clementine.fr/tarifs/",
          accroche="Trois offres à prix fixe, 17 % de moins en paiement annuel ; conseils illimités et prise en charge de la TVA à partir de 139 € HT par mois.",
          pilule="Dès 89 € HT par mois", atouts=["Prix fixes", "Création offerte", "Équipe en France"],
          societe=[("Expertise", "89 €", "Logiciel, comptabilité de trésorerie, bilan avec attestation, liasse fiscale, TVA à télédéclarer en 3 clics depuis le logiciel, IS, un rendez-vous téléphonique annuel, assistance par tchat et e-mail. 890 € HT en un paiement annuel."),
@@ -200,7 +200,7 @@ PAR = {c["slug"]: c for c in CABINETS}
 
 def logo(c, cls):
     if c["logo"]:
-        return '<div class="%s"><img width="104" height="60" src="/assets/logos/%s" alt="%s" loading="lazy"></div>' % (cls, c["logo"], c["nom"])
+        return '<div class="%s"><img width="104" height="60" src="/assets/logos/%s" alt="%s" loading="lazy" style="object-fit:contain;"></div>' % (cls, c["logo"], c["nom"])
     return '<div class="%s"><span style="font-weight:800;font-size:%s;color:var(--gray-900);text-align:center;line-height:1.2;">%s</span></div>' % (cls, ".72rem" if len(c["nom"]) > 14 else ".9rem", c["nom"].replace("-Comptable.com", "-<wbr>Comptable<wbr>.com"))
 def lien_avis(c):
     return "/avis/%s.html" % c["slug"] if c["slug"] in ("dougs", "keobiz") else None

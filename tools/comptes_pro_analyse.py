@@ -188,6 +188,12 @@ def main():
                       "Qonto est agréé établissement de crédit : les dépôts sont couverts par le fonds de garantie jusqu'à 100 000 € par déposant, et un découvert est proposé au TAEG de 17,5 %, sous réserve d'éligibilité.")):
         a = a.replace(old, new)
     open(f, "w", encoding="utf-8").write(a)
+    # avis Shine : Société Générale a cédé Shine au groupe danois Ageras (accord de juin 2024, feu vert du régulateur fin 2024)
+    f = "avis/shine.html"; a = open(f, encoding="utf-8").read()
+    a = a.replace("Shine est un établissement de paiement (filiale de Société Générale) : dépôts cantonnés et protégés, sans crédit classique.",
+                  "Shine est un établissement de paiement, propriété du groupe danois Ageras depuis sa cession par Société Générale : dépôts cantonnés et protégés, sans crédit classique.")
+    a = a.replace("Lancée en 2018 et désormais filiale de Société Générale, Shine", "Lancée en 2018, rachetée par Société Générale en 2020 puis cédée au groupe danois Ageras, Shine")
+    open(f, "w", encoding="utf-8").write(a)
     print("comptes pro : analyse posée, tableau détaillé complété, %d questions" % len(qr))
 
 
