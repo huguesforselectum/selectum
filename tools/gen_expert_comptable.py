@@ -34,7 +34,8 @@ import glob, json, re, sys
 sys.path.insert(0, "tools")
 from gen_paie import faq_html, ld, faq_ld, bc_ld, swap_ld, head_meta, chips, table
 
-DATE, ISO = "22 décembre 2026", "2026-12-22"
+DATE, ISO = "23 décembre 2026", "2026-12-23"      # tarifs relus en direct le 23/12 (inchangés) ; prix LegalPlace à 85 € HT relevé ce jour
+DATE_AVIS = "22 décembre 2026"                     # notes Trustpilot lues le 22/12
 BASE = "https://selectum.fr"
 SLUG = "expert-comptable-en-ligne"
 COMP = "/comparatifs/%s.html" % SLUG
@@ -156,24 +157,25 @@ CABINETS = [
          t=(8, "1 068 € + 249 € de dossier juridique = 1 317 € par an, hors frais de greffe"), p=(8, "6 points sur 10 : bilan, TVA, formalités dans une formule, paie, logiciel, création"),
          s=(8, "téléphone et tchat ; conseiller dédié à partir de Premium, pas de note Trustpilot exploitable"), c=(6, "grille publique, Ordre ; engagement non indiqué, ni essai ni remboursement")),
     dict(nom="LegalPlace", slug="legalplace", go="/go/legalplace-compta", url="https://www.legalplace.fr/tarifs/comptabilite", logo="legalplace.png", source="https://www.legalplace.fr/tarifs/comptabilite",
-         accroche="ComptaPlace, le cabinet de LegalPlace : comptable dédié et conseils illimités, un mois d'essai ; un prix d'appel, sans grille par statut.",
-         pilule="À partir de 39 € par mois", atouts=["Comptable dédié", "1 mois d'essai", "Création gratuite"],
-         societe=[("Comptabilité seule", "à partir de 39 €", "Comptable dédié, conseils illimités par téléphone, visio et tchat, TVA, bilan, liasse fiscale, logiciel de comptabilité. Prix affiché sur la page de tarifs."),
-                  ("Création et comptabilité", "à partir de 49 €", "Création de la société offerte, un mois d'essai, puis à partir de 49 € par mois. Prix affiché sur la page expertise comptable.")],
-         entree=39, ei="Pas de grille par statut", ei_prix=None, immo="SCI acceptées, sans prix affiché", immo_prix=None,
-         annuel=None,
+         accroche="ComptaPlace, le cabinet de LegalPlace : comptable dédié et conseils illimités à partir de 85 € HT par mois, premier mois offert ; des prix d'appel, sans grille détaillée.",
+         pilule="À partir de 85 € HT par mois", atouts=["Comptable dédié", "Premier mois offert", "Création gratuite"],
+         societe=[("Comptabilité", "à partir de 85 €", "Premier mois offert. Comptable dédié, conseils illimités par téléphone, visio et tchat, TVA, bilan, liasse fiscale, logiciel de comptabilité. Prix affiché sur les pages freelances, commerçants et e-commerce."),
+                  ("Prix d'appel de la page de tarifs", "à partir de 39 €", "La page de tarifs affiche « à partir de 39 € par mois », la page expertise comptable « à partir de 49 € par mois » : le prix exact sort d'un questionnaire (société, ou micro-entreprise et entreprise individuelle).")],
+         soc="À partir de 85 € HT, premier mois offert (pages freelances, commerçants, e-commerce)",
+         entree=85, ei="À partir de 39 € par mois (prix d'appel de la page de tarifs ; prix exact après questionnaire)", ei_prix=None, immo="SCI acceptées, sans prix affiché", immo_prix=None,
+         annuel=("Comptabilité", 85, [], "Premier mois offert non déduit. Prix des formalités annuelles non affiché."), incomplet="hors formalités annuelles",
          tva="Calculée et déclarée par le cabinet", conseil="Illimité, par téléphone, visio et tchat", dedie="Oui",
-         juridique="Non indiqué sur la page de tarifs", paie="Proposée, sans prix affiché",
+         juridique="Prix non affiché", paie="Proposée, sans prix affiché",
          logiciel="Logiciel de comptabilité compris", efacture="Conforme à la réforme de la facturation électronique", creation="Offerte avec l'accompagnement comptable",
          autres="2 mois offerts avec le paiement annuel",
          engagement="La page de tarifs n'indique pas de durée d'engagement.", eng_court="Non indiqué sur la page de tarifs",
-         essai="1 mois d'essai", avis="Trustpilot : 4,4 sur 5 (environ 15 000 avis, tous services LegalPlace)",
+         essai="Premier mois offert", avis="Trustpilot : 4,4 sur 5 (environ 15 000 avis, tous services LegalPlace)",
          clients="", canaux="Téléphone, visio et tchat",
          pour="si vous créez votre société sur LegalPlace et voulez garder le même interlocuteur pour la comptabilité",
-         forts=["Comptable dédié et conseils illimités.", "Un mois d'essai.", "Création de société offerte avec la comptabilité.", "Logiciel de comptabilité compris."],
-         limites=["Un prix d'appel (39 ou 49 € par mois selon la page), sans grille par statut.", "Prix des formalités annuelles et de la paie non affichés.", "Durée d'engagement non indiquée sur la page de tarifs."],
-         t=(6, "prix d'appel à partir de 39 € par mois, sans grille par statut"), p=(8.5, "7 points sur 10 : bilan, TVA, conseil illimité, comptable dédié, logiciel, facturation électronique, création"),
-         s=(9.5, "téléphone, tchat, comptable dédié, Trustpilot 4,4"), c=(6.5, "prix d'appel seul, Ordre, engagement non indiqué, 1 mois d'essai")),
+         forts=["Comptable dédié et conseils illimités.", "Premier mois offert.", "Création de société offerte avec la comptabilité.", "Logiciel de comptabilité compris."],
+         limites=["Des prix d'appel qui varient selon la page (39, 49 ou 85 € HT par mois), sans grille détaillée.", "Prix des formalités annuelles et de la paie non affichés.", "Durée d'engagement non indiquée sur la page de tarifs."],
+         t=(9, "1 020 € par an (85 € × 12), formalités annuelles non chiffrées"), p=(8.5, "7 points sur 10 : bilan, TVA, conseil illimité, comptable dédié, logiciel, facturation électronique, création"),
+         s=(9.5, "téléphone, tchat, comptable dédié, Trustpilot 4,4"), c=(6.5, "prix d'appel par profil, Ordre, engagement non indiqué, premier mois offert")),
 ]
 SANS_GRILLE = [("Numbr", "https://numbr.co/", "Aucun prix affiché sur le site.", "Trustpilot : 4,6 sur 5 (357 avis)")]
 AUTRES_COMPARATEURS = ("Tool Advisor place Dougs en tête, devant Ça Compte Pour Moi, Keobiz et L-Expert-Comptable.com. Le site les-experts-comptables.fr a relevé en août 2026 un prix d'entrée médian de 59 € HT par mois sur 22 cabinets qui affichent leurs tarifs. "
@@ -219,7 +221,7 @@ def t_annuel(cabs=None):
     rows = []
     for c in sorted((x for x in (cabs or CABINETS) if x["annuel"]), key=lambda x: (bool(x.get("incomplet")), cout_annuel(x))):
         f, p, plus, prec = c["annuel"]
-        rows.append(["<strong>%s</strong>" % c["nom"], "%s : %s × 12 = %s" % (f, eur(p), eur(p * 12)), " ; ".join("%s : %s" % (a, eur(b)) for a, b in plus) or "Rien à ajouter",
+        rows.append(["<strong>%s</strong>" % c["nom"], "%s : %s × 12 = %s" % (f, eur(p), eur(p * 12)), " ; ".join(["%s : %s" % (a, eur(b)) for a, b in plus] + (["Formalités annuelles : prix non affiché pour cette offre"] if c.get("incomplet") else [])) or "Rien à ajouter",
                      "<strong>%s</strong>%s" % (eur(cout_annuel(c)), ", " + c["incomplet"] if c.get("incomplet") else ""), prec])
     rows += [["<strong>%s</strong>" % c["nom"], "Prix d'appel : %s par mois" % c["societe"][0][1], "Formalités annuelles : prix non affiché", "Non calculable", "Pas de grille par statut sur la page de tarifs."] for c in (cabs or CABINETS) if not c["annuel"]]
     return table(["Cabinet", "Forfait sur 12 mois", "À ajouter", "Coût annuel HT", "Précision"], rows)
@@ -231,7 +233,7 @@ def t_engagement(cabs=None):
 def t_paie(cabs=None):
     return table(["Cabinet", "Prix de la paie (HT)"], [["<strong>%s</strong>" % c["nom"], c["paie"]] for c in (cabs or CABINETS)])
 def t_avis(cabs=None):
-    return table(["Cabinet", "Notes relevées le %s" % DATE, "Canaux"], [["<strong>%s</strong>" % c["nom"], c["avis"], c["canaux"]] for c in (cabs or CABINETS)])
+    return table(["Cabinet", "Notes relevées le %s" % DATE_AVIS, "Canaux"], [["<strong>%s</strong>" % c["nom"], c["avis"], c["canaux"]] for c in (cabs or CABINETS)])
 def sources(cabs=None):
     return ('<h2 id="sources">📑 Sources</h2>\n<p style="color:var(--gray-600);font-size:.9rem;">Tarifs relevés sur les <strong>pages de tarifs officielles</strong> des cabinets le <strong>%s</strong>, hors taxes et hors promotions. Les prix affichés « dès » dépendent de l\'activité et du volume : demandez un devis avant de signer la lettre de mission.</p>\n<ul style="color:var(--gray-600);font-size:.9rem;">%s</ul>'
             % (DATE, "".join('<li>%s — <a href="%s" target="_blank" rel="nofollow noopener">page de tarifs</a></li>' % (c["nom"], c["source"]) for c in (cabs or CABINETS))))
@@ -272,7 +274,7 @@ PROFILS = [
     ("Entreprise avec salariés", "Ça Compte Pour Moi (paie à 29 € HT par collaborateur) ou Keobiz (40 € HT par mois jusqu'à 2 fiches, 65 € de 3 à 5)"),
     ("Tester avant de s'engager", "Ça Compte Pour Moi (3 mois satisfait ou remboursé) ou Dougs (30 jours d'essai, sans carte bancaire)"),
     ("Interlocuteur spécialisé dans votre métier", "Keobiz (chargé de mission dédié dès Easy, contrat d'un exercice)"),
-    ("Création de société et comptabilité au même endroit", "LegalPlace (création offerte, un mois d'essai) ; Keobiz et Clementine offrent aussi la création"),
+    ("Création de société et comptabilité au même endroit", "LegalPlace (création offerte, premier mois offert, puis à partir de 85 € HT par mois) ; Keobiz et Clementine offrent aussi la création"),
 ]
 
 
@@ -303,7 +305,7 @@ def comparatif(notice):
             "ca-compte-pour-moi": "sans engagement, 3 mois satisfait ou remboursé et Pennylane compris ; les formalités annuelles ajoutent 420 € HT par exercice",
             "keobiz": "le service le plus complet dès le premier pack (chargé de mission dédié, TVA télédéclarée), mais un contrat d'un exercice et un coût annuel complet plus élevé",
             "clementine": "prix fixes et remise en paiement annuel ; conseils illimités, prise en charge de la TVA et conseiller dédié demandent les offres supérieures",
-            "legalplace": "comptable dédié, conseils illimités et un mois d'essai, mais un simple prix d'appel, sans grille par statut"}[c["slug"]]) for c in CABINETS)
+            "legalplace": "comptable dédié et conseils illimités à partir de 85 € HT par mois, premier mois offert ; ses prix restent des prix d'appel et celui des formalités annuelles n'est pas affiché"}[c["slug"]]) for c in CABINETS)
     return f'''</header>
 <div class="article-header">
   <div class="container-article">
@@ -329,7 +331,7 @@ def comparatif(notice):
       <h2 id="cout-annuel">💶 Coût annuel complet pour une société de services</h2>
       <p>Le prix mensuel d'entrée ne couvre pas toujours l'approbation des comptes et le dépôt au greffe, obligatoires chaque année pour une société. Ce tableau additionne, pour une <strong>SASU ou une EURL de prestation de services soumise à la TVA, sans salarié</strong>, le forfait le moins cher qui comprend le bilan et la TVA, les formalités annuelles et le logiciel quand il est facturé à part. Paiement mensuel, hors promotions.</p>
       {t_annuel()}
-      <p style="color:var(--gray-600);font-size:.9rem;"><strong>Lecture :</strong> L-Expert-Comptable.com a le prix d'entrée le plus bas, mais son dossier juridique annuel n'est pas compris et son prix n'est pas affiché pour cette offre : il figure en fin de tableau. Dougs est le moins cher quand on compte l'approbation des comptes et le dépôt au greffe : son pack Sérénité à 99 € HT par mois revient moins cher sur l'année que Liberté à 79 € HT avec 300 € de formalités. Chez Keobiz, il faut le pack Plus pour que le dépôt des comptes soit compris. Détail et autres statuts : <a href="{P_PRIX}">prix d'un expert-comptable en ligne</a>.</p>
+      <p style="color:var(--gray-600);font-size:.9rem;"><strong>Lecture :</strong> L-Expert-Comptable.com et LegalPlace ont des prix d'entrée bas, mais le prix de leurs formalités annuelles n'est pas affiché pour ces offres : ils figurent en fin de tableau. Dougs est le moins cher quand on compte l'approbation des comptes et le dépôt au greffe : son pack Sérénité à 99 € HT par mois revient moins cher sur l'année que Liberté à 79 € HT avec 300 € de formalités. Chez Keobiz, il faut le pack Plus pour que le dépôt des comptes soit compris. Détail et autres statuts : <a href="{P_PRIX}">prix d'un expert-comptable en ligne</a>.</p>
       <h2 id="inclus">🧩 Qui fait quoi : ce que comprend chaque cabinet</h2>
       <p>Deux forfaits au même prix ne couvrent pas le même travail. Les écarts portent sur la TVA (déclarée par le cabinet ou par vous), le conseil, l'interlocuteur dédié, les formalités annuelles et le logiciel.</p>
       {t_quoi()}
@@ -341,7 +343,7 @@ def comparatif(notice):
       <p style="color:var(--gray-600);font-size:.9rem;">Sans cabinet, un logiciel de paie démarre à 16,90 € HT par mois pour un salarié : voir le <a href="/comparatifs/logiciel-paie.html">comparatif des logiciels de paie</a>.</p>
       <h2 id="avis-clients">⭐ Avis clients et canaux de contact</h2>
       {t_avis()}
-      <p style="color:var(--gray-600);font-size:.9rem;">Notes Trustpilot lues sur trustpilot.com le {DATE}. La note de LegalPlace porte sur l'ensemble de ses services, pas sur la seule comptabilité.</p>
+      <p style="color:var(--gray-600);font-size:.9rem;">Notes Trustpilot lues sur trustpilot.com le {DATE_AVIS}. La note de LegalPlace porte sur l'ensemble de ses services, pas sur la seule comptabilité.</p>
       <h2 id="autres">Ce que disent les autres comparateurs</h2>
       <p>{AUTRES_COMPARATEURS}</p>
       <h2 id="sans-grille">Cabinets sans grille publique</h2>
@@ -392,7 +394,7 @@ def intro(s): return '<p class="intro" style="font-size:1.12rem;color:var(--gray
 
 def page_prix():
     entree = table(["Statut", "Prix d'entrée le plus bas", "Les autres prix d'entrée"], [
-        ["<strong>Société (SASU, SAS, EURL, SARL)</strong>", "L-Expert-Comptable.com : dès 69 € HT par mois, plus Tiime (215,88 € par an après 6 mois offerts)", "Dougs et Ça Compte Pour Moi dès 79 € · Keobiz dès 89 € · Clementine 89 € · LegalPlace à partir de 39 € (prix d'appel, sans grille par statut)"],
+        ["<strong>Société (SASU, SAS, EURL, SARL)</strong>", "L-Expert-Comptable.com : dès 69 € HT par mois, plus Tiime (215,88 € par an après 6 mois offerts)", "Dougs et Ça Compte Pour Moi dès 79 € · LegalPlace à partir de 85 € · Keobiz dès 89 € · Clementine 89 €"],
         ["<strong>Entrepreneur individuel, profession libérale</strong>", "L-Expert-Comptable.com : dès 39 € HT (professions médicales)", "Dougs Essentiel dès 49 € (BNC) · Ça Compte Pour Moi dès 59 € (profession libérale) · Keobiz dès 79 € · Clementine 89 €"],
         ["<strong>Location meublée (LMNP), SCI</strong>", "Dougs : Immo Liberté dès 39 € HT", "Keobiz dès 49 €, plus 10 € par bien · Ça Compte Pour Moi dès 49 € · Dougs Immo Sérénité dès 49 €"],
     ])
@@ -439,7 +441,7 @@ def page_sasu():
              + '\n<h2 id="choisir">Lequel choisir ?</h2>\n<p><strong>Le coût annuel le plus bas, tout compris :</strong> Dougs Sérénité.</p><p><strong>Un conseiller attitré dès le premier prix :</strong> L-Expert-Comptable.com ou Keobiz.</p><p><strong>Tester sans risque :</strong> Ça Compte Pour Moi, 3 mois satisfait ou remboursé.</p><p><strong>Un compte pro pour le dépôt de capital :</strong> voir <a href="/comparatifs/compte-pro-sasu.html">compte pro pour SASU</a>.</p>\n'
              + cta(D, "Voir les tarifs Dougs") + sources() + "\n" + cocon(P_SASU))
     annexe(P_SASU, FIL, "Expert-comptable en ligne pour SASU et EURL : le comparatif 2027", "Expert-comptable en ligne pour SASU et EURL 2027 : coût annuel et comparatif",
-           "Quel expert-comptable en ligne pour une SASU ou une EURL ? Coût annuel complet de 5 cabinets, formules, formalités annuelles, paie du dirigeant. Relevé le %s." % DATE, corps, faq)
+           "Quel expert-comptable en ligne pour une SASU ou une EURL ? Coût annuel de 6 cabinets, formules, formalités annuelles, paie du dirigeant. Relevé le %s." % DATE, corps, faq)
 
 
 def page_lmnp():
@@ -504,7 +506,7 @@ def page_avis(c):
                                                                                                         ["<strong>Paie</strong>", c["paie"]], ["<strong>Logiciel</strong>", c["logiciel"]], ["<strong>Facturation électronique</strong>", c["efacture"]], ["<strong>Création d'entreprise</strong>", c["creation"]], ["<strong>Autres options</strong>", c["autres"]]])
              + '\n<h2 id="engagement">Engagement et essai</h2><p>%s %s.</p>' % (c["engagement"], c["essai"][0].upper() + c["essai"][1:])
              + '\n<h2 id="avis">Points forts et limites</h2>\n<p><strong>Points forts</strong></p><ul>%s</ul><p><strong>Limites</strong></p><ul>%s</ul>' % ("".join("<li>%s</li>" % x for x in c["forts"]), "".join("<li>%s</li>" % x for x in c["limites"]))
-             + '\n<h2 id="clients">Avis clients</h2><p>%s. Notes relevées le %s.%s Contact : %s.</p>\n' % (c["avis"], DATE, " %s." % c["clients"] if c["clients"] else "", c["canaux"].lower()) + cta(c)
+             + '\n<h2 id="clients">Avis clients</h2><p>%s. Notes relevées le %s.%s Contact : %s.</p>\n' % (c["avis"], DATE_AVIS, " %s." % c["clients"] if c["clients"] else "", c["canaux"].lower()) + cta(c)
              + '\n<h2 id="alternatives">Les alternatives</h2>\n' + table(["Cabinet", "Note", "À retenir"], [["<strong>%s</strong>" % nomlie(x), fr(x["note"]) + "/10", x["accroche"]] for x in CABINETS if x is not c])
              + '\n<p style="color:var(--gray-600);font-size:.9rem;">Source : <a href="%s" target="_blank" rel="nofollow noopener">page de tarifs %s</a>, relevée le %s. Prix HT.</p>\n' % (c["source"], n, DATE) + cocon("/avis/%s.html" % c["slug"]))
     annexe("/avis/%s.html" % c["slug"], [("Accueil", "/"), ("Avis", "/avis.html"), ("Expert-comptable en ligne", COMP)], "Avis %s : tarifs réels, engagement et formalités" % n, "Avis %s 2027 : tarifs réels, coût annuel et engagement" % n,
