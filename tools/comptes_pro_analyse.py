@@ -188,11 +188,14 @@ def main():
                       "Qonto est agréé établissement de crédit : les dépôts sont couverts par le fonds de garantie jusqu'à 100 000 € par déposant, et un découvert est proposé au TAEG de 17,5 %, sous réserve d'éligibilité.")):
         a = a.replace(old, new)
     open(f, "w", encoding="utf-8").write(a)
-    # avis Shine : Société Générale a cédé Shine au groupe danois Ageras (accord de juin 2024, feu vert du régulateur fin 2024)
+    # avis Shine : cédé par Société Générale au danois Ageras (fin 2024), puis racheté par Cegid (annonce du 26/11/2025 ;
+    # l'aide en ligne de Shine indique « Depuis novembre 2025, l'entreprise appartient au groupe Cegid »)
     f = "avis/shine.html"; a = open(f, encoding="utf-8").read()
-    a = a.replace("Shine est un établissement de paiement (filiale de Société Générale) : dépôts cantonnés et protégés, sans crédit classique.",
-                  "Shine est un établissement de paiement, propriété du groupe danois Ageras depuis sa cession par Société Générale : dépôts cantonnés et protégés, sans crédit classique.")
-    a = a.replace("Lancée en 2018 et désormais filiale de Société Générale, Shine", "Lancée en 2018, rachetée par Société Générale en 2020 puis cédée au groupe danois Ageras, Shine")
+    for old in ("Shine est un établissement de paiement (filiale de Société Générale) : dépôts cantonnés et protégés, sans crédit classique.",
+                "Shine est un établissement de paiement, propriété du groupe danois Ageras depuis sa cession par Société Générale : dépôts cantonnés et protégés, sans crédit classique."):
+        a = a.replace(old, "Shine est un établissement de paiement, qui appartient au groupe Cegid depuis son rachat annoncé en novembre 2025 : dépôts cantonnés et protégés, sans crédit classique.")
+    for old in ("Lancée en 2018 et désormais filiale de Société Générale, Shine", "Lancée en 2018, rachetée par Société Générale en 2020 puis cédée au groupe danois Ageras, Shine"):
+        a = a.replace(old, "Lancée en 2018, rachetée par Société Générale en 2020, cédée au danois Ageras fin 2024 puis rachetée par Cegid (annonce de novembre 2025), Shine")
     open(f, "w", encoding="utf-8").write(a)
     print("comptes pro : analyse posée, tableau détaillé complété, %d questions" % len(qr))
 
