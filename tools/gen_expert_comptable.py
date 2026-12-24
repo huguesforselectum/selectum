@@ -240,10 +240,11 @@ def t_avis(cabs=None):
 def sources(cabs=None):
     return ('<h2 id="sources">📑 Sources</h2>\n<p style="color:var(--gray-600);font-size:.9rem;">Tarifs relevés sur les <strong>pages de tarifs officielles</strong> des cabinets le <strong>%s</strong>, hors taxes et hors promotions. Les prix affichés « dès » dépendent de l\'activité et du volume : demandez un devis avant de signer la lettre de mission.</p>\n<ul style="color:var(--gray-600);font-size:.9rem;">%s</ul>'
             % (DATE, "".join('<li>%s — <a href="%s" target="_blank" rel="nofollow noopener">page de tarifs</a></li>' % (c["nom"], c["source"]) for c in (cabs or CABINETS))))
-DUELS = [("dougs", "ca-compte-pour-moi"), ("dougs", "l-expert-comptable")]
+DUELS = [("dougs", "ca-compte-pour-moi"), ("dougs", "l-expert-comptable"), ("keobiz", "ca-compte-pour-moi")]
+P_LIB = "/comparatifs/expert-comptable-profession-liberale.html"
 def p_duel(a, b): return "/comparatifs/%s-vs-%s.html" % (a["slug"], b["slug"])
 def cocon(sauf=None):
-    l = [(COMP, "Comparatif des experts-comptables en ligne"), (P_PRIX, "Prix d'un expert-comptable en ligne"), (P_SASU, "Expert-comptable pour SASU et EURL"), (P_LMNP, "Expert-comptable pour LMNP et SCI"),
+    l = [(COMP, "Comparatif des experts-comptables en ligne"), (P_PRIX, "Prix d'un expert-comptable en ligne"), (P_SASU, "Expert-comptable pour SASU et EURL"), (P_LMNP, "Expert-comptable pour LMNP et SCI"), (P_LIB, "Expert-comptable pour profession libérale"),
          (P_DUEL, "Dougs ou Keobiz")] + [(p_duel(PAR[a], PAR[b]), "%s ou %s" % (PAR[a]["nom"], PAR[b]["nom"])) for a, b in DUELS] + [(lien_avis(c), "Avis " + c["nom"]) for c in CABINETS] + [("/comparatifs/logiciels-comptabilite.html", "Logiciels de comptabilité"), ("/comparatifs/logiciel-paie.html", "Logiciels de paie"), ("/comparatifs/comptes-pro.html", "Comptes pro")]
     return '<div class="rel-links"><h2>Pour aller plus loin</h2><div class="rel-list">%s</div></div>' % chips([x for x in l if x[0] != sauf])
 
@@ -470,6 +471,33 @@ def page_lmnp():
            "Quel expert-comptable en ligne pour une location meublée (LMNP) ou une SCI ? Dougs dès 39 € HT, Keobiz et Ça Compte Pour Moi dès 49 € HT. Relevé le %s." % DATE, corps, faq)
 
 
+def page_liberal():
+    """Entreprise individuelle et profession libérale : uniquement les offres relevées sur les pages de tarifs (champ « ei »)."""
+    # (cabinet, offre retenue, prix mensuel « dès », supplément annuel, précision)
+    an = [(L, "Professions médicales", 39, 107.88, "Application Tiime : 107,88 € par an après 6 mois offerts"), (D, "Essentiel (entrepreneur individuel en BNC)", 49, 0, "Rien à ajouter"),
+          (M, "Profession libérale, première formule", 59, 0, "Rien à ajouter"), (L, "Consultants, freelances", 69, 215.88, "Application Tiime : 215,88 € par an après 6 mois offerts"),
+          (D, "Liberté (entrepreneur individuel à la TVA)", 79, 0, "Rien à ajouter"), (K, "Easy (entreprise individuelle)", 79, 0, "Rien à ajouter"), (CL, "Expertise", 89, 0, "Rien à ajouter")]
+    an.sort(key=lambda x: x[2] * 12 + x[3])
+    faq = [("Quel expert-comptable en ligne pour une profession libérale ?", "Pour une profession médicale, L-Expert-Comptable.com affiche le prix le plus bas : dès 39 € HT par mois, avec un conseiller dédié et la liasse fiscale 2035, application Tiime en plus. Pour un entrepreneur individuel en BNC, Dougs Essentiel démarre à 49 € HT par mois, sans engagement. Ça Compte Pour Moi démarre à 59 € HT par mois."),
+           ("Combien coûte un expert-comptable en ligne pour une entreprise individuelle ?", "Sur un an, à partir de %s HT chez %s (%s) et de %s chez %s (%s). Keobiz Easy démarre à 79 € HT par mois, Clementine à 89 € HT par mois." % (plat(eur(an[0][2] * 12 + an[0][3])), an[0][0]["nom"], an[0][1], plat(eur(an[1][2] * 12 + an[1][3])), an[1][0]["nom"], an[1][1])),
+           ("Un expert-comptable est-il obligatoire pour une profession libérale ?", "Non. Au régime micro-BNC, un livre des recettes suffit. Au régime de la déclaration contrôlée, il faut tenir une comptabilité et déposer une déclaration 2035 chaque année : c'est ce travail que beaucoup de professionnels confient à un cabinet."),
+           ("Y a-t-il des formalités annuelles à payer en plus ?", "Non pour une entreprise individuelle : elle n'a ni assemblée générale ni comptes à déposer au greffe. Ces formalités ne concernent que les sociétés."),
+           ("Et pour un micro-entrepreneur ?", "Un micro-entrepreneur n'établit pas de bilan : il tient un livre des recettes, et un registre des achats s'il vend des marchandises. Un cabinet n'est donc généralement pas nécessaire. LegalPlace prévoit ce cas dans son questionnaire de tarifs (micro-entreprise et entreprise individuelle), sans prix affiché.")]
+    corps = (intro("pour une profession libérale ou une entreprise individuelle, les prix d'entrée vont de <strong>39 € HT par mois</strong> (L-Expert-Comptable.com, professions médicales) à 89 € HT (Clementine). <strong>Dougs Essentiel</strong> démarre à 49 € HT par mois pour un entrepreneur individuel en BNC, sans engagement.")
+             + '<h2 id="tarifs">Les offres pour les entreprises individuelles et les professions libérales</h2>\n'
+             + table(["Cabinet", "Offre et prix par mois", "Engagement", "Essai ou garantie"], [["<strong>%s</strong>" % nomlie(c), c["ei"], c["engagement"], c["essai"]] for c in CABINETS])
+             + '\n<h2 id="annee">Le coût sur un an</h2>\n<p>Prix d\'entrée de chaque offre sur douze mois, hors taxes. Une entreprise individuelle n\'a ni assemblée ni dépôt des comptes au greffe : il n\'y a pas de formalités annuelles à ajouter.</p>\n'
+             + table(["Cabinet", "Offre", "Forfait sur 12 mois", "À ajouter", "Coût annuel HT, à partir de"], [["<strong>%s</strong>" % c["nom"], o, "%s × 12 = %s" % (eur(p), eur(p * 12)), prec, "<strong>%s</strong>" % eur(p * 12 + plus)] for c, o, p, plus, prec in an])
+             + '\n<p style="color:var(--gray-600);font-size:.9rem;">LegalPlace affiche un prix d\'appel à partir de 39 € par mois ; le prix exact sort d\'un questionnaire, il n\'est donc pas calculé ici.</p>'
+             + '\n<h2 id="regime">Micro-BNC ou déclaration contrôlée : quand le cabinet se justifie</h2>\n<p>Au micro-BNC, les recettes se déclarent sans comptabilité complète : un livre des recettes suffit, et un cabinet n\'est pas nécessaire. Au régime de la déclaration contrôlée, les dépenses réelles se déduisent des recettes, ce qui demande une comptabilité et une déclaration 2035 chaque année. Les honoraires du cabinet sont eux-mêmes une dépense déductible.</p>'
+             + '\n<h2 id="micro">Et en micro-entreprise ?</h2>\n<p>Un micro-entrepreneur n\'établit pas de bilan : il tient un livre des recettes, et un registre des achats s\'il vend des marchandises. Un cabinet n\'est donc généralement pas nécessaire. LegalPlace prévoit ce cas dans son questionnaire de tarifs (micro-entreprise et entreprise individuelle), sans prix affiché.</p>'
+             + '\n<h2 id="choisir">Lequel choisir ?</h2>\n<p><strong>Profession médicale :</strong> L-Expert-Comptable.com (dès 39 € HT par mois, conseiller dédié, liasse 2035 ; Tiime en plus).</p><p><strong>Entrepreneur individuel en BNC, sans engagement :</strong> Dougs Essentiel (dès 49 € HT par mois).</p>'
+               '<p><strong>Pennylane et trois mois de garantie :</strong> Ça Compte Pour Moi (dès 59 € HT par mois).</p><p><strong>Un interlocuteur attitré :</strong> Keobiz Easy (dès 79 € HT par mois, contrat d\'un exercice).</p>\n'
+             + cta(L, "Voir les offres de L-Expert-Comptable.com") + sources() + "\n" + cocon(P_LIB))
+    annexe(P_LIB, FIL, "Expert-comptable en ligne pour profession libérale et entreprise individuelle : le comparatif 2027", "Expert-comptable en ligne profession libérale 2027 : tarifs et comparatif",
+           "Quel expert-comptable en ligne pour une profession libérale ou une entreprise individuelle ? L-Expert-Comptable.com dès 39 € HT, Dougs dès 49 € HT, Ça Compte Pour Moi dès 59 € HT. Relevé le %s." % DATE, corps, faq)
+
+
 def page_duel():
     crit = [("Note Selectum", fr(D["note"]) + "/10", fr(K["note"]) + "/10"), ("Prix d'entrée pour une société", "Liberté dès 79 € HT par mois", "Easy dès 89 € HT par mois"),
             ("Entreprise individuelle", D["ei"], K["ei"]), ("Location meublée, SCI", D["immo"], K["immo"]),
@@ -604,7 +632,7 @@ def maillage():
         if not re.search(r"^%s\s" % re.escape(c["go"]), t, re.M): t = t.rstrip("\n") + "\n%-22s %s 302\n" % (c["go"], c["url"])
     open(f, "w", encoding="utf-8").write(t)
     f = "sitemap.xml"; t = open(f, encoding="utf-8").read()
-    for p in [COMP, P_PRIX, P_SASU, P_LMNP, P_DUEL] + [p_duel(PAR[x], PAR[y]) for x, y in DUELS] + [lien_avis(c) for c in CABINETS]:
+    for p in [COMP, P_PRIX, P_SASU, P_LMNP, P_LIB, P_DUEL] + [p_duel(PAR[x], PAR[y]) for x, y in DUELS] + [lien_avis(c) for c in CABINETS]:
         if "<loc>%s%s</loc>" % (BASE, p) not in t and "<loc>%s%s</loc>" % (BASE, p[:-5]) not in t:
             modele = re.search(r"<url>\s*<loc>%s/comparatifs/logiciel-paie(\.html)?</loc>.*?</url>" % re.escape(BASE), t, re.S)
             ext = modele.group(1) or ""
@@ -615,7 +643,7 @@ def maillage():
 
 if __name__ == "__main__":
     for _ in range(2):          # deux passes : le menu ajouté par maillage() est repris dans les pages générées
-        build_comparatif(); page_prix(); page_sasu(); page_lmnp(); page_duel()
+        build_comparatif(); page_prix(); page_sasu(); page_lmnp(); page_duel(); page_liberal()
         for c in CABINETS: page_avis(c)
         for x, y in DUELS: duel(PAR[x], PAR[y])
         n = maillage()
