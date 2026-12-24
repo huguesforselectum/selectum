@@ -126,7 +126,7 @@ Les pages sont en HTML statique : tableaux de prix, simulations et questions-ré
 
 ### Comparatifs et duels
 
-- [Meilleur Compte Pro 2027 : Comparatif (Qonto, Shine, Finom)](https://selectum.fr/comparatifs/comptes-pro.html): Comparatif des meilleurs comptes pro en ligne 2027 : 11 comptes pro comparés (Qonto, Shine, Finom, Revolut Business, Vivid, Hello bank! Pro…)…
+- [Meilleur Compte Pro 2027 : Comparatif (Qonto, Pro by CA, Revolut)](https://selectum.fr/comparatifs/comptes-pro.html): Comparatif des meilleurs comptes pro en ligne 2027 : 11 comptes pro comparés (Qonto, Shine, Finom, Revolut Business, Vivid, Hello bank! Pro…)…
 - [Alternative à Qonto : les meilleures options 2027](https://selectum.fr/comparatifs/alternative-qonto.html): Quelles alternatives à Qonto en 2027 ? Notre sélection comparée selon les frais, les fonctionnalités et le support, avec avis détaillés.
 - [Alternative à Revolut Business : les meilleures options 2027](https://selectum.fr/comparatifs/alternative-revolut-business.html): Quelles alternatives à Revolut Business en 2027 ? Notre sélection comparée selon les frais, les fonctionnalités et le support, avec avis détaillés.
 - [Alternative à Shine : les meilleures options 2027](https://selectum.fr/comparatifs/alternative-shine.html): Quelles alternatives à Shine en 2027 ? Notre sélection comparée selon les frais, les fonctionnalités et le support, avec avis détaillés.
@@ -135,14 +135,10 @@ Les pages sont en HTML statique : tableaux de prix, simulations et questions-ré
 - [Compte pro le moins cher 2027 : coût réel de 5 à 200 opérations](https://selectum.fr/comparatifs/compte-pro-moins-cher.html): Compte pro le moins cher : coût mensuel de 11 comptes selon le nombre d'opérations (Vivid Business, Shine, Qonto, L by LCL Pro, Revolut Business…)…
 - [Compte pro pour SAS : le comparatif 2027](https://selectum.fr/comparatifs/compte-pro-sas.html): Pour une SAS, il faut un compte professionnel capable de gérer plusieurs associés, le dépôt de capital et les accès multi-utilisateurs. Voici notre…
 - [Compte pro pour SASU : le comparatif 2027](https://selectum.fr/comparatifs/compte-pro-sasu.html): En SASU, le compte professionnel est indispensable dès la création : il sert au dépôt du capital social et à l'obtention du certificat de dépôt exigé…
-- [Meilleur compte pro 2027 : le classement](https://selectum.fr/comparatifs/meilleur-compte-pro.html): Quel est le meilleur compte professionnel en 2027 ? Nous avons classé les acteurs selon les tarifs, l'application, les outils de gestion et le…
-- [Blank ou Finom ? Comparatif 2027](https://selectum.fr/comparatifs/blank-vs-finom.html): Blank vs Finom : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Blank et Finom.
 - [Indy vs Tiime 2027 : quel logiciel de gestion choisir ?](https://selectum.fr/comparatifs/indy-vs-tiime.html): Indy ou Tiime ? Comparatif 2027 : facturation, comptabilité, compte pro et lien avec l'expert-comptable.
-- [Qonto ou Blank ? Comparatif 2027](https://selectum.fr/comparatifs/qonto-vs-blank.html): Qonto vs Blank : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Qonto et Blank.
 - [Qonto ou Finom ? Comparatif 2027](https://selectum.fr/comparatifs/qonto-vs-finom.html): Qonto vs Finom : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Qonto et Finom.
 - [Qonto vs Shine 2027 : quel compte pro choisir ?](https://selectum.fr/comparatifs/qonto-vs-shine.html): Qonto ou Shine ? Comparatif 2027 des deux comptes pro : tarifs, facturation, cible (PME vs indépendants).
 - [Vivid Business ou Qonto 2027 : prix, trésorerie, cashback, lequel choisir](https://selectum.fr/comparatifs/qonto-vs-vivid-business.html): Vivid Business ou Qonto : comparaison critère par critère (prix, virements, trésorerie rémunérée, cashback, sous-comptes, dépôt de capital) et coût…
-- [Shine ou Blank ? Comparatif 2027](https://selectum.fr/comparatifs/shine-vs-blank.html): Shine vs Blank : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Shine et Blank.
 - [Shine ou Finom ? Comparatif 2027](https://selectum.fr/comparatifs/shine-vs-finom.html): Shine vs Finom : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Shine et Finom.
 - [Wise ou N26 ? Comparatif 2027](https://selectum.fr/comparatifs/wise-vs-n26.html): Wise vs N26 : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Wise et N26.
 - [Wise ou Remitly ? Comparatif 2027](https://selectum.fr/comparatifs/wise-vs-remitly.html): Wise vs Remitly : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Wise et Remitly.
@@ -213,7 +209,9 @@ Les pages sont en HTML statique : tableaux de prix, simulations et questions-ré
 - [Meilleur expert-comptable en ligne 2027 : comparatif de 6 cabinets](https://selectum.fr/comparatifs/expert-comptable-en-ligne.html): Comparatif 2027 des experts-comptables en ligne : Dougs, L-Expert-Comptable.com, Ça Compte Pour Moi, Keobiz, Clementine, LegalPlace. Tarifs par…
 - [Expert-comptable en ligne pour SASU et EURL 2027 : coût annuel et comparatif](https://selectum.fr/comparatifs/expert-comptable-en-ligne-sasu.html): Quel expert-comptable en ligne pour une SASU ou une EURL ? Coût annuel de 6 cabinets, formules, formalités annuelles, paie du dirigeant. Relevé le 23…
 - [Expert-comptable en ligne LMNP et SCI 2027 : tarifs et comparatif](https://selectum.fr/comparatifs/expert-comptable-lmnp.html): Quel expert-comptable en ligne pour une location meublée (LMNP) ou une SCI ? Dougs dès 39 € HT, Keobiz et Ça Compte Pour Moi dès 49 € HT. Relevé le…
+- [Dougs vs Ça Compte Pour Moi 2027 : quel expert-comptable en ligne choisir ?](https://selectum.fr/comparatifs/dougs-vs-ca-compte-pour-moi.html): Dougs ou Ça Compte Pour Moi : prix, coût annuel, TVA, interlocuteur dédié, engagement, paie. Tarifs officiels relevés le 23 décembre 2026.
 - [Dougs vs Keobiz 2027 : quel expert-comptable en ligne choisir ?](https://selectum.fr/comparatifs/dougs-vs-keobiz.html): Dougs ou Keobiz : prix, coût annuel complet, TVA, interlocuteur dédié, engagement, paie. Tarifs officiels relevés le 23 décembre 2026.
+- [Dougs vs L-Expert-Comptable.com 2027 : quel expert-comptable en ligne choisir ?](https://selectum.fr/comparatifs/dougs-vs-l-expert-comptable.html): Dougs ou L-Expert-Comptable.com : prix, coût annuel, TVA, interlocuteur dédié, engagement, paie. Tarifs officiels relevés le 23 décembre 2026.
 
 ## Domiciliation d'entreprise
 

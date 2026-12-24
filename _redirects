@@ -56,7 +56,7 @@
 /go/qonto              https://lb.affilae.com/r/?p=5ce4f2a2b6302009e29d84f3&af=3786&lp=https%3A%2F%2Fqonto.com%2Ffr%2Fopen-an-account%3Futm_medium%3Daffilaefr%26utm_source%3Daffiliate%26utm_campaign%3Dselectum 302
 /go/qonto-tpe          https://lb.affilae.com/r/?p=5ce4f2a2b6302009e29d84f3&af=3786&lp=https%3A%2F%2Fqonto.com%2Ffr%2Fpayment-methods%2Fpos%3Futm_medium%3Daffilaefr%26utm_source%3Daffiliate%26utm_campaign%3Dselectum 302
 /go/shine              https://www.shine.fr/ 302
-/go/blank              https://www.blank.app/ 302
+/go/blank              /comparatifs/comptes-pro.html 302
 /go/pixpay             https://pixpay.fr/ 302
 /go/kard               https://www.kard.eu/ 302
 /go/wise               https://wise.com/fr/ 302
@@ -260,7 +260,7 @@
 /go/pcloud             https://www.pcloud.com/fr/ 302
 /go/protonmail         https://proton.me/fr/mail 302
 /go/dougs              https://www.dougs.fr/ 302
-/go/keobiz             https://www.keobiz.fr/ 302
+/go/keobiz             https://www.keobiz.fr/programme-affiliation-keobiz-2/?utm_campaign=affilie1058&utm_medium=lp&utm_source=affilie&ae=1058 302
 /go/abby               https://abby.fr/ 302
 /go/freebe             https://www.freebe.me/ 302
 /go/decla              https://www.decla.fr/ 302
@@ -479,3 +479,5 @@
 /go/ca-compte-pour-moi https://www.cacomptepourmoi.fr/ 302
 /go/clementine         https://www.clementine.fr/ 302
 /go/legalplace-compta  https://www.legalplace.fr/tarifs/comptabilite 302
+/comparatifs/meilleur-compte-pro.html  /comparatifs/comptes-pro.html 301
+/comparatifs/meilleur-compte-pro  /comparatifs/comptes-pro.html 301

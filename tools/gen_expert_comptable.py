@@ -115,7 +115,8 @@ CABINETS = [
          limites=["Formalités juridiques annuelles en option : 420 € HT par exercice.", "Comptable dédié à partir de Business (dès 99 € HT).", "TVA mensuelle facturée 25 € HT par mois en plus.", "Plateforme agréée de facturation électronique à 5 € HT par mois avec Basique et Business."],
          t=(8, "948 € + 420 € de formalités = 1 368 € par an"), p=(8.5, "7 points sur 10 : bilan, TVA, paie, logiciel, facturation électronique, création, immobilier"),
          s=(8, "téléphone, Trustpilot 4,6 ; pas de tchat indiqué, comptable dédié à partir de Business"), c=(10, "grille par secteur, Ordre, sans engagement, satisfait ou remboursé 3 mois")),
-    dict(nom="Keobiz", slug="keobiz", go="/go/keobiz", url="https://www.keobiz.fr/", logo="keobiz.png", source="https://www.keobiz.fr/nos-tarifs/",
+    dict(nom="Keobiz", slug="keobiz", go="/go/keobiz", url="https://www.keobiz.fr/programme-affiliation-keobiz-2/?utm_campaign=affilie1058&utm_medium=lp&utm_source=affilie&ae=1058",   # lien d'affiliation de Hugues (24/12/2026)
+         logo="keobiz.png", source="https://www.keobiz.fr/nos-tarifs/",
          accroche="Cabinet hybride sur Pennylane : chargé de mission dédié et TVA télédéclarée dès 89 € HT par mois, contrat conclu pour un exercice.",
          pilule="Dès 89 € HT par mois", atouts=["Chargé de mission dédié", "Création offerte", "Pennylane"],
          societe=[("Easy", "dès 89 €", "Bilan validé par un expert-comptable, télédéclaration de la TVA, de la CFE, de l'IS et des revenus de capitaux mobiliers, chargé de mission, portail Keobiz."),
@@ -204,8 +205,10 @@ def logo(c, cls):
     if c["logo"]:
         return '<div class="%s"><img width="104" height="60" src="/assets/logos/%s" alt="%s" loading="lazy" style="object-fit:contain;"></div>' % (cls, c["logo"], c["nom"])
     return '<div class="%s"><span style="font-weight:800;font-size:%s;color:var(--gray-900);text-align:center;line-height:1.2;">%s</span></div>' % (cls, ".72rem" if len(c["nom"]) > 14 else ".9rem", c["nom"].replace("-Comptable.com", "-<wbr>Comptable<wbr>.com"))
+AVIS_SLUG = {"legalplace": "legalplace-comptabilite"}      # /avis/legalplace.html existe déjà (création d'entreprise)
+NOM_AVIS = {"legalplace": "LegalPlace Comptabilité"}
 def lien_avis(c):
-    return "/avis/%s.html" % c["slug"] if c["slug"] in ("dougs", "keobiz") else None
+    return "/avis/%s.html" % AVIS_SLUG.get(c["slug"], c["slug"])
 def nomlie(c):
     return '<a href="%s">%s</a>' % (lien_avis(c), c["nom"]) if lien_avis(c) else c["nom"]
 def cta(c, txt=None):
@@ -237,9 +240,11 @@ def t_avis(cabs=None):
 def sources(cabs=None):
     return ('<h2 id="sources">📑 Sources</h2>\n<p style="color:var(--gray-600);font-size:.9rem;">Tarifs relevés sur les <strong>pages de tarifs officielles</strong> des cabinets le <strong>%s</strong>, hors taxes et hors promotions. Les prix affichés « dès » dépendent de l\'activité et du volume : demandez un devis avant de signer la lettre de mission.</p>\n<ul style="color:var(--gray-600);font-size:.9rem;">%s</ul>'
             % (DATE, "".join('<li>%s — <a href="%s" target="_blank" rel="nofollow noopener">page de tarifs</a></li>' % (c["nom"], c["source"]) for c in (cabs or CABINETS))))
+DUELS = [("dougs", "ca-compte-pour-moi"), ("dougs", "l-expert-comptable")]
+def p_duel(a, b): return "/comparatifs/%s-vs-%s.html" % (a["slug"], b["slug"])
 def cocon(sauf=None):
     l = [(COMP, "Comparatif des experts-comptables en ligne"), (P_PRIX, "Prix d'un expert-comptable en ligne"), (P_SASU, "Expert-comptable pour SASU et EURL"), (P_LMNP, "Expert-comptable pour LMNP et SCI"),
-         (P_DUEL, "Dougs ou Keobiz"), ("/avis/dougs.html", "Avis Dougs"), ("/avis/keobiz.html", "Avis Keobiz"), ("/comparatifs/logiciels-comptabilite.html", "Logiciels de comptabilité"), ("/comparatifs/logiciel-paie.html", "Logiciels de paie"), ("/comparatifs/comptes-pro.html", "Comptes pro")]
+         (P_DUEL, "Dougs ou Keobiz")] + [(p_duel(PAR[a], PAR[b]), "%s ou %s" % (PAR[a]["nom"], PAR[b]["nom"])) for a, b in DUELS] + [(lien_avis(c), "Avis " + c["nom"]) for c in CABINETS] + [("/comparatifs/logiciels-comptabilite.html", "Logiciels de comptabilité"), ("/comparatifs/logiciel-paie.html", "Logiciels de paie"), ("/comparatifs/comptes-pro.html", "Comptes pro")]
     return '<div class="rel-links"><h2>Pour aller plus loin</h2><div class="rel-list">%s</div></div>' % chips([x for x in l if x[0] != sauf])
 
 
@@ -488,17 +493,60 @@ def page_duel():
            "Dougs ou Keobiz : prix, coût annuel complet, TVA, interlocuteur dédié, engagement, paie. Tarifs officiels relevés le %s." % DATE, corps, faq)
 
 
+def entree(c): return c.get("soc") or "%s %s HT par mois" % (c["societe"][0][0], c["societe"][0][1])
+def annuel_txt(c):
+    return "%s (%s)%s" % (eur(cout_annuel(c)), c["annuel"][0], ", " + c["incomplet"] if c.get("incomplet") else "")
+def duel(a, b):
+    """Duel généré à partir des seules données relevées ; aucun écart de prix n'est affirmé si un coût annuel est incomplet."""
+    A, B = a["nom"], b["nom"]
+    crit = [("Note Selectum", fr(a["note"]) + "/10", fr(b["note"]) + "/10"), ("Prix d'entrée pour une société", entree(a), entree(b)),
+            ("Entreprise individuelle", a["ei"], b["ei"]), ("Location meublée, SCI", a["immo"], b["immo"]),
+            ("Coût annuel d'une société de services", annuel_txt(a), annuel_txt(b)),
+            ("Déclarations de TVA", a["tva"], b["tva"]), ("Conseil", a["conseil"], b["conseil"]), ("Interlocuteur dédié", a["dedie"], b["dedie"]),
+            ("Formalités annuelles", a["juridique"], b["juridique"]), ("Paie", a["paie"], b["paie"]), ("Logiciel", a["logiciel"], b["logiciel"]),
+            ("Engagement", a["engagement"], b["engagement"]), ("Essai", a["essai"], b["essai"]), ("Avis clients", a["avis"], b["avis"])]
+    ca, cb = plat(eur(cout_annuel(a))), plat(eur(cout_annuel(b)))
+    if a.get("incomplet") or b.get("incomplet"):
+        inc, comp = (a, b) if a.get("incomplet") else (b, a)
+        cher = ("Le forfait %s de %s revient à %s HT par an, %s ; %s de %s revient à %s HT, formalités annuelles comprises. "
+                "La comparaison n'est complète qu'une fois connu le prix des formalités annuelles chez %s : il n'est pas affiché pour cette offre."
+                % (inc["annuel"][0], inc["nom"], plat(eur(cout_annuel(inc))), inc["incomplet"], comp["annuel"][0], comp["nom"], plat(eur(cout_annuel(comp))), inc["nom"]))
+        bref = ("<strong>%s</strong> (%s/10) : %s <strong>%s</strong> (%s/10) : %s Sur un an, %s revient à %s HT formalités comprises ; %s à %s, %s."
+                % (A, fr(a["note"]), a["accroche"], B, fr(b["note"]), b["accroche"], comp["nom"], eur(cout_annuel(comp)), inc["nom"], eur(cout_annuel(inc)), inc["incomplet"]))
+    else:
+        moins, plus = (a, b) if cout_annuel(a) <= cout_annuel(b) else (b, a)
+        cher = ("%s. Pour une société de services sans salarié, avec l'approbation des comptes et le dépôt au greffe, %s %s revient à %s HT par an et %s %s à %s."
+                % (moins["nom"], moins["nom"], moins["annuel"][0], plat(eur(cout_annuel(moins))), plus["nom"], plus["annuel"][0], plat(eur(cout_annuel(plus)))))
+        bref = ("<strong>%s</strong> (%s/10) : %s <strong>%s</strong> (%s/10) : %s Sur un an, pour une société de services, formalités comprises : %s chez %s, %s chez %s."
+                % (A, fr(a["note"]), a["accroche"], B, fr(b["note"]), b["accroche"], eur(cout_annuel(a)), A, eur(cout_annuel(b)), B))
+    faq = [("%s ou %s : lequel est le moins cher ?" % (A, B), cher),
+           ("Y a-t-il un engagement chez %s et chez %s ?" % (A, B), "%s : %s %s : %s" % (A, a["engagement"], B, b["engagement"])),
+           ("Qui déclare la TVA chez %s et chez %s ?" % (A, B), "%s : %s. %s : %s." % (A, a["tva"][0].lower() + a["tva"][1:], B, b["tva"][0].lower() + b["tva"][1:])),
+           ("%s ou %s avec des salariés ?" % (A, B), "%s : %s. %s : %s." % (A, a["paie"][0].lower() + a["paie"][1:], B, b["paie"][0].lower() + b["paie"][1:]))]
+    path = p_duel(a, b)
+    corps = (intro(bref)
+             + '<h2 id="tableau">%s et %s en un tableau</h2>\n' % (A, B) + table(["Critère", A, B], [["<strong>%s</strong>" % x, y, z] for x, y, z in crit])
+             + '\n<h2 id="formules">Les formules</h2>\n<h3>%s</h3>\n' % A + table(["Formule", "Prix / mois HT", "Ce qu'elle comprend"], [["<strong>%s</strong>" % f[0], f[1], f[2]] for f in a["societe"]])
+             + '\n<h3>%s</h3>\n' % B + table(["Formule", "Prix / mois HT", "Ce qu'elle comprend"], [["<strong>%s</strong>" % f[0], f[1], f[2]] for f in b["societe"]])
+             + '\n<h2 id="cout">Le coût sur un an</h2>\n' + t_annuel([a, b])
+             + '\n<h2 id="choisir">Lequel choisir ?</h2>\n<p><strong>Choisissez %s</strong> %s.</p><p><strong>Choisissez %s</strong> %s.</p>' % (A, a["pour"], B, b["pour"])
+             + '\n<p style="text-align:center;margin:22px 0;"><a href="%s" class="btn-green" target="_blank" rel="sponsored nofollow noopener" style="display:inline-block;padding:12px 24px;margin:4px;">Voir %s →</a> <a href="%s" class="btn-green" target="_blank" rel="sponsored nofollow noopener" style="display:inline-block;padding:12px 24px;margin:4px;">Voir %s →</a></p>\n' % (a["go"], A, b["go"], B)
+             + sources([a, b]) + "\n" + cocon(path))
+    annexe(path, [("Accueil", "/"), ("Comparatifs", "/comparaisons.html"), ("Expert-comptable en ligne", COMP)], "%s vs %s : quel expert-comptable en ligne choisir ?" % (A, B), "%s vs %s 2027 : quel expert-comptable en ligne choisir ?" % (A, B),
+           "%s ou %s : prix, coût annuel, TVA, interlocuteur dédié, engagement, paie. Tarifs officiels relevés le %s." % (A, B, DATE), corps, faq)
+
+
 def page_avis(c):
     n = c["nom"]
     rang = CABINETS.index(c) + 1
-    faq = [("Combien coûte %s ?" % n, "Pour une société : %s par mois, hors taxes. %s. %s. Prix relevés le %s." % (" · ".join("%s %s" % (f[0], f[1]) for f in c["societe"]), c["ei"], c["immo"], DATE)),
+    faq = [("Combien coûte %s ?" % n, "%s : %s par mois, hors taxes. %s. %s. Prix relevés le %s." % ("Offres" if c.get("soc") else "Pour une société", " · ".join("%s %s" % (f[0], f[1]) for f in c["societe"]), c["ei"], c["immo"], DATE)),
            ("Y a-t-il un engagement chez %s ?" % n, c["engagement"]),
            ("Les formalités annuelles sont-elles comprises chez %s ?" % n, c["juridique"] + "."),
            ("%s fait-il les fiches de paie ?" % n, "Oui, en plus du forfait comptable : %s." % (c["paie"][0].lower() + c["paie"][1:])),
            ("Pour qui %s est-il adapté ?" % n, "%s convient %s." % (n, c["pour"]))]
     corps = (intro("%s Note Selectum : <strong>%s/10</strong>, %d<sup>e</sup> sur %d dans notre <a href=\"%s\">comparatif des experts-comptables en ligne</a>." % (c["accroche"], fr(c["note"]), rang, len(CABINETS), COMP) if rang > 1
                    else "%s Note Selectum : <strong>%s/10</strong>, premier de notre <a href=\"%s\">comparatif des experts-comptables en ligne</a>." % (c["accroche"], fr(c["note"]), COMP))
-             + '<h2 id="tarifs">Tarifs %s pour une société (vérifiés le %s)</h2>\n' % (n, DATE) + table(["Formule", "Prix / mois HT", "Ce qu'elle comprend"], [["<strong>%s</strong>" % f[0], f[1], f[2]] for f in c["societe"]])
+             + '<h2 id="tarifs">Tarifs %s%s (vérifiés le %s)</h2>\n' % (n, "" if c.get("soc") else " pour une société", DATE) + table(["Formule", "Prix / mois HT", "Ce qu'elle comprend"], [["<strong>%s</strong>" % f[0], f[1], f[2]] for f in c["societe"]])
              + '\n<h2 id="statuts">Les autres statuts</h2>\n' + table(["Statut", "Tarif"], [["<strong>Entreprise individuelle, profession libérale</strong>", c["ei"]], ["<strong>Location meublée, SCI</strong>", c["immo"]]])
              + '\n<h2 id="cout">Ce que coûte vraiment %s sur un an</h2>\n<p>Pour une SASU ou une EURL de prestation de services à la TVA, sans salarié, avec le bilan, la TVA, l\'approbation des comptes et le dépôt au greffe :</p>\n' % n + t_annuel([c])
              + '\n<p style="color:var(--gray-600);font-size:.9rem;">Comparaison avec les autres cabinets : <a href="%s#cout-annuel">coût annuel complet</a>.</p>' % COMP
@@ -508,9 +556,10 @@ def page_avis(c):
              + '\n<h2 id="avis">Points forts et limites</h2>\n<p><strong>Points forts</strong></p><ul>%s</ul><p><strong>Limites</strong></p><ul>%s</ul>' % ("".join("<li>%s</li>" % x for x in c["forts"]), "".join("<li>%s</li>" % x for x in c["limites"]))
              + '\n<h2 id="clients">Avis clients</h2><p>%s. Notes relevées le %s.%s Contact : %s.</p>\n' % (c["avis"], DATE_AVIS, " %s." % c["clients"] if c["clients"] else "", c["canaux"].lower()) + cta(c)
              + '\n<h2 id="alternatives">Les alternatives</h2>\n' + table(["Cabinet", "Note", "À retenir"], [["<strong>%s</strong>" % nomlie(x), fr(x["note"]) + "/10", x["accroche"]] for x in CABINETS if x is not c])
-             + '\n<p style="color:var(--gray-600);font-size:.9rem;">Source : <a href="%s" target="_blank" rel="nofollow noopener">page de tarifs %s</a>, relevée le %s. Prix HT.</p>\n' % (c["source"], n, DATE) + cocon("/avis/%s.html" % c["slug"]))
-    annexe("/avis/%s.html" % c["slug"], [("Accueil", "/"), ("Avis", "/avis.html"), ("Expert-comptable en ligne", COMP)], "Avis %s : tarifs réels, engagement et formalités" % n, "Avis %s 2027 : tarifs réels, coût annuel et engagement" % n,
-           "Avis %s : %s Note %s/10. Tarifs relevés le %s." % (n, plat(c["accroche"]), fr(c["note"]), DATE), corps, faq)
+             + '\n<p style="color:var(--gray-600);font-size:.9rem;">Source : <a href="%s" target="_blank" rel="nofollow noopener">page de tarifs %s</a>, relevée le %s. Prix HT.</p>\n' % (c["source"], n, DATE) + cocon(lien_avis(c)))
+    na = NOM_AVIS.get(c["slug"], n)
+    annexe(lien_avis(c), [("Accueil", "/"), ("Avis", "/avis.html"), ("Expert-comptable en ligne", COMP)], "Avis %s : tarifs réels, engagement et formalités" % na, "Avis %s 2027 : tarifs réels, coût annuel et engagement" % na,
+           "Avis %s : %s Note %s/10. Tarifs relevés le %s." % (na, plat(c["accroche"]), fr(c["note"]), DATE), corps, faq)
 
 
 # ------------------------------------------------------------------ menu, hubs, redirections
@@ -531,6 +580,17 @@ def maillage():
     m = re.search(r'<a href="/comparatifs/payfit-vs-macompta-paie\.html" class="hub-item">.*?</a>\n?', t, re.S)
     if m and 'href="%s"' % P_DUEL not in t:
         open(f, "w", encoding="utf-8").write(t[:m.end()] + '<a href="%s" class="hub-item">Dougs <span>vs</span> Keobiz</a>\n' % P_DUEL + t[m.end():])
+    t = open(f, encoding="utf-8").read()
+    for x, y in DUELS:
+        p = p_duel(PAR[x], PAR[y])
+        if 'href="%s"' % p not in t:
+            ancre = '<a href="%s" class="hub-item">Dougs <span>vs</span> Keobiz</a>\n' % P_DUEL
+            t = t.replace(ancre, ancre + '<a href="%s" class="hub-item">%s <span>vs</span> %s</a>\n' % (p, PAR[x]["nom"], PAR[y]["nom"]), 1)
+    open(f, "w", encoding="utf-8").write(t)
+    f = "avis.html"; t = open(f, encoding="utf-8").read()
+    ancre = '<a href="/avis/malibou.html" class="hub-item">Avis malibou</a>\n'
+    ajout = "".join('<a href="%s" class="hub-item">Avis %s</a>\n' % (lien_avis(c), NOM_AVIS.get(c["slug"], c["nom"])) for c in CABINETS if 'href="%s"' % lien_avis(c) not in t)
+    if ajout and ancre in t: open(f, "w", encoding="utf-8").write(t.replace(ancre, ancre + ajout, 1))
     # liens depuis les comparatifs voisins
     for f, ancre in (("comparatifs/logiciels-comptabilite.html", "logiciels de comptabilité"), ("comparatifs/logiciel-paie.html", "logiciels de paie")):
         t = open(f, encoding="utf-8").read()
@@ -544,7 +604,7 @@ def maillage():
         if not re.search(r"^%s\s" % re.escape(c["go"]), t, re.M): t = t.rstrip("\n") + "\n%-22s %s 302\n" % (c["go"], c["url"])
     open(f, "w", encoding="utf-8").write(t)
     f = "sitemap.xml"; t = open(f, encoding="utf-8").read()
-    for p in (COMP, P_PRIX, P_SASU, P_LMNP, P_DUEL):
+    for p in [COMP, P_PRIX, P_SASU, P_LMNP, P_DUEL] + [p_duel(PAR[x], PAR[y]) for x, y in DUELS] + [lien_avis(c) for c in CABINETS]:
         if "<loc>%s%s</loc>" % (BASE, p) not in t and "<loc>%s%s</loc>" % (BASE, p[:-5]) not in t:
             modele = re.search(r"<url>\s*<loc>%s/comparatifs/logiciel-paie(\.html)?</loc>.*?</url>" % re.escape(BASE), t, re.S)
             ext = modele.group(1) or ""
@@ -555,6 +615,8 @@ def maillage():
 
 if __name__ == "__main__":
     for _ in range(2):          # deux passes : le menu ajouté par maillage() est repris dans les pages générées
-        build_comparatif(); page_prix(); page_sasu(); page_lmnp(); page_duel(); page_avis(D); page_avis(K)
+        build_comparatif(); page_prix(); page_sasu(); page_lmnp(); page_duel()
+        for c in CABINETS: page_avis(c)
+        for x, y in DUELS: duel(PAR[x], PAR[y])
         n = maillage()
     print("expert-comptable en ligne : " + " · ".join("%s %s" % (c["nom"], fr(c["note"])) for c in CABINETS))

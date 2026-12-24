@@ -14,7 +14,6 @@ import json, re
 MAIN = "comparatifs/comptes-pro.html"
 DATE = "22 décembre 2026"
 FILLES = {
-    "comparatifs/meilleur-compte-pro.html": None,
     "comparatifs/banque-pro-en-ligne.html": None,
     "comparatifs/compte-pro-auto-entrepreneur.html": "ae",
     "comparatifs/compte-pro-sasu.html": "societe",

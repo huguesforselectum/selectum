@@ -98,6 +98,47 @@ QUESTIONS = [
     ("Quel compte pro accepte les espèces et les chèques ?", "Pro by Crédit Agricole accepte les dépôts de chèques et d'espèces en agence : 2 € par dépôt avec Liberté, sans frais dès Essentiel. Hello bank! Pro passe par les automates et les agences BNP Paribas. Shine accepte les espèces contre 2 à 5 % du dépôt et les chèques à 2 € HT (5 € en Free). "
      "Qonto encaisse les chèques (2 € l'unité au-delà du forfait). Les grilles de Revolut Business, Vivid Business et L by LCL Pro ne prévoient ni chèques ni espèces."),
 ]
+# ---- 5. Les classements des autres comparateurs, lus sur leurs pages le 24/12/2026 (ordre de leur page, quatre premiers)
+DATE_AUTRES = "24 décembre 2026"
+AUTRES = [
+    ("Tool Advisor", "https://tool-advisor.fr/blog/banque-pro-en-ligne/", ["Qonto", "Shine", "Indy", "Hello bank! Pro"]),
+    ("independant.io (EURL)", "https://independant.io/banque-pro-eurl/", ["Qonto", "Shine", "Hello bank! Pro", "Finom"]),
+    ("Détective Banque (sociétés)", "https://www.detective-banque.fr/meilleures-banques-en-ligne-pour-professionnels/", ["Vivid Business", "Qonto", "L by LCL Pro", "Shine"]),
+    ("PayFit", "https://payfit.com/fr/fiches-pratiques/meilleurs-comptes-pro-2024/", ["Shine", "Qonto", "Hello bank! Pro", "Revolut Business"]),
+    ("Digitiz", "https://digitiz.fr/banques-en-ligne-professionnelles/", ["Indy", "Shine", "Qonto", "Revolut Business"]),
+    ("Moneyradar", "https://moneyradar.org/banque/meilleure-banque-pro/", ["Finom", "Shine", "Revolut Business", "Qonto"]),
+]
+# Notes Trustpilot lues le 24/12/2026 : (compte, note, nombre d'avis, périmètre de la page).
+# Non publiées tant que Hugues n'a pas tranché (L by LCL Pro : 2,5 sur 50 avis ; Crédit Agricole : 2,3, toute la banque).
+TRUSTPILOT_PUBLIE = False
+TRUSTPILOT = [
+    ("Qonto", "4,8", "64 000", "page Qonto"), ("Finom", "4,8", "17 000", "page Finom"), ("Vivid Business", "4,7", "32 000", "page Vivid, particuliers et professionnels"),
+    ("Revolut Business", "4,7", "517 000", "page Revolut, particuliers et professionnels"), ("Shine", "4,6", "8 000", "page Shine"),
+    ("Wise Business", "4,3", "309 000", "page Wise, particuliers et professionnels"), ("Wallester Business", "4,2", "310", "page Wallester"),
+    ("Hello bank! Pro", "4,1", "10 000", "page Hello bank! France, particuliers et professionnels"), ("L by LCL Pro", "2,5", "50", "page L by LCL Pro"),
+    ("Pro by Crédit Agricole", "2,3", "5 000", "page Crédit Agricole, toute la banque ; pas de page propre à l'offre"), ("Manager.one", "2,3", "32", "page Manager.one"),
+    ("Memo Bank", "2,9", "2", "page Memo Bank"),
+]
+
+
+def autres():
+    cites = {}
+    for _, _, top in AUTRES:
+        for n in top: cites[n] = cites.get(n, 0) + 1
+    partout = [n for n, k in cites.items() if k == len(AUTRES)]
+    rares = sorted(((n, k) for n, k in cites.items() if n in ("Pro by Crédit Agricole", "L by LCL Pro", "Vivid Business", "Finom", "Revolut Business")), key=lambda x: -x[1])
+    h = ('      <h3>5. Ce que classent les autres comparateurs</h3>\n'
+         '      <p>Pour situer notre classement, nous avons relevé les quatre premiers comptes de six autres comparatifs, dans l\'ordre de leur page, le %s.</p>\n      ' % DATE_AUTRES
+         + table(["Comparatif", "1<sup>er</sup>", "2<sup>e</sup>", "3<sup>e</sup>", "4<sup>e</sup>"],
+                 [['<a href="%s" target="_blank" rel="nofollow noopener">%s</a>' % (u, n)] + top for n, u, top in AUTRES], True)
+         + '      <p>%s figurent dans les quatre premiers des six classements. %s. Pro by Crédit Agricole n\'apparaît dans les quatre premiers d\'aucun des six : chacun pondère ses critères à sa façon, et notre barème est détaillé dans la <a href="/methodologie.html">méthodologie</a>.</p>\n'
+         % (" et ".join(partout), " ; ".join("%s y figure %s" % (n, "une fois" if k == 1 else "%d fois" % k) for n, k in rares)))
+    if TRUSTPILOT_PUBLIE:
+        h += ('      <p><strong>Les notes des clients sur Trustpilot</strong>, relevées le %s :</p>\n      ' % DATE_AUTRES
+              + table(["Compte", "Note sur 5", "Nombre d'avis", "Page notée"], [["<strong>%s</strong>" % a, b, "environ " + c if len(c) > 3 else c, d] for a, b, c, d in TRUSTPILOT], True))
+    return h
+
+
 # ---- Tableau détaillé : cases complétées (colonne, contenu)
 CASES = {
     "Finom": {"Encaissement": "Lien de paiement intégré à chaque facture", "Dépôt de capital": "Offre « Sociétés en formation » ; prix non affiché",
@@ -136,6 +177,7 @@ def section():
         '      <h3>4. Compte par compte : à savoir avant d\'ouvrir</h3>\n'
         % (best[0], eur(round((interets(best) - best[1] * 12) - (interets(last) - last[1] * 12), 2)), last[0])
         + "".join('      <p><strong>%s.</strong> %s <strong>Pour qui :</strong> %s</p>\n' % f for f in FICHES)
+        + autres()
         + "      <!--/cp-analyse-->\n")
 
 
@@ -178,6 +220,9 @@ def main():
         m = re.search(r'<div class="faq"><h2>❓ Questions fréquentes</h2>', t)
         t = t[:m.end()] + "".join('<div class="faq-item"><div class="faq-question">%s <span>+</span></div><div class="faq-answer">%s</div></div>' % x for x in ajout) + t[m.end():]
         t = C.faq_ld(t, [(a, re.sub(r"<[^>]+>", "", b)) for a, b in ajout])
+    # titre de la page : les trois premiers du classement
+    t = t.replace("Comparatif (Qonto, Shine, Finom)", "Comparatif (Qonto, Pro by CA, Revolut)")
+    t = t.replace("Comparatif (Qonto, Pro by Crédit Agricole, Revolut)", "Comparatif (Qonto, Pro by CA, Revolut)")
     open(MAIN, "w", encoding="utf-8").write(t)
 
     # avis Qonto : statut mis à jour d'après la page de tarifs de Qonto

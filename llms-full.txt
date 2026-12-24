@@ -153,7 +153,7 @@ Les pages sont en HTML statique : tableaux de prix, simulations et questions-ré
 
 ### Comparatifs et duels
 
-- [Meilleur Compte Pro 2027 : Comparatif (Qonto, Shine, Finom)](https://selectum.fr/comparatifs/comptes-pro.html): Comparatif des meilleurs comptes pro en ligne 2027 : 11 comptes pro comparés (Qonto, Shine, Finom, Revolut Business, Vivid, Hello bank! Pro…) : formules, virements, cartes, dépôt de capital, coût par profil.
+- [Meilleur Compte Pro 2027 : Comparatif (Qonto, Pro by CA, Revolut)](https://selectum.fr/comparatifs/comptes-pro.html): Comparatif des meilleurs comptes pro en ligne 2027 : 11 comptes pro comparés (Qonto, Shine, Finom, Revolut Business, Vivid, Hello bank! Pro…) : formules, virements, cartes, dépôt de capital, coût par profil.
 - [Alternative à Qonto : les meilleures options 2027](https://selectum.fr/comparatifs/alternative-qonto.html): Quelles alternatives à Qonto en 2027 ? Notre sélection comparée selon les frais, les fonctionnalités et le support, avec avis détaillés.
 - [Alternative à Revolut Business : les meilleures options 2027](https://selectum.fr/comparatifs/alternative-revolut-business.html): Quelles alternatives à Revolut Business en 2027 ? Notre sélection comparée selon les frais, les fonctionnalités et le support, avec avis détaillés.
 - [Alternative à Shine : les meilleures options 2027](https://selectum.fr/comparatifs/alternative-shine.html): Quelles alternatives à Shine en 2027 ? Notre sélection comparée selon les frais, les fonctionnalités et le support, avec avis détaillés.
@@ -162,14 +162,10 @@ Les pages sont en HTML statique : tableaux de prix, simulations et questions-ré
 - [Compte pro le moins cher 2027 : coût réel de 5 à 200 opérations](https://selectum.fr/comparatifs/compte-pro-moins-cher.html): Compte pro le moins cher : coût mensuel de 11 comptes selon le nombre d'opérations (Vivid Business, Shine, Qonto, L by LCL Pro, Revolut Business…), seuils et frais annexes.
 - [Compte pro pour SAS : le comparatif 2027](https://selectum.fr/comparatifs/compte-pro-sas.html): Pour une SAS, il faut un compte professionnel capable de gérer plusieurs associés, le dépôt de capital et les accès multi-utilisateurs. Voici notre sé…
 - [Compte pro pour SASU : le comparatif 2027](https://selectum.fr/comparatifs/compte-pro-sasu.html): En SASU, le compte professionnel est indispensable dès la création : il sert au dépôt du capital social et à l'obtention du certificat de dépôt exigé …
-- [Meilleur compte pro 2027 : le classement](https://selectum.fr/comparatifs/meilleur-compte-pro.html): Quel est le meilleur compte professionnel en 2027 ? Nous avons classé les acteurs selon les tarifs, l'application, les outils de gestion et le support…
-- [Blank ou Finom ? Comparatif 2027](https://selectum.fr/comparatifs/blank-vs-finom.html): Blank vs Finom : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Blank et Finom.
 - [Indy vs Tiime 2027 : quel logiciel de gestion choisir ?](https://selectum.fr/comparatifs/indy-vs-tiime.html): Indy ou Tiime ? Comparatif 2027 : facturation, comptabilité, compte pro et lien avec l'expert-comptable.
-- [Qonto ou Blank ? Comparatif 2027](https://selectum.fr/comparatifs/qonto-vs-blank.html): Qonto vs Blank : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Qonto et Blank.
 - [Qonto ou Finom ? Comparatif 2027](https://selectum.fr/comparatifs/qonto-vs-finom.html): Qonto vs Finom : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Qonto et Finom.
 - [Qonto vs Shine 2027 : quel compte pro choisir ?](https://selectum.fr/comparatifs/qonto-vs-shine.html): Qonto ou Shine ? Comparatif 2027 des deux comptes pro : tarifs, facturation, cible (PME vs indépendants).
 - [Vivid Business ou Qonto 2027 : prix, trésorerie, cashback, lequel choisir](https://selectum.fr/comparatifs/qonto-vs-vivid-business.html): Vivid Business ou Qonto : comparaison critère par critère (prix, virements, trésorerie rémunérée, cashback, sous-comptes, dépôt de capital) et coût selon le profil.
-- [Shine ou Blank ? Comparatif 2027](https://selectum.fr/comparatifs/shine-vs-blank.html): Shine vs Blank : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Shine et Blank.
 - [Shine ou Finom ? Comparatif 2027](https://selectum.fr/comparatifs/shine-vs-finom.html): Shine vs Finom : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Shine et Finom.
 - [Wise ou N26 ? Comparatif 2027](https://selectum.fr/comparatifs/wise-vs-n26.html): Wise vs N26 : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Wise et N26.
 - [Wise ou Remitly ? Comparatif 2027](https://selectum.fr/comparatifs/wise-vs-remitly.html): Wise vs Remitly : comparatif complet 2027. Frais, services, avis et offres comparés pour vous aider à choisir entre Wise et Remitly.
@@ -187,7 +183,6 @@ Les pages sont en HTML statique : tableaux de prix, simulations et questions-ré
 
 ### Guides
 
-- [Blank : comment ça marche ? Guide complet 2027](https://selectum.fr/guides/blank.html): Guide Blank 2027 : comment créer un compte, fonctionnement, frais, sécurité et conseils. Tout savoir sur Blank (comptes pro) avant de vous lancer.
 - [Cartes d'entreprise et gestion des dépenses d'équipe en 2027](https://selectum.fr/guides/carte-entreprise-debit-ou-depenses-equipe.html): Cartes entreprise en 2027 : cartes multiples, plafonds, suivi des notes de frais. Le guide pour gérer les dépenses d'équipe.
 - [Comment choisir sa banque pro en 2027 ?](https://selectum.fr/guides/comment-choisir-sa-banque-pro.html): Comment choisir une banque pro en 2027 : frais, services, dépôt de capital, comptabilité. Les critères clairs pour le compte pro d'une entreprise ou d'un indépendant.
 - [Comment devenir auto-entrepreneur en 2027 : guide complet](https://selectum.fr/guides/comment-devenir-auto-entrepreneur.html): Comment devenir auto-entrepreneur en 2027 : démarches d'inscription, cotisations, compte dédié, facturation, TVA. Le guide pas à pas pour se lancer en micro-entreprise.
@@ -221,7 +216,6 @@ Les pages sont en HTML statique : tableaux de prix, simulations et questions-ré
 ### Avis
 
 - [Avis Airwallex 2027 : test, frais, avantages et alternatives](https://selectum.fr/avis/airwallex.html): Avis Airwallex 2027 : notre analyse complète — ce que propose Airwallex, points forts et limites, pour qui, frais, parcours et alternatives. Par l'équipe Selectum.
-- [Avis Blank 2027 : test complet, frais et offre](https://selectum.fr/avis/blank.html): Avis Blank 2027 : le compte pro adossé au Crédit Agricole pour indépendants et artisans. Note 8,1/10.
 - [Avis Finom 2027 : Test Complet, Frais et Offre](https://selectum.fr/avis/finom.html): Avis Finom 2027 : notre test complet. Formules, cashback, dépôt de capital et outils de gestion pour pros. Note 8,5/10.
 - [Avis Propulse by CA 2027 : présentation, offres et alternatives](https://selectum.fr/avis/propulse-by-ca.html): Avis Propulse by CA 2027 : Le compte pro tout-en-un du Crédit Agricole pour indépendants. Présentation, fonctionnement, pour qui, alternatives et offres en cours, par l'équipe Selectum.
 - [Avis Qonto 2027 : test complet, frais et offre](https://selectum.fr/avis/qonto.html): Avis Qonto 2027 : test complet du compte pro n°1 (formules, facturation, compta, tarifs). Note 9/10.
@@ -235,7 +229,6 @@ Les pages sont en HTML statique : tableaux de prix, simulations et questions-ré
 ### Codes promo et offres de bienvenue
 
 - [Code promo Airwallex : existe-t-il une offre active en 2027 ?](https://selectum.fr/code-promo/airwallex.html): Code promo Airwallex 2027 : existe-t-il un code de réduction ? Conditions, offre de bienvenue, notre avis et alternatives à Airwallex. Vérifié ce mois-ci par Selectum.
-- [Code promo Blank 2027 : l'offre vérifiée](https://selectum.fr/code-promo/blank.html): Code promo et offre de bienvenue Blank 2027, vérifiés par notre équipe. Offre de bienvenue en cours
 - [Code promo Finom : existe-t-il une offre active en 2027 ?](https://selectum.fr/code-promo/finom.html): Code promo Finom 2027 : existe-t-il un code de réduction ? Conditions, offre de bienvenue, notre avis et alternatives à Finom. Vérifié ce mois-ci par Selectum.
 - [Offre de bienvenue L by LCL Pro : l'offre vérifiée de décembre 2026](https://selectum.fr/code-promo/l-by-lcl-pro.html): Offre de bienvenue L by LCL Pro : L by LCL Pro est gratuit pour les clients particuliers LCL (0 € au lieu de 9 € HT par mois). L'offre de 6 mois offerts conce
 - [Offre de bienvenue Memo Bank : l'offre vérifiée de décembre 2026](https://selectum.fr/code-promo/memo-bank.html): Offre de bienvenue Memo Bank : Memo Bank n'affiche pas d'offre de bienvenue. Le tarif démarre à 449 € HT par mois, et la formule Core est sans engagement.
@@ -252,7 +245,6 @@ Les pages sont en HTML statique : tableaux de prix, simulations et questions-ré
 ### Parrainages
 
 - [Parrainage Airwallex 2027 : prime, lien et conditions (vérifié)](https://selectum.fr/parrainage/airwallex.html): Parrainage Airwallex 2027 : comment être parrainé, prime de bienvenue, lien et conditions. Le guide complet du parrainage Airwallex, vérifié par Selectum.
-- [Parrainage Blank 2027 : code & bonus de parrainage](https://selectum.fr/parrainage/blank.html): Programme de parrainage Blank 2027 : comment parrainer, le bonus pour le parrain et le filleul, et comment en profiter. Guide vérifié par Selectum.
 - [Parrainage Finom 2027 : prime, lien et conditions (vérifié)](https://selectum.fr/parrainage/finom.html): Parrainage Finom 2027 : comment être parrainé, prime de bienvenue, lien et conditions. Le guide complet du parrainage Finom, vérifié par Selectum.
 - [Parrainage Qonto 2027 : prime, lien et conditions (vérifié)](https://selectum.fr/parrainage/qonto.html): Parrainage Qonto 2027 : comment être parrainé, prime de bienvenue, lien et conditions. Le guide complet du parrainage Qonto, vérifié par Selectum.
 - [Parrainage Shine 2027 : prime, lien et conditions (vérifié)](https://selectum.fr/parrainage/shine.html): Parrainage Shine 2027 : comment être parrainé, prime de bienvenue, lien et conditions. Le guide complet du parrainage Shine, vérifié par Selectum.
@@ -372,6 +364,7 @@ Les pages sont en HTML statique : tableaux de prix, simulations et questions-ré
 - [Avis QuickBooks 2027 : test, avis et offre](https://selectum.fr/avis/quickbooks.html): Avis QuickBooks 2027 : notre test complet, les points forts, les points faibles et l'offre du moment. Note 4.4/5.
 - [Avis Sage 50cloud 2027 : test, avis et offre](https://selectum.fr/avis/sage.html): Avis Sage 50cloud 2027 : notre test complet, les points forts, les points faibles et l'offre du moment. Note 4.2/5.
 - [Avis Zervant 2027 : présentation, offres et alternatives](https://selectum.fr/avis/zervant.html): Avis Zervant 2027 : Le logiciel de facturation simple pour petites entreprises. Présentation, fonctionnement, pour qui, alternatives et offres en cours, par l'équipe Selectum.
+- [Avis LegalPlace Comptabilité 2027 : tarifs réels, coût annuel et engagement](https://selectum.fr/avis/legalplace-comptabilite.html): Avis LegalPlace Comptabilité : ComptaPlace, le cabinet de LegalPlace : comptable dédié et conseils illimités à partir de 85 € HT par mois, premier mois offert ; des prix d'appel, sans grille détaillée. Note 8,5/10. Tarifs relevés le 23 décembre 2026.
 
 ### Codes promo et offres de bienvenue
 
@@ -400,7 +393,9 @@ Les pages sont en HTML statique : tableaux de prix, simulations et questions-ré
 - [Meilleur expert-comptable en ligne 2027 : comparatif de 6 cabinets](https://selectum.fr/comparatifs/expert-comptable-en-ligne.html): Comparatif 2027 des experts-comptables en ligne : Dougs, L-Expert-Comptable.com, Ça Compte Pour Moi, Keobiz, Clementine, LegalPlace. Tarifs par statut, coût annuel complet, engagement, paie.
 - [Expert-comptable en ligne pour SASU et EURL 2027 : coût annuel et comparatif](https://selectum.fr/comparatifs/expert-comptable-en-ligne-sasu.html): Quel expert-comptable en ligne pour une SASU ou une EURL ? Coût annuel de 6 cabinets, formules, formalités annuelles, paie du dirigeant. Relevé le 23 décembre 2026.
 - [Expert-comptable en ligne LMNP et SCI 2027 : tarifs et comparatif](https://selectum.fr/comparatifs/expert-comptable-lmnp.html): Quel expert-comptable en ligne pour une location meublée (LMNP) ou une SCI ? Dougs dès 39 € HT, Keobiz et Ça Compte Pour Moi dès 49 € HT. Relevé le 23 décembre 2026.
+- [Dougs vs Ça Compte Pour Moi 2027 : quel expert-comptable en ligne choisir ?](https://selectum.fr/comparatifs/dougs-vs-ca-compte-pour-moi.html): Dougs ou Ça Compte Pour Moi : prix, coût annuel, TVA, interlocuteur dédié, engagement, paie. Tarifs officiels relevés le 23 décembre 2026.
 - [Dougs vs Keobiz 2027 : quel expert-comptable en ligne choisir ?](https://selectum.fr/comparatifs/dougs-vs-keobiz.html): Dougs ou Keobiz : prix, coût annuel complet, TVA, interlocuteur dédié, engagement, paie. Tarifs officiels relevés le 23 décembre 2026.
+- [Dougs vs L-Expert-Comptable.com 2027 : quel expert-comptable en ligne choisir ?](https://selectum.fr/comparatifs/dougs-vs-l-expert-comptable.html): Dougs ou L-Expert-Comptable.com : prix, coût annuel, TVA, interlocuteur dédié, engagement, paie. Tarifs officiels relevés le 23 décembre 2026.
 
 ### Guides
 
@@ -410,6 +405,9 @@ Les pages sont en HTML statique : tableaux de prix, simulations et questions-ré
 
 - [Avis Dougs 2027 : tarifs réels, coût annuel et engagement](https://selectum.fr/avis/dougs.html): Avis Dougs : Trois packs sans engagement, conseil illimité dès le premier, formalités annuelles comprises à partir de 99 € HT par mois. Note 9,4/10. Tarifs relevés le 23 décembre 2026.
 - [Avis Keobiz 2027 : tarifs réels, coût annuel et engagement](https://selectum.fr/avis/keobiz.html): Avis Keobiz : Cabinet hybride sur Pennylane : chargé de mission dédié et TVA télédéclarée dès 89 € HT par mois, contrat conclu pour un exercice. Note 8,1/10. Tarifs relevés le 23 décembre 2026.
+- [Avis Clementine 2027 : tarifs réels, coût annuel et engagement](https://selectum.fr/avis/clementine.html): Avis Clementine : Trois offres à prix fixe, 17 % de moins en paiement annuel ; conseils illimités et prise en charge de la TVA à partir de 139 € HT par mois. Note 7,6/10. Tarifs relevés le 23 décembre 2026.
+- [Avis Ça Compte Pour Moi 2027 : tarifs réels, coût annuel et engagement](https://selectum.fr/avis/ca-compte-pour-moi.html): Avis Ça Compte Pour Moi : Cabinet du Groupe CF : Pennylane compris, sans engagement, 3 mois satisfait ou remboursé ; formalités annuelles en option à 35 € HT par mois. Note 8,6/10. Tarifs relevés le 23 décembre 2026.
+- [Avis L-Expert-Comptable.com 2027 : tarifs réels, coût annuel et engagement](https://selectum.fr/avis/l-expert-comptable.html): Avis L-Expert-Comptable.com : Conseiller dédié et déclarations de TVA comprises dès 39 € HT par mois, sans engagement ; l'application Tiime est facturée à part. Note 8,6/10. Tarifs relevés le 23 décembre 2026.
 
 ## Domiciliation d'entreprise
 
