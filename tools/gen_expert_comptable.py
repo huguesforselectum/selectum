@@ -118,7 +118,7 @@ CABINETS = [
     dict(nom="Keobiz", slug="keobiz", go="/go/keobiz", url="https://www.keobiz.fr/programme-affiliation-keobiz-2/?utm_campaign=affilie1058&utm_medium=lp&utm_source=affilie&ae=1058",   # lien d'affiliation de Hugues (24/12/2026)
          logo="keobiz.png", source="https://www.keobiz.fr/nos-tarifs/",
          accroche="Cabinet hybride sur Pennylane : chargé de mission dédié et TVA télédéclarée dès 89 € HT par mois, contrat conclu pour un exercice.",
-         pilule="Dès 89 € HT par mois", atouts=["Chargé de mission dédié", "Création offerte", "Pennylane"],
+         pilule="Dès 89 € HT par mois", atouts=["Chargé de mission dédié", "1 mois d'honoraires offert", "Création offerte", "Pennylane"],
          societe=[("Easy", "dès 89 €", "Bilan validé par un expert-comptable, télédéclaration de la TVA, de la CFE, de l'IS et des revenus de capitaux mobiliers, chargé de mission, portail Keobiz."),
                   ("Confort", "dès 109 €", "Easy, plus l'assemblée générale annuelle, le compte pro et le plan de trésorerie."),
                   ("Plus", "dès 139 €", "Confort, plus le dépôt des comptes annuels au greffe, frais de greffe compris."),
@@ -130,7 +130,7 @@ CABINETS = [
          logiciel="Portail Keobiz et application Pennylane compris", efacture="Facturation dématérialisée conforme à la réforme, comprise", creation="Offerte",
          autres="Comptabilité d'engagement · compte pro, cartes et avances de trésorerie en option",
          engagement="Contrat conclu pour la durée d'un exercice fiscal, avec tacite reconduction ; résiliable par écrit 3 mois avant la date de clôture.", eng_court="Un exercice fiscal, préavis de 3 mois",
-         essai="Création d'entreprise offerte", avis="Trustpilot : 4,4 sur 5 (environ 5 000 avis)",
+         essai="1 mois d'honoraires comptables offert en passant par notre lien (page partenaire Keobiz) ; création d'entreprise offerte", avis="Trustpilot : 4,4 sur 5 (environ 5 000 avis)",
          clients="", canaux="E-mail et téléphone",
          pour="si vous voulez un interlocuteur attitré, spécialisé dans votre métier, et une paie à prix public, en acceptant un contrat à l'année",
          forts=["Chargé de mission dédié, spécialisé par métier, dès le premier pack.", "TVA, CFE et IS télédéclarées par le cabinet.", "Paie à prix public, DSN comprise.", "Création d'entreprise offerte.", "Pack Immo pour les SCI et la location meublée."],
