@@ -108,17 +108,8 @@ AUTRES = [
     ("Digitiz", "https://digitiz.fr/banques-en-ligne-professionnelles/", ["Indy", "Shine", "Qonto", "Revolut Business"]),
     ("Moneyradar", "https://moneyradar.org/banque/meilleure-banque-pro/", ["Finom", "Shine", "Revolut Business", "Qonto"]),
 ]
-# Notes Trustpilot lues le 24/12/2026 : (compte, note, nombre d'avis, périmètre de la page).
-# Non publiées tant que Hugues n'a pas tranché (L by LCL Pro : 2,5 sur 50 avis ; Crédit Agricole : 2,3, toute la banque).
-TRUSTPILOT_PUBLIE = False
-TRUSTPILOT = [
-    ("Qonto", "4,8", "64 000", "page Qonto"), ("Finom", "4,8", "17 000", "page Finom"), ("Vivid Business", "4,7", "32 000", "page Vivid, particuliers et professionnels"),
-    ("Revolut Business", "4,7", "517 000", "page Revolut, particuliers et professionnels"), ("Shine", "4,6", "8 000", "page Shine"),
-    ("Wise Business", "4,3", "309 000", "page Wise, particuliers et professionnels"), ("Wallester Business", "4,2", "310", "page Wallester"),
-    ("Hello bank! Pro", "4,1", "10 000", "page Hello bank! France, particuliers et professionnels"), ("L by LCL Pro", "2,5", "50", "page L by LCL Pro"),
-    ("Pro by Crédit Agricole", "2,3", "5 000", "page Crédit Agricole, toute la banque ; pas de page propre à l'offre"), ("Manager.one", "2,3", "32", "page Manager.one"),
-    ("Memo Bank", "2,9", "2", "page Memo Bank"),
-]
+# Notes Trustpilot lues le 24/12/2026 : données dans comptes_pro_plus.TP. Elles entrent dans la sous-note « service client »
+# depuis le 24/12 (demande de Hugues) et sont publiées dans ce point 5.
 
 
 def autres():
@@ -126,16 +117,18 @@ def autres():
     for _, _, top in AUTRES:
         for n in top: cites[n] = cites.get(n, 0) + 1
     partout = [n for n, k in cites.items() if k == len(AUTRES)]
-    rares = sorted(((n, k) for n, k in cites.items() if n in ("Pro by Crédit Agricole", "L by LCL Pro", "Vivid Business", "Finom", "Revolut Business")), key=lambda x: -x[1])
-    h = ('      <h3>5. Ce que classent les autres comparateurs</h3>\n'
+    rares = sorted(((n, cites.get(n, 0)) for n in C.TOP5 if n not in partout), key=lambda x: -x[1])
+    fois = lambda k: "n'y figure pas" if k == 0 else "y figure une fois" if k == 1 else "y figure %d fois" % k
+    h = ('      <h3>5. Ce que classent les autres comparateurs, et ce que disent les clients</h3>\n'
          '      <p>Pour situer notre classement, nous avons relevé les quatre premiers comptes de six autres comparatifs, dans l\'ordre de leur page, le %s.</p>\n      ' % DATE_AUTRES
          + table(["Comparatif", "1<sup>er</sup>", "2<sup>e</sup>", "3<sup>e</sup>", "4<sup>e</sup>"],
                  [['<a href="%s" target="_blank" rel="nofollow noopener">%s</a>' % (u, n)] + top for n, u, top in AUTRES], True)
-         + '      <p>%s figurent dans les quatre premiers des six classements. %s. Pro by Crédit Agricole n\'apparaît dans les quatre premiers d\'aucun des six : chacun pondère ses critères à sa façon, et notre barème est détaillé dans la <a href="/methodologie.html">méthodologie</a>.</p>\n'
-         % (" et ".join(partout), " ; ".join("%s y figure %s" % (n, "une fois" if k == 1 else "%d fois" % k) for n, k in rares)))
-    if TRUSTPILOT_PUBLIE:
-        h += ('      <p><strong>Les notes des clients sur Trustpilot</strong>, relevées le %s :</p>\n      ' % DATE_AUTRES
-              + table(["Compte", "Note sur 5", "Nombre d'avis", "Page notée"], [["<strong>%s</strong>" % a, b, "environ " + c if len(c) > 3 else c, d] for a, b, c, d in TRUSTPILOT], True))
+         + '      <p>%s figurent dans les quatre premiers des six classements. Parmi nos cinq premiers, %s. Chacun pondère ses critères à sa façon ; les nôtres sont décrits dans la <a href="/methodologie.html">méthodologie</a>.</p>\n'
+         % (" et ".join(partout), " ; ".join("%s %s" % (n, fois(k)) for n, k in rares)))
+    nb = lambda k: ("environ %s" % C.milliers(k)) if k >= 1000 else str(k)
+    lignes = [["<strong>%s</strong>" % n, ("%g" % v[0]).replace(".", ","), nb(v[1]), v[2][0].upper() + v[2][1:]] for n, v in sorted(C.TP.items(), key=lambda x: (-x[1][0], -x[1][1]))]
+    h += ('      <p><strong>Les notes des clients sur Trustpilot</strong>, relevées le %s. Elles comptent dans notre sous-note « service client » dès qu\'une page réunit au moins %d avis.</p>\n      ' % (DATE_AUTRES, C.TP_MIN)
+          + table(["Compte", "Note sur 5", "Nombre d'avis", "Page notée"], lignes, True))
     return h
 
 
@@ -221,8 +214,8 @@ def main():
         t = t[:m.end()] + "".join('<div class="faq-item"><div class="faq-question">%s <span>+</span></div><div class="faq-answer">%s</div></div>' % x for x in ajout) + t[m.end():]
         t = C.faq_ld(t, [(a, re.sub(r"<[^>]+>", "", b)) for a, b in ajout])
     # titre de la page : les trois premiers du classement
-    t = t.replace("Comparatif (Qonto, Shine, Finom)", "Comparatif (Qonto, Pro by CA, Revolut)")
-    t = t.replace("Comparatif (Qonto, Pro by Crédit Agricole, Revolut)", "Comparatif (Qonto, Pro by CA, Revolut)")
+    t = t.replace("Comparatif (Qonto, Shine, Finom)", "Comparatif (Qonto, Finom, Revolut)")
+    t = t.replace("Comparatif (Qonto, Pro by CA, Revolut)", "Comparatif (Qonto, Finom, Revolut)")
     open(MAIN, "w", encoding="utf-8").write(t)
 
     # avis Qonto : statut mis à jour d'après la page de tarifs de Qonto

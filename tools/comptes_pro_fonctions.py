@@ -120,6 +120,7 @@ REGLES = {  # (formule, prix, opérations incluses, prix au-delà)
     "Vivid Business": [("Standard", 0, 10 ** 6, 0)],
 }
 OPS = (5, 20, 50, 100, 200)
+NQ = ("%.1f" % C.note_histo("Qonto")).replace(".", ",")      # note de Qonto dans le comparatif (Trustpilot compris)
 
 
 def cout(nom, n):
@@ -236,7 +237,7 @@ def page_avis_vivid():
 def page_duel():
     a = next(x for x in C.AUTRES if x["nom"] == "Vivid Business"); nv = ("%.1f" % a["note"]).replace(".", ",")
     q, v = F["Qonto"], F["Vivid Business"]
-    lignes = [["Note Selectum", "<strong>%s/10</strong>" % nv, "<strong>9,0/10</strong>"],
+    lignes = [["Note Selectum", "<strong>%s/10</strong>" % nv, "<strong>%s/10</strong>" % NQ],
               ["Prix d'entrée", "0 € (Standard, indépendants) · 6,90 € (Basic, sociétés)", "9 € HT (Basic)"],
               ["Formules", "Standard, Prime, Pro, Pro+ · Basic, Pro, Enterprise, Enterprise+", "Basic, Smart, Premium · Essential, Business, Enterprise"],
               ["Virements SEPA", "Sortants gratuits", "30 (Basic), 100 (Smart), 200 (Premium) par mois, puis 0,20 € ou 0,10 €"],
@@ -249,7 +250,7 @@ def page_duel():
            ["Société, 50 opérations par mois", "6,90 € (Basic)", "%s (%s)" % (C.eur(C.cout("Qonto", 50)[1]), C.cout("Qonto", 50)[0])],
            ["Société, 150 opérations par mois", "6,90 € (Basic)", "%s (%s)" % (C.eur(C.cout("Qonto", 150)[1]), C.cout("Qonto", 150)[0])],
            ["Équipe avec 5 cartes", "6,90 € (Basic, membres illimités, cartes gratuites)", "49 € HT (Essential, 5 cartes physiques)"]]
-    corps = ('<p class="intro" style="font-size:1.12rem;color:var(--gray-700);"><strong>Réponse rapide.</strong> Vivid Business coûte moins cher : 0 € pour un indépendant et 6,90 € par mois pour une société, avec des virements SEPA sortants gratuits, du cashback et une trésorerie rémunérée jusqu\'à 2,7 %%. Qonto (dès 9 € HT) est plus complet pour créer et gérer une société : dépôt de capital, chèques, notes de frais, accès expert-comptable. Notes Selectum : Qonto 9,0/10, Vivid Business %s/10.</p>\n' % nv
+    corps = ('<p class="intro" style="font-size:1.12rem;color:var(--gray-700);"><strong>Réponse rapide.</strong> Vivid Business coûte moins cher : 0 € pour un indépendant et 6,90 € par mois pour une société, avec des virements SEPA sortants gratuits, du cashback et une trésorerie rémunérée jusqu\'à 2,7 %%. Qonto (dès 9 € HT) est plus complet pour créer et gérer une société : dépôt de capital, chèques, notes de frais, accès expert-comptable. Notes Selectum : Qonto %s/10, Vivid Business %s/10.</p>\n' % (NQ, nv)
              + '<h2 id="tableau">Vivid Business et Qonto, critère par critère</h2>\n' + tbl(["Critère", "Vivid Business", "Qonto"], lignes)
              + '<p style="color:var(--gray-600);font-size:.9rem;">Grilles officielles relevées le %s.</p>\n' % DATE
              + '<h2 id="cout">Combien ça coûte selon le profil</h2>\n' + tbl(["Profil", "Vivid Business", "Qonto"], sim)

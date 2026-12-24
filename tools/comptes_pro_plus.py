@@ -21,21 +21,50 @@ FILLES = {
 }
 # Les cinq premiers du classement (demande de Hugues, 22/12/2026) : les tableaux de tarifs, de coût et de seuils
 # portent sur eux. Grilles relevées en direct sur les sites officiels le 22/12/2026.
-TOP5 = ["Qonto", "Pro by Crédit Agricole", "Revolut Business", "L by LCL Pro", "Finom"]
-A_L_OPERATION = ["Qonto", "Pro by Crédit Agricole", "Revolut Business", "L by LCL Pro"]
+# Depuis le 24/12/2026 (demande de Hugues : classement tenant compte de Trustpilot), les cinq premiers sont :
+TOP5 = ["Qonto", "Finom", "Revolut Business", "Vivid Business", "Shine"]
+A_L_OPERATION = ["Qonto", "Revolut Business", "Vivid Business", "Shine"]
+SANS_LIMITE = 10 ** 6          # Vivid Business : virements SEPA sortants gratuits, aucun prix à l'opération
 # (formule, prix HT/mois, opérations incluses, prix de l'opération au-delà, cartes physiques)
 GRILLES = {
     "Qonto": [("Basic", 9, 30, 0.20, "1"), ("Smart", 19, 100, 0.20, "2"), ("Premium", 39, 200, 0.10, "2"), ("Essential", 49, 250, 0.15, "5"), ("Business", 109, 500, 0.15, "10"), ("Enterprise", 199, 10000, 0.10, "30")],
     "Pro by Crédit Agricole": [("Liberté", 10, 10, 0.50, "1 Mastercard Pro"), ("Essentiel", 25, 15, 0.50, "1 Mastercard Business"), ("Intégral", 75, 80, 0.30, "1 Mastercard Business World")],
     "Revolut Business": [("Basique", 10, 10, 0.20, "Jusqu'à 3 par membre"), ("Grow", 35, 100, 0.20, "Jusqu'à 3 par membre"), ("Scale", 125, 1000, 0.20, "Jusqu'à 3 par membre")],
     "L by LCL Pro": [("Offre unique", 9, 40, 0.40, "1 Visa Platinum Business")],
-    "Shine": [("Free", 0, 3, 0.50, ""), ("Start", 9, 30, 0.20, "1"), ("Plus", 20, 150, 0.20, "3"), ("Business", 45, 300, 0.20, "5")],
+    "Shine": [("Free", 0, 3, 0.50, "En option (7 € HT)"), ("Start", 9, 30, 0.20, "1"), ("Plus", 20, 150, 0.20, "3"), ("Business", 45, 300, 0.20, "5")],
+    "Vivid Business": [("Standard, indépendants", 0, SANS_LIMITE, 0, "Cartes physiques et virtuelles gratuites"), ("Basic, sociétés", 6.90, SANS_LIMITE, 0, "Cartes physiques et virtuelles gratuites")],
 }
+# ---- Trustpilot dans la note (demande de Hugues, 24/12/2026). Notes lues sur fr.trustpilot.com le 24/12/2026 :
+# (note sur 5, nombre d'avis, page). Règle : la sous-note « service client » (20 % de la note) devient la moyenne de la
+# sous-note existante et de la note Trustpilot ramenée sur 10, pour toute page d'au moins TP_MIN avis ; la page retenue
+# est celle de l'offre pro si elle existe, sinon celle de la marque. Vivid Business garde la sous-note 6 fixée par
+# Hugues le 22/12 (TP_FIXE). Qonto, Shine et Finom n'ont pas de sous-notes dans ce script : leur note du comparatif
+# (9,0 · 8,4 · 8,6) est corrigée de 20 % de l'écart, à partir de la sous-note « service client » de leur fiche avis.
+TP = {"Qonto": (4.8, 64000, "page Qonto"), "Finom": (4.8, 17000, "page Finom"), "Shine": (4.6, 8000, "page Shine"),
+      "Vivid Business": (4.7, 32000, "page Vivid, particuliers et professionnels"), "Revolut Business": (4.7, 517000, "page Revolut, particuliers et professionnels"),
+      "Wise Business": (4.3, 309000, "page Wise, particuliers et professionnels"), "Hello bank! Pro": (4.1, 10000, "page Hello bank! France, particuliers et professionnels"),
+      "L by LCL Pro": (2.5, 50, "page L by LCL Pro"), "Pro by Crédit Agricole": (2.3, 5000, "page Crédit Agricole, toute la banque"),
+      "Manager.one": (2.3, 32, "page Manager.one"), "Memo Bank": (2.9, 2, "page Memo Bank")}
+TP_MIN = 30
+TP_FIXE = {"Vivid Business"}
+HISTO = {"Qonto": (9.0, 8.8), "Shine": (8.4, 8.4), "Finom": (8.6, 8.0)}      # (note du comparatif, sous-note service client de la fiche avis)
+
+
+def service_tp(nom, s):
+    """Sous-note service client après prise en compte de Trustpilot (dixième, demi supérieur)."""
+    if nom in TP_FIXE or nom not in TP or TP[nom][1] < TP_MIN: return s
+    return (int(round(s * 10)) + int(round(TP[nom][0] * 20)) + 1) // 2 / 10
+
+
+def note_histo(nom):
+    base, s = HISTO[nom]
+    return (int(round(base * 1000)) + int(round((service_tp(nom, s) - s) * 200)) + 50) // 100 / 10
 AFFICHE = {"Qonto": 3}          # formules montrées dans le tableau des tarifs (les autres : tableau détaillé)
 UNITE = {"Revolut Business": ("virements locaux", "le virement")}
 # Finom : (formule, prix HT/mois, montant de virements et prélèvements sortants gratuit par mois, % au-delà, cartes)
 FINOM = [("Solo", 0, 2500, 0.30, "0 (1 carte virtuelle)"), ("Basic", 17, 25000, 0.03, "1 par utilisateur"), ("Smart", 37, 50000, 0.025, "3 par utilisateur")]
 PROFILS_COUT = [("Freelance qui démarre", 5, 1000), ("Indépendant installé", 25, 5000), ("TPE active", 120, 20000), ("Société en croissance", 300, 60000)]
+PROFILS_SOCIETE = {"TPE active", "Société en croissance"}
 VOLUMES = (3, 10, 20, 30, 50, 80, 120, 200, 300, 500)
 MONTANTS = (1000, 2500, 5000, 10000, 25000, 50000, 100000)
 # « Le meilleur selon votre profil » : chaque ligne reprend un chiffre publié sur cette page.
@@ -114,13 +143,17 @@ def bloc_tarifs():
             rows = [(f, eur(p), "Virements et prélèvements sortants gratuits jusqu'à %s € par mois" % milliers(s), "%s du montant au-delà" % pct(t), c) for f, p, s, t, c in FINOM]
         else:
             u = UNITE.get(m, ("opérations", "l'opération"))
-            rows = [(f, eur(p) if not (m == "L by LCL Pro") else "9 € (0 € pour les clients particuliers LCL)", "%s %s" % (milliers(n), u[0]), "%s %s" % (eur(x), u[1]), c)
+            rows = [(f, eur(p), "Virements SEPA sortants gratuits" if n >= SANS_LIMITE else "%s %s" % (milliers(n), u[0]), "Aucun frais à l'opération" if n >= SANS_LIMITE else "%s %s" % (eur(x), u[1]), c)
                     for f, p, n, x, c in GRILLES[m][:AFFICHE.get(m, 9)]]
         for i, r in enumerate(rows):
             lig += "<tr>" + ('<td rowspan="%d"><strong>%s</strong></td>' % (len(rows), m) if i == 0 else "") + "".join("<td>%s</td>" % x for x in r) + "</tr>\n      "
     sim = ""
     for nom, n, m in PROFILS_COUT:
-        c = [(cout(x, n)[1], cout(x, n)[0]) for x in A_L_OPERATION] + [(cout_finom(m)[1], cout_finom(m)[0])]
+        def cellule(x):
+            if x == "Finom": return (cout_finom(m)[1], cout_finom(m)[0])
+            if x == "Vivid Business" and nom in PROFILS_SOCIETE: return (GRILLES[x][1][1], GRILLES[x][1][0])      # Standard est réservée aux indépendants
+            return (cout(x, n)[1], cout(x, n)[0])
+        c = [cellule(x) for x in TOP5]
         mini = min(x[0] for x in c)
         sim += "<tr><td><strong>%s</strong></td><td>%d opérations · %s € sortants</td>%s</tr>\n      " % (nom, n, milliers(m), "".join("<td>%s%s (%s)%s</td>" % ("<strong>" if abs(x[0] - mini) < 0.005 else "", eur(x[0]), x[1], "</strong>" if abs(x[0] - mini) < 0.005 else "") for x in c))
     return ('<h2 id="tableau">Tableau comparatif des tarifs : les 5 premiers du classement (vérifié le %s)</h2>\n'
@@ -128,7 +161,7 @@ def bloc_tarifs():
             '      <div class="comparison-table-wrap"><table class="comparison-table">\n'
             '      <thead><tr><th>Compte pro</th><th>Formule</th><th>Prix / mois HT</th><th>Inclus chaque mois</th><th>Au-delà</th><th>Cartes physiques</th></tr></thead>\n'
             '      <tbody>\n      %s</tbody></table></div>\n'
-            '      <p style="color:var(--gray-600);font-size:.9rem;">À noter : Qonto, Pro by Crédit Agricole, Revolut Business et L by LCL Pro comptent les opérations <strong>à l\'unité</strong>, Finom raisonne en <strong>montant</strong> sortant. Chez Pro by Crédit Agricole, le forfait compte les virements SEPA émis, les prélèvements et, avec Essentiel et Intégral, les chèques ; le tarif d\'Intégral est celui de la Caisse régionale Nord Est et varie d\'une caisse à l\'autre. Chez Revolut Business, le forfait compte les virements locaux. Qonto vend aussi trois formules pour les équipes (Essential 49 €, Business 109 €, Enterprise 199 € HT). Qonto affiche 1 mois d\'essai gratuit, Finom 30 jours d\'essai sur ses formules payantes. Finom vend aussi deux formules pour les équipes, Pro (119 € HT par mois) et Grow (249 € HT par mois) ; en paiement mensuel, Basic passe à 21 € HT et Smart à 45 € HT.</p>\n\n'
+            '      <p style="color:var(--gray-600);font-size:.9rem;">À noter : Qonto, Revolut Business et Shine comptent les opérations <strong>à l\'unité</strong>, Finom raisonne en <strong>montant</strong> sortant, et Vivid Business ne facture pas les virements SEPA sortants. La formule Standard de Vivid Business est réservée aux indépendants ; les sociétés commencent à Basic (6,90 € par mois). Chez Revolut Business, le forfait compte les virements locaux. Qonto vend aussi trois formules pour les équipes (Essential 49 €, Business 109 €, Enterprise 199 € HT). Qonto affiche 1 mois d\'essai gratuit, Finom 30 jours d\'essai sur ses formules payantes. Finom vend aussi deux formules pour les équipes, Pro (119 € HT par mois) et Grow (249 € HT par mois) ; en paiement mensuel, Basic passe à 21 € HT et Smart à 45 € HT.</p>\n\n'
             '      <h2 id="simulation-cout">💶 Simulation de coût mensuel selon votre profil</h2>\n'
             '      <p style="color:var(--gray-600);font-size:.95rem;">Coût mensuel HT calculé par Selectum à partir des grilles ci-dessus : pour chaque compte, nous retenons <strong>la formule la moins chère</strong> pour le nombre d\'opérations indiqué (opérations hors forfait comprises) et, pour Finom, pour le montant sortant indiqué. Le coût le plus bas de chaque ligne est en gras.</p>\n'
             '      <div class="comparison-table-wrap"><table class="comparison-table">\n'
@@ -140,23 +173,23 @@ def bloc_tarifs():
 
 
 def bloc_plus():
-    q, ca, rv = GRILLES["Qonto"], GRILLES["Pro by Crédit Agricole"], GRILLES["Revolut Business"]
+    q, rv, sh = GRILLES["Qonto"], GRILLES["Revolut Business"], GRILLES["Shine"]
     return ("<!--cp-plus-->\n"
         '      <h2 id="seuils">📊 Quel compte pro est le moins cher selon votre nombre d\'opérations ?</h2>\n'
-        '      <p>Quatre des cinq premiers du classement facturent à l\'opération : une formule, un nombre de virements et prélèvements inclus, puis un prix à l\'unité. Le tableau retient pour chacun la formule la moins chère à chaque volume, opérations hors forfait comprises.</p>\n      '
+        '      <p>Trois des cinq premiers du classement (Qonto, Revolut Business, Shine) facturent à l\'opération : une formule, un nombre de virements et prélèvements inclus, puis un prix à l\'unité. Vivid Business ne facture pas les virements SEPA sortants. Le tableau retient pour chacun la formule la moins chère à chaque volume, opérations hors forfait comprises.</p>\n      '
         + tableau() +
-        ('      <p style="color:var(--gray-500);font-size:.85rem;">Prix HT par mois, grilles officielles vérifiées le %s. Le calcul porte sur les opérations seules : le nombre de cartes, d\'utilisateurs et les options peuvent justifier une formule supérieure. L by LCL Pro est à 0 € pour les clients particuliers LCL.</p>\n'
+        ('      <p style="color:var(--gray-500);font-size:.85rem;">Prix HT par mois, grilles officielles vérifiées le %s. Le calcul porte sur les opérations seules : le nombre de cartes, d\'utilisateurs et les options peuvent justifier une formule supérieure. La formule Standard de Vivid Business (0 €) est réservée aux indépendants ; pour une société, Basic coûte 6,90 € par mois.</p>\n'
         '      <h3>Finom : le coût dépend du montant, pas du nombre d\'opérations</h3>\n'
         '      <p>Finom ne compte pas les opérations : les virements et prélèvements sortants sont gratuits jusqu\'à un montant mensuel, puis facturés en pourcentage de ce qui dépasse (%s en Solo, %s en Basic, %s en Smart), dans la limite de 150 € par virement.</p>\n      '
         % (DATE, pct(FINOM[0][3]), pct(FINOM[1][3]), pct(FINOM[2][3])))
         + tableau_finom() +
         '      <h3>Les seuils de bascule</h3>\n      <ul>\n'
         '      <li><strong>Qonto Basic</strong> (9 € HT, 30 opérations puis 0,20 €) cède la place à Qonto Smart (19 € HT, 100 opérations) à partir de <strong>%d opérations</strong> ; Smart à Premium (39 € HT, 200 opérations puis 0,10 €) à partir de %d.</li>\n'
-        '      <li><strong>Pro by Crédit Agricole Liberté</strong> (10 € HT, 10 opérations puis 0,50 €) reste la formule la moins chère au nombre d\'opérations jusqu\'à %d ; à partir de <strong>%d opérations</strong>, Intégral (75 € HT, 80 opérations puis 0,30 €) coûte moins. Essentiel (25 € HT) se choisit pour ses services : dépôts de chèques et d\'espèces sans frais, conseiller dédié.</li>\n'
+        '      <li><strong>Shine Free</strong> (0 €, 3 opérations puis 0,50 € HT) cède la place à Start (9 € HT, 30 opérations puis 0,20 €) à partir de <strong>%d opérations</strong> ; Start à Plus (20 € HT, 150 opérations) à partir de %d.</li>\n'
         '      <li><strong>Revolut Business Basique</strong> (10 € par mois, 10 virements locaux puis 0,20 €) %s</li>\n'
-        '      <li><strong>L by LCL Pro</strong> n\'a qu\'une formule : 9 € HT, 40 opérations puis 0,40 €. À 120 opérations, elle revient à %s.</li>\n'
+        '      <li><strong>Vivid Business</strong> ne facture pas les virements SEPA sortants : Standard (0 €, réservée aux indépendants) ou Basic (6,90 € par mois, sociétés), quel que soit le nombre d\'opérations.</li>\n'
         '      <li><strong>Finom Solo</strong> (0 €, gratuit jusqu\'à 2 500 € sortants puis %s de ce qui dépasse) cède la place à Basic (17 € HT) à partir de <strong>%s € sortants par mois</strong>. %s</li>\n'
-        '      <li><strong>Hors des cinq premiers</strong> : Shine Free (0 €, 3 opérations puis 0,50 € HT) et Vivid Business Standard (0 €, virements SEPA sortants gratuits) sont classés 7<sup>e</sup> et 6<sup>e</sup> ; leurs grilles figurent dans le <a href="#comparatif-detaille">tableau détaillé</a> et sur la page <a href="/comparatifs/compte-pro-moins-cher.html">compte pro le moins cher</a>.</li>\n      </ul>\n'
+        '      <li><strong>Hors des cinq premiers</strong> : Pro by Crédit Agricole (Liberté : 10 € HT, 10 opérations puis 0,50 €) et L by LCL Pro (9 € HT, 40 opérations puis 0,40 €) sont classés 6<sup>e</sup> et 7<sup>e</sup> ; leurs grilles figurent dans le <a href="#comparatif-detaille">tableau détaillé</a> et sur la page <a href="/comparatifs/compte-pro-moins-cher.html">compte pro le moins cher</a>.</li>\n      </ul>\n'
         '      <h2 id="statuts">🧾 Quel compte pro pour quel statut ?</h2>\n'
         '      <div class="comparison-table-wrap"><table class="comparison-table"><thead><tr><th>Statut</th><th>Ce qui compte</th><th>Les chiffres à connaître</th><th>Notre page</th></tr></thead><tbody>'
         '<tr><td><strong>Auto-entrepreneur</strong></td><td>Un compte dédié devient obligatoire au-delà de 10 000 € de chiffre d\'affaires deux années de suite. Peu d\'opérations : une formule à 0 € peut suffire.</td><td>Finom Solo : 0 €, virements sortants gratuits jusqu\'à 2 500 € par mois. Qonto Basic et L by LCL Pro : 9 € HT, 30 et 40 opérations. Hors des cinq premiers : Shine Free, 0 €, 3 opérations incluses.</td><td><a href="/comparatifs/compte-pro-auto-entrepreneur.html">Compte pro auto-entrepreneur</a></td></tr>'
@@ -165,10 +198,9 @@ def bloc_plus():
         '<tr><td><strong>Commerçant qui encaisse par carte, en espèces ou par chèque</strong></td><td>Le coût du terminal et celui des dépôts, ajoutés à celui du compte.</td><td>Terminal Qonto : 0,7 %% par paiement, avec un compte dès 9 € HT par mois. Pro by Crédit Agricole : dépôts de chèques et d\'espèces en agence à 2 € l\'un avec Liberté, sans frais dès Essentiel.</td><td><a href="/comparatifs/terminaux-paiement.html">Comparatif des terminaux de paiement</a></td></tr>'
         '</tbody></table></div>\n'
         % (seuil(q[0], q[1]), seuil(q[1], q[2]),
-           seuil(ca[0], ca[2]) - 1, seuil(ca[0], ca[2]),
+           seuil(sh[0], sh[1]), seuil(sh[1], sh[2]),
            ("reste la formule la moins chère quel que soit le nombre de virements : Grow (35 € par mois, 100 virements) se choisit pour son quota de change au taux interbancaire (15 000 € par mois contre 1 000 €) et ses outils de gestion des dépenses." if seuil(rv[0], rv[1]) is None
             else "cède la place à Grow (35 € par mois, 100 virements) à partir de <strong>%d virements</strong>." % seuil(rv[0], rv[1])),
-           eur(cout("L by LCL Pro", 120)[1]),
            pct(FINOM[0][3]), milliers(seuil_finom(FINOM[0], FINOM[1])),
            ("Basic cède la place à Smart (37 € HT) à partir de %s € sortants par mois." % milliers(seuil_finom(FINOM[1], FINOM[2])) if seuil_finom(FINOM[1], FINOM[2]) <= 100000
             else "Basic reste ensuite la formule la moins chère au montant, y compris à 100 000 € sortants par mois (%s) : Smart (37 € HT) se choisit pour ses 3 cartes physiques par utilisateur et son cashback de 3 %%." % eur(cout_finom(100000)[1])))
@@ -310,6 +342,9 @@ def fr(x):
 
 
 for _a in AUTRES:
+    _s = service_tp(_a["nom"], _a["s"][0])
+    if _s != _a["s"][0]:
+        _a["s"] = (_s, "%s ; Trustpilot %s sur 5 (%s)" % (_a["s"][1], ("%g" % TP[_a["nom"]][0]).replace(".", ","), TP[_a["nom"]][2]))
     _a["note"] = note(_a)
 AUTRES.sort(key=lambda a: -a["note"])
 def section_notes():
@@ -334,6 +369,12 @@ def cartes_autres(t):
     m = re.match(r'(<div class="offers-list">)(.*)</div>(\s*)$', seg, re.S)
     parts = re.split(r'(?=<div class="offer-card">)', m.group(2))
     top, autres_noms = parts[0].rstrip(), {a["nom"] for a in AUTRES}
+    # Qonto, Shine, Finom : note du comparatif corrigée de Trustpilot (voir HISTO)
+    nf = lambda n: ("%.1f" % note_histo(n)).replace(".", ",")
+    top = re.sub(r'(class="tp-score"><b>)[\d,]+', lambda x: x.group(1) + nf("Qonto"), top, count=1)
+    for k in range(1, len(parts)):
+        nom = re.search(r'class="offer-name">([^<]+)', parts[k]).group(1).strip()
+        if nom in HISTO: parts[k] = re.sub(r'(offer-score-mini"><b>)[\d,]+', lambda x: x.group(1) + nf(nom), parts[k], count=1)
     cartes = []
     for k, c in enumerate(parts[1:]):
         nom = re.search(r'class="offer-name">([^<]+)', c).group(1).strip()
@@ -356,9 +397,10 @@ def cartes_autres(t):
     rangs = [(re.search(r'class="tp-name">([^<]+)', top).group(1).strip().split(" — ")[0], re.search(r'class="tp-score"><b>([\d,]+)', top).group(1), None)]
     rangs += [(re.search(r'class="offer-name">([^<]+)', c).group(1).strip(), re.search(r'offer-score-mini"><b>([\d,]+)', c).group(1), re.search(r'class="offer-desc">(.*?)</div>', c, re.S).group(1).strip()) for _, _, c in cartes]
     eb = re.search(r'(<div id="en-bref".*?<tbody>)(.*?)(</tbody>)', t, re.S)
-    premier = re.search(r"<tr>.*?</tr>", eb.group(2), re.S).group(0)
+    premier = re.sub(r"<td>[\d,]+/10</td>", "<td>%s/10</td>" % rangs[0][1], re.search(r"<tr>.*?</tr>", eb.group(2), re.S).group(0), count=1)
     lignes = premier + "".join("<tr><td><strong>%d</strong></td><td><strong>%s</strong></td><td>%s/10</td><td>%s</td></tr>" % (r, n, note, d) for r, (n, note, d) in enumerate(rangs[1:], 2))
     t = t[:eb.start(2)] + lignes + t[eb.end(2):]
+    t = re.sub(r"(Notre choix global : Qonto \()[\d,]+(/10\))", lambda x: x.group(1) + rangs[0][1] + x.group(2), t)
     t = re.sub(r"(<strong>Notre verdict : Qonto reste la référence</strong>, devant )[^.]*\.", lambda x: x.group(1) + "%s et %s." % (rangs[1][0], rangs[2][0]), t, count=1)
     noms = [x.strip() for x in re.findall(r'class="(?:tp-name|offer-name)">([^<]+)', t[t.index('<div class="offers-list">'):t.index('<h2 id="tableau">')])]
     def ld(x):
